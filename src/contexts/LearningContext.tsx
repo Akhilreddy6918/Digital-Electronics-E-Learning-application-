@@ -28,6 +28,13 @@ import {
   OperationType,
   handleFirestoreError,
 } from '../lib/firebase';
+import {
+  localRegisterAccount,
+  localLoginWithCredentials,
+  localUpdateProfile,
+  localRecordLearningEvent,
+  localManageAlert,
+} from '../lib/localAccountFallback';
 import { UnitId } from '../types/digitalElectronics';
 
 export type CoreUnitId = 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4' | 'unit-5';
@@ -588,12 +595,43 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setAuthError(null);
       setAuthBusy(true);
       try {
-        const res = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(params),
-        });
-        const rawText = await res.text();
+        let useLocalFallback = false;
+        let res: Response | null = null;
+        try {
+          res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(params),
+          });
+          if (res.status === 404 || res.status === 405) {
+            useLocalFallback = true;
+          }
+        } catch {
+          useLocalFallback = true;
+        }
+
+        if (useLocalFallback) {
+          const localRes = await localRegisterAccount(params);
+          if (!localRes.ok) {
+            const msg = 'error' in localRes ? localRes.error : 'Could not create account.';
+            setAuthError(msg);
+            return { ok: false, error: msg };
+          }
+          setServerToken(localRes.token);
+          applyServerAccountSnapshot(localRes);
+          pushToast(
+            {
+              title: 'Account Created',
+              message: `Welcome ${localRes.profile.displayName}! Your study progress will be saved on this device.`,
+              severity: 'success',
+              actionView: 'progress',
+            },
+            false
+          );
+          return { ok: true };
+        }
+
+        const rawText = res ? await res.text() : '';
         let data: Record<string, unknown> | null = null;
         try {
           data = rawText ? (JSON.parse(rawText) as Record<string, unknown>) : null;
@@ -601,10 +639,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           data = null;
         }
 
-        if (!res.ok || !data || !data.token) {
+        if (!res || !res.ok || !data || !data.token) {
           const msg =
             (data && typeof data.error === 'string' && data.error) ||
-            `Registration service unavailable (HTTP ${res.status}). Please retry.`;
+            `Registration service unavailable (HTTP ${res?.status ?? 'network'}). Please retry.`;
           setAuthError(msg);
           return { ok: false, error: msg };
         }
@@ -622,7 +660,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         );
         return { ok: true };
       } catch {
-        const msg = 'Unable to connect to authentication service. Please check your connection and retry.';
+        const msg = 'Unable to connect to authentication service. Please retry.';
         setAuthError(msg);
         return { ok: false, error: msg };
       } finally {
@@ -638,12 +676,43 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setAuthError(null);
       setAuthBusy(true);
       try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(params),
-        });
-        const rawText = await res.text();
+        let useLocalFallback = false;
+        let res: Response | null = null;
+        try {
+          res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(params),
+          });
+          if (res.status === 404 || res.status === 405) {
+            useLocalFallback = true;
+          }
+        } catch {
+          useLocalFallback = true;
+        }
+
+        if (useLocalFallback) {
+          const localRes = await localLoginWithCredentials(params);
+          if (!localRes.ok) {
+            const msg = 'error' in localRes ? localRes.error : 'Invalid email / mobile number or password.';
+            setAuthError(msg);
+            return { ok: false, error: msg };
+          }
+          setServerToken(localRes.token);
+          applyServerAccountSnapshot(localRes);
+          pushToast(
+            {
+              title: 'Credentials Verified',
+              message: `Welcome back, ${localRes.profile.displayName}! Saved progress restored.`,
+              severity: 'success',
+              actionView: 'progress',
+            },
+            false
+          );
+          return { ok: true };
+        }
+
+        const rawText = res ? await res.text() : '';
         let data: Record<string, unknown> | null = null;
         try {
           data = rawText ? (JSON.parse(rawText) as Record<string, unknown>) : null;
@@ -651,10 +720,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           data = null;
         }
 
-        if (!res.ok || !data || !data.token) {
+        if (!res || !res.ok || !data || !data.token) {
           const msg =
             (data && typeof data.error === 'string' && data.error) ||
-            `Login service unavailable (HTTP ${res.status}). Please retry.`;
+            `Login service unavailable (HTTP ${res?.status ?? 'network'}). Please retry.`;
           setAuthError(msg);
           return { ok: false, error: msg };
         }
@@ -672,7 +741,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         );
         return { ok: true };
       } catch {
-        const msg = 'Unable to reach login service. Please check your connection and retry.';
+        const msg = 'Unable to reach login service. Please retry.';
         setAuthError(msg);
         return { ok: false, error: msg };
       } finally {
@@ -688,11 +757,17 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error: unknown) {
-      const msg = error instanceof Error ? error.message : 'Google sign-in failed.';
+      const errCode = (error as { code?: string })?.code || '';
+      const rawMsg = error instanceof Error ? error.message : 'Google sign-in failed.';
+      const host = typeof window !== 'undefined' ? window.location.hostname : '';
+      const msg =
+        errCode === 'auth/unauthorized-domain' || rawMsg.includes('unauthorized-domain')
+          ? `Google Sign-In is not authorized for "${host}". Please sign in using Email or Mobile Number above, or add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
+          : rawMsg;
       setAuthError(msg);
       pushToast(
         {
-          title: 'Sign-In Cancelled',
+          title: 'Google Sign-In Unavailable on This Domain',
           message: msg,
           severity: 'warning',
         },
@@ -722,6 +797,14 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const postServerEvent = useCallback(
     async (payload: Record<string, unknown>) => {
       if (!serverToken) return;
+      if (serverToken.startsWith('local:')) {
+        const localId = serverToken.slice(6);
+        const updated = localRecordLearningEvent(localId, payload);
+        if (updated) {
+          applyServerAccountSnapshot(updated);
+        }
+        return;
+      }
       try {
         const res = await fetch('/api/learning/progress-event', {
           method: 'POST',
@@ -760,6 +843,37 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (!safeTitle || !safeMessage) return;
 
       if (serverToken) {
+        if (serverToken.startsWith('local:')) {
+          const localId = serverToken.slice(6);
+          localManageAlert(localId, {
+            type: 'create',
+            title: safeTitle,
+            message: safeMessage,
+            severity: payload.severity,
+            category: payload.category,
+            actionView: payload.actionView,
+          });
+          setPersonalAlerts((prev) => [
+            {
+              id: makeDocId('alt'),
+              title: safeTitle,
+              message: safeMessage,
+              severity: payload.severity,
+              category: payload.category,
+              isRead: false,
+              actionView: payload.actionView,
+              createdAtMs: Date.now(),
+            },
+            ...prev,
+          ].slice(0, 50));
+          pushToast({
+            title: safeTitle,
+            message: safeMessage,
+            severity: payload.severity,
+            actionView: payload.actionView,
+          });
+          return;
+        }
         try {
           const res = await fetch('/api/learning/alerts', {
             method: 'POST',
@@ -1158,6 +1272,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         prev.map((a) => (a.id === alertId ? { ...a, isRead: true } : a))
       );
       if (serverToken) {
+        if (serverToken.startsWith('local:')) {
+          localManageAlert(serverToken.slice(6), { type: 'read', alertId });
+          return;
+        }
         try {
           await fetch(`/api/learning/alerts/${encodeURIComponent(alertId)}/read`, {
             method: 'PATCH',
@@ -1185,6 +1303,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const unread = personalAlerts.filter((a) => !a.isRead);
     setPersonalAlerts((prev) => prev.map((a) => ({ ...a, isRead: true })));
     if (serverToken && unread.length > 0) {
+      if (serverToken.startsWith('local:')) {
+        localManageAlert(serverToken.slice(6), { type: 'readAll' });
+        return;
+      }
       try {
         await fetch('/api/learning/alerts/read-all', {
           method: 'POST',
@@ -1210,6 +1332,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     async (alertId: string) => {
       setPersonalAlerts((prev) => prev.filter((a) => a.id !== alertId));
       if (serverToken) {
+        if (serverToken.startsWith('local:')) {
+          localManageAlert(serverToken.slice(6), { type: 'delete', alertId });
+          return;
+        }
         try {
           await fetch(`/api/learning/alerts/${encodeURIComponent(alertId)}`, {
             method: 'DELETE',
@@ -1242,6 +1368,11 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setProfile(next);
 
       if (serverToken) {
+        if (serverToken.startsWith('local:')) {
+          const updatedProf = localUpdateProfile(serverToken.slice(6), updates);
+          if (updatedProf) setProfile(updatedProf);
+          return;
+        }
         try {
           const res = await fetch('/api/learning/profile', {
             method: 'PATCH',
@@ -1301,6 +1432,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     setProfile((prev) => ({ ...prev, browserAlertsEnabled: nextEnabled }));
     if (serverToken) {
+      if (serverToken.startsWith('local:')) {
+        localUpdateProfile(serverToken.slice(6), { browserAlertsEnabled: nextEnabled });
+        return nextEnabled;
+      }
       try {
         await fetch('/api/learning/profile', {
           method: 'PATCH',

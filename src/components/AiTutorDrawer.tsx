@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useLearning } from '../contexts/LearningContext';
 import { UnitId } from '../types/digitalElectronics';
+import { searchClientCourseNotes } from '../lib/clientCourseReference';
 import bitmojiAvatar from '../assets/images/ai_bitmoji_helper_1796715701862.jpg';
 
 interface ChatMessage {
@@ -208,12 +209,15 @@ export const AiTutorDrawer: React.FC = () => {
       const contentType = response.headers.get('content-type') || '';
 
       if (!response.ok) {
-        let errorMessage = `Request failed (${response.status})`;
+        let errorMessage =
+          response.status === 404
+            ? 'Live AI endpoint is unavailable on this static URL. Click "View Course Study Notes" below for instant answers from all 5 Digital Electronics units.'
+            : `Request failed (${response.status})`;
         try {
           const errJson = await response.json();
           if (errJson?.error) errorMessage = String(errJson.error);
         } catch {
-          // ignore
+          // ignore non-JSON body
         }
         setMessages((prev) =>
           prev.map((m) =>
@@ -330,31 +334,38 @@ export const AiTutorDrawer: React.FC = () => {
   };
 
   const loadCourseReference = async (msgId: string, question: string) => {
+    let contentText = '';
     try {
       const res = await fetch('/api/course-reference', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: question }),
       });
-      if (!res.ok) return;
-      const data = (await res.json()) as { content?: string };
-      if (!data.content) return;
-      setMessages((prev) =>
-        prev.map((m) =>
-          m.id === msgId
-            ? {
-                ...m,
-                text: data.content || '',
-                error: false,
-                isStreaming: false,
-                isCourseReference: true,
-              }
-            : m
-        )
-      );
+      if (res.ok) {
+        const data = (await res.json()) as { content?: string };
+        if (data.content) contentText = data.content;
+      }
     } catch {
-      // keep error card if offline fetch fails
+      // fall through to local client course reference
     }
+
+    if (!contentText) {
+      contentText = searchClientCourseNotes(question);
+    }
+
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === msgId
+          ? {
+              ...m,
+              text: contentText,
+              error: false,
+              isStreaming: false,
+              isCourseReference: true,
+            }
+          : m
+      )
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
