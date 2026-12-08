@@ -74,19 +74,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#071430]/95 backdrop-blur-md border-b border-blue-800/60 text-white shadow-lg">
-      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 flex items-center justify-between gap-2">
+      {/* Row 1: Brand & Right Utility Controls */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-14 flex items-center justify-between gap-3">
         {/* Brand wordmark */}
         <button
           onClick={() => {
             setActiveView('dashboard');
             setMobileMenuOpen(false);
           }}
-          className="flex items-center gap-2 text-left text-white hover:opacity-90 transition-opacity cursor-pointer shrink-0 min-w-0"
+          className="flex items-center gap-2.5 text-left text-white hover:opacity-90 transition-opacity cursor-pointer shrink-0 min-w-0"
         >
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 flex items-center justify-center text-white shadow-sm shrink-0">
             <Cpu className="w-4 h-4" />
           </div>
-          <div className="hidden xl:block">
+          <div className="hidden sm:block">
             <span className="text-sm font-extrabold tracking-tight font-sans block leading-tight text-white whitespace-nowrap">
               Digital Electronics
             </span>
@@ -96,37 +97,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        {/* Primary Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-0.5 text-xs font-semibold min-w-0">
-          {navItems.map(item => {
-            const Icon = item.icon;
-            const isActive = activeView === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveView(item.id)}
-                className={`px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? 'bg-blue-600 text-white shadow-xs font-bold'
-                    : item.highlight
-                    ? 'text-amber-300 hover:text-white hover:bg-[#102652] font-bold'
-                    : 'text-blue-200/85 hover:text-white hover:bg-[#102652]'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0 hidden xl:inline" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Right Action Controls (No Code Hub, Zero Horizontal Overflow) */}
-        <div className="flex items-center gap-1.5 shrink-0">
+        {/* Right Utility Controls (Dedicated clear row, never overlaps nav tabs) */}
+        <div className="flex items-center gap-2 shrink-0">
           {/* Chart Sheets Button */}
           {onOpenChartModal && (
             <button
               onClick={onOpenChartModal}
-              className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-sky-200 bg-[#0D2149] hover:bg-[#143066] border border-blue-700/60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sky-200 bg-[#0D2149] hover:bg-[#143066] border border-blue-700/60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               title="View Flip-Flops & Logic Gates Chart Sheets"
             >
               <Layers className="w-3.5 h-3.5 text-sky-400" />
@@ -198,6 +175,37 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+      </div>
+
+      {/* Row 2: Dedicated Course Navigation Bar (Desktop) */}
+      <div className="hidden lg:block border-t border-blue-800/50 bg-[#050F28]/95">
+        <nav className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-11 flex items-center justify-between gap-1.5 text-xs font-semibold overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1 min-w-0">
+            {navItems.map(item => {
+              const Icon = item.icon;
+              const isActive = activeView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveView(item.id)}
+                  className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-blue-600 text-white shadow-xs font-bold'
+                      : item.highlight
+                      ? 'text-amber-300 hover:text-white hover:bg-[#102652] font-bold'
+                      : 'text-blue-200/85 hover:text-white hover:bg-[#102652]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[11px] font-mono text-blue-300/65 whitespace-nowrap hidden xl:inline shrink-0">
+            JNTUH R18 / R22 · AICTE
+          </span>
+        </nav>
       </div>
 
       {/* Mobile Drawer */}

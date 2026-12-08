@@ -179,7 +179,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] bg-[#040B1B] text-slate-100 overflow-hidden font-sans print:bg-white print:text-slate-900">
+    <div className="flex flex-col h-[calc(100vh-57px)] lg:h-[calc(100vh-102px)] bg-[#040B1B] text-slate-100 overflow-hidden font-sans print:bg-white print:text-slate-900">
       {/* Top Banner & PDF Search Control Bar */}
       <div className="bg-[#071430] border-b border-blue-800/60 text-white px-4 py-2.5 shrink-0 z-30 shadow-md print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">

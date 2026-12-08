@@ -678,7 +678,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
           {/* Left Column: YouTube Video Player */}
           {viewMode === 'sideBySide' && (
             <div className="lg:col-span-5 space-y-4">
-              <div className="sticky top-20 bg-[#0B1B3B] rounded-3xl p-5 border border-blue-800/70 text-white shadow-xl space-y-4">
+              <div className="sticky top-20 lg:top-[116px] bg-[#0B1B3B] rounded-3xl p-5 border border-blue-800/70 text-white shadow-xl space-y-4">
                 <div className="flex items-center justify-between border-b border-blue-800/60 pb-3">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center text-white">

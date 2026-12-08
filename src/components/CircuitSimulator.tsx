@@ -186,10 +186,10 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
   };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-64px)] bg-[#040B1B] text-slate-100 selection:bg-blue-600 selection:text-white">
+    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-57px)] lg:min-h-[calc(100vh-102px)] bg-[#040B1B] text-slate-100 selection:bg-blue-600 selection:text-white">
       {/* Left Panel: Circuit Directory (Can be collapsed in focus mode) */}
       {!isFocusMode && (
-        <aside className="w-full lg:w-80 bg-[#071430] border-r border-blue-800/60 flex flex-col shrink-0 lg:max-h-[calc(100vh-64px)] lg:sticky lg:top-16">
+        <aside className="w-full lg:w-80 bg-[#071430] border-r border-blue-800/60 flex flex-col shrink-0 lg:max-h-[calc(100vh-102px)] lg:sticky lg:top-[102px]">
           {/* Search Bar */}
           <div className="p-4 border-b border-blue-800/60 bg-[#0B1B3B]/60">
             <div className="flex items-center justify-between mb-2">
