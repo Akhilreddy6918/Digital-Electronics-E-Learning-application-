@@ -28,12 +28,12 @@ interface ChatMessage {
 }
 
 const STARTER_PROMPTS = [
-  'What is Digital Electronics? Give a complete overview of all 5 units',
-  'Explain DeMorgan\'s theorems with truth tables and NAND equivalence',
-  'How does a 4-variable K-Map handle Don\'t Care conditions?',
-  'Explain the Race-Around condition in JK Flip-Flops and Master-Slave fix',
-  'Compare TTL and CMOS logic families (Noise Margin, Fan-out, Power)',
-  'Design a 1-bit Full Adder using two Half Adders',
+  'What are Logic Gates? Give truth tables & Universal NAND/NOR realization',
+  'Explain BJT vs MOSFET biasing and small-signal amplifier operation',
+  'How does an Op-Amp (741) work in Inverting & Non-Inverting modes?',
+  'Explain Nyquist Sampling Theorem, Fourier & Z-Transforms in Signals/DSP',
+  'Compare 8085, 8086 Microprocessors and 8051 Microcontroller architectures',
+  'Explain AM, FM, PCM & BPSK/QPSK modulation for ECE Communication Systems',
 ];
 
 function FormattedAiText({ text }: { text: string }) {
@@ -128,7 +128,7 @@ export const AiTutorDrawer: React.FC = () => {
     {
       id: 'welcome',
       role: 'model',
-      text: 'Hello! I am your **Digital Electronics AI Tutor**. Ask me anything about Number Systems, Boolean Algebra, K-Maps, Logic Gates, Flip-Flops, Counters, Memory Devices, or JNTUH exam questions.',
+      text: 'Hello! I am your **All-Subject ECE & Digital Electronics AI Tutor**. Ask me ANY question an ECE student faces—Digital Electronics, Analog/Op-Amps, BJT/MOSFET, Signals & DSP, Control Systems, Communications, 8085/8086/8051/Embedded, VLSI/Verilog, Networks, Coding, Labs, Projects, or GATE/Exams.',
     },
   ]);
   const [input, setInput] = useState<string>('');
@@ -189,36 +189,67 @@ export const AiTutorDrawer: React.FC = () => {
         : 'unit-1';
     void recordAiQuestionAsked(unitGuess, trimmed);
 
+    const payloadBody = (stream: boolean) =>
+      JSON.stringify({
+        message: trimmed,
+        history: historyToSend,
+        context: {
+          activeView: aiTutorContext.activeView,
+          unitTitle: aiTutorContext.unitTitle,
+          topic: aiTutorContext.topic,
+          circuitName: aiTutorContext.circuitName,
+        },
+        stream,
+      });
+
+    const showStaticReferenceFallback = () => {
+      const refText = searchClientCourseNotes(trimmed);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === assistantId
+            ? {
+                ...m,
+                text: refText,
+                error: false,
+                isStreaming: false,
+                isCourseReference: true,
+                failedQuestion: trimmed,
+              }
+            : m
+        )
+      );
+    };
+
     try {
       const response = await fetch('/api/ai-tutor', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: trimmed,
-          history: historyToSend,
-          context: {
-            activeView: aiTutorContext.activeView,
-            unitTitle: aiTutorContext.unitTitle,
-            topic: aiTutorContext.topic,
-            circuitName: aiTutorContext.circuitName,
-          },
-          stream: true,
-        }),
+        body: payloadBody(true),
       });
 
       const contentType = response.headers.get('content-type') || '';
 
       if (!response.ok) {
-        let errorMessage =
-          response.status === 404
-            ? 'Live AI endpoint is unavailable on this static URL. Click "View Course Study Notes" below for instant answers from all 5 Digital Electronics units.'
-            : `Request failed (${response.status})`;
+        let errorMessage = `Request failed (${response.status})`;
+        let hasJsonError = false;
         try {
           const errJson = await response.json();
-          if (errJson?.error) errorMessage = String(errJson.error);
+          if (errJson?.error) {
+            errorMessage = String(errJson.error);
+            hasJsonError = true;
+          }
         } catch {
-          // ignore non-JSON body
+          // non-JSON response (such as static-host HTML 404 page)
         }
+
+        // If static hosting URL lacks the Express backend (/api/ai-tutor returns HTML 404),
+        // seamlessly answer from the built-in ECE & Digital Electronics Reference without a red error box.
+        if (response.status === 404 && !hasJsonError) {
+          showStaticReferenceFallback();
+          setIsSending(false);
+          return;
+        }
+
         setMessages((prev) =>
           prev.map((m) =>
             m.id === assistantId
@@ -289,6 +320,29 @@ export const AiTutorDrawer: React.FC = () => {
           }
         }
 
+        if (!accumulated.trim()) {
+          // Automatic non-streaming fallback if stream closed empty before first token
+          const fallbackRes = await fetch('/api/ai-tutor', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payloadBody(false),
+          });
+          if (fallbackRes.ok) {
+            const fallbackJson = await fallbackRes.json();
+            if (fallbackJson?.answer) {
+              setMessages((prev) =>
+                prev.map((m) =>
+                  m.id === assistantId
+                    ? { ...m, text: String(fallbackJson.answer), isStreaming: false }
+                    : m
+                )
+              );
+              setIsSending(false);
+              return;
+            }
+          }
+        }
+
         setMessages((prev) =>
           prev.map((m) =>
             m.id === assistantId
@@ -311,6 +365,35 @@ export const AiTutorDrawer: React.FC = () => {
         );
       }
     } catch (error: unknown) {
+      // Retry once non-streaming in case SSE streaming was interrupted by a proxy
+      try {
+        const retryRes = await fetch('/api/ai-tutor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payloadBody(false),
+        });
+        if (retryRes.ok) {
+          const retryJson = await retryRes.json();
+          if (retryJson?.answer) {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId
+                  ? { ...m, text: String(retryJson.answer), isStreaming: false }
+                  : m
+              )
+            );
+            setIsSending(false);
+            return;
+          }
+        } else if (retryRes.status === 404) {
+          showStaticReferenceFallback();
+          setIsSending(false);
+          return;
+        }
+      } catch {
+        // proceed to display original error
+      }
+
       const msg =
         error instanceof Error
           ? error.message
@@ -421,7 +504,7 @@ export const AiTutorDrawer: React.FC = () => {
                   {
                     id: 'welcome',
                     role: 'model',
-                    text: 'Chat cleared. Ask any Digital Electronics, Boolean Algebra, Circuit, or Exam question!',
+                    text: 'Chat cleared. Ask ANY ECE engineering, Digital Electronics, Analog, Signals, Communications, VLSI, Microprocessor, Coding, or Exam question!',
                   },
                 ])
               }
@@ -509,29 +592,43 @@ export const AiTutorDrawer: React.FC = () => {
                 )}
 
                 {msg.role === 'model' && msg.text && !msg.isStreaming && !msg.error && (
-                  <div className="mt-2 pt-2 border-t border-blue-800/50 flex items-center justify-between text-[11px] text-blue-300/70">
+                  <div className="mt-2 pt-2 border-t border-blue-800/50 flex items-center justify-between gap-2 text-[11px] text-blue-300/70">
                     <span>
                       {msg.isCourseReference
-                        ? 'Digital Electronics Course Notes Reference'
+                        ? 'ECE & Digital Electronics Study Reference (Static URL Mode)'
                         : 'AI Tutor Response'}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(msg.id, msg.text)}
-                      className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
-                    >
-                      {copiedId === msg.id ? (
-                        <>
-                          <Check className="w-3 h-3 text-emerald-400" />
-                          <span className="text-emerald-400">Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" />
-                          <span>Copy</span>
-                        </>
+                    <div className="flex items-center gap-3 shrink-0">
+                      {msg.isCourseReference && msg.failedQuestion && (
+                        <button
+                          type="button"
+                          disabled={isSending}
+                          onClick={() => void sendQuestion(msg.failedQuestion!)}
+                          className="inline-flex items-center gap-1 text-sky-300 hover:text-white transition-colors cursor-pointer"
+                          title="Retry on Live AI Server"
+                        >
+                          <RotateCcw className="w-3 h-3" />
+                          <span>Retry Live AI</span>
+                        </button>
                       )}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(msg.id, msg.text)}
+                        className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
+                      >
+                        {copiedId === msg.id ? (
+                          <>
+                            <Check className="w-3 h-3 text-emerald-400" />
+                            <span className="text-emerald-400">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3 h-3" />
+                            <span>Copy</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -579,7 +676,7 @@ export const AiTutorDrawer: React.FC = () => {
                   void sendQuestion(input);
                 }
               }}
-              placeholder="Ask any Digital Electronics or exam question..."
+              placeholder="Ask ANY ECE or Digital Electronics question (circuits, signals, VLSI, 8086, coding, exams)..."
               className="flex-1 resize-none px-3.5 py-2.5 text-sm bg-[#050E24] border border-blue-800/70 rounded-xl text-white placeholder-blue-300/45 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-400"
               disabled={isSending}
             />
@@ -600,7 +697,7 @@ export const AiTutorDrawer: React.FC = () => {
             <span>Press Enter to send · Shift+Enter for new line</span>
             <span className="inline-flex items-center gap-1">
               <BookOpen className="w-3 h-3" />
-              <span>JNTUH R18/R22 &amp; AICTE Aligned</span>
+              <span>All ECE Subjects · JNTUH R18/R22</span>
             </span>
           </div>
         </form>

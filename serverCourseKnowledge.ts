@@ -71,6 +71,67 @@ Core Ideas:
 - Unit V: Memory Classification (ROM, PROM, EPROM, EEPROM), SRAM vs DRAM Read/Write Cell Operations, Memory Decoding, PLA, PAL, PLD Implementation Tables, CPLD & FPGA overview.
 Prescribed Textbooks: Morris Mano (Digital Design), A. Anand Kumar (Switching Theory and Logic Design), Zvi Kohavi (Switching and Finite Automata Theory), Thomas L. Floyd (Digital Fundamentals).`,
   },
+  {
+    id: 'ece-analog-edc',
+    source: 'overview',
+    unitId: 'ece-analog',
+    title: 'Electronic Devices & Analog Circuits (Diode, BJT, MOSFET, Op-Amp, Oscillators)',
+    keywords: ['diode', 'zener', 'rectifier', 'bjt', 'transistor', 'mosfet', 'fet', 'op amp', 'opamp', '741', 'amplifier', 'oscillator', 'analog', 'edc', 'barkhausen'],
+    text: `Key Analog & Electronic Devices Concepts for ECE:
+- PN Junction & Zener Diode: Forward knee voltage (~0.7V Si, ~0.3V Ge). Zener operates in reverse breakdown as a voltage regulator.
+- BJT (Bipolar Junction Transistor): Current-controlled device (Ic = beta * Ib). Modes: Active (amplification), Cutoff (OFF), Saturation (ON switch). Configurations: CE (highest power/voltage gain, 180 deg phase shift), CB, CC (emitter follower, high input impedance).
+- MOSFET: Voltage-controlled device with very high gate input impedance. Regions: Cutoff (Vgs < Vth), Triode/Ohmic (Vds < Vgs - Vth), Saturation (Vds >= Vgs - Vth, Id = 0.5*k*(Vgs - Vth)^2).
+- Op-Amp (741): Ideal specs (Infinite open-loop gain, infinite Rin, zero Rout, infinite CMRR & slew rate). Inverting gain = -Rf/R1; Non-inverting gain = 1 + Rf/R1; Integrator, Differentiator, Schmitt Trigger.
+- Oscillators (Barkhausen Criterion): Loop gain |A*beta| = 1 and phase shift = 0 deg or 360 deg (RC Phase Shift, Wien Bridge, Hartley, Colpitts, Crystal).`,
+  },
+  {
+    id: 'ece-signals-dsp-control',
+    source: 'overview',
+    unitId: 'ece-signals',
+    title: 'Signals & Systems, DSP & Control Systems (Transforms, Sampling, Stability)',
+    keywords: ['signal', 'signals', 'fourier', 'laplace', 'z transform', 'dsp', 'fft', 'dft', 'fir', 'iir', 'sampling', 'nyquist', 'control', 'bode', 'routh', 'pid', 'root locus'],
+    text: `Core Signals, DSP & Control Systems Equations for ECE:
+- Sampling Theorem (Nyquist): To reconstruct a bandlimited signal (max frequency fm), sampling rate fs >= 2*fm (Nyquist rate). fs < 2*fm causes aliasing.
+- Transforms: Continuous Fourier (frequency spectrum), Laplace Transform (s = sigma + jw, handles unstable systems & initial conditions), Z-Transform (discrete-time, ROC outside outermost pole for causal system; poles inside unit circle |z| < 1 for BIBO stability).
+- FIR vs IIR Filters: FIR has linear phase & is always stable (only zeros). IIR achieves sharper cutoff with lower order using poles & zeros (Butterworth, Chebyshev).
+- Control Systems: Open-loop vs Closed-loop (feedback reduces sensitivity & steady-state error). Routh-Hurwitz tests absolute stability from characteristic polynomial (no sign changes in 1st column). Bode plot gives Gain Margin & Phase Margin; PID combines Proportional, Integral (eliminates steady-state error), and Derivative (improves transient damping).`,
+  },
+  {
+    id: 'ece-communications',
+    source: 'overview',
+    unitId: 'ece-comm',
+    title: 'Analog & Digital Communication Systems (AM, FM, PCM, Modulation, Shannon)',
+    keywords: ['communication', 'modulation', 'am', 'fm', 'pm', 'pcm', 'ask', 'fsk', 'psk', 'qpsk', 'qam', 'shannon', 'snr', 'bandwidth', 'superheterodyne', 'antenna', 'optical'],
+    text: `Communication Systems Essentials for ECE:
+- AM (Amplitude Modulation): Pt = Pc * (1 + mu^2 / 2), BW = 2*fm. Variants: DSB-SC (saves carrier power), SSB-SC (saves 50% bandwidth).
+- FM (Frequency Modulation): Constant envelope, high noise immunity, Carson's Rule BW = 2*(delta_f + fm) = 2*(beta + 1)*fm.
+- PCM (Pulse Code Modulation): Sampling -> Quantization (SQNR ≈ 1.76 + 6.02*n dB for n bits/sample) -> Encoding.
+- Digital Passband Modulation: ASK, FSK, BPSK (best noise performance among binary schemes), QPSK (2 bits/symbol), QAM (combines amplitude + phase for high spectral efficiency in 4G/5G/Wi-Fi).
+- Shannon-Hartley Channel Capacity: C = B * log2(1 + S/N) bits/sec.`,
+  },
+  {
+    id: 'ece-microprocessors-vlsi',
+    source: 'overview',
+    unitId: 'ece-mp-vlsi',
+    title: 'Microprocessors (8085/8086/8051/ARM), Embedded IoT & VLSI/Verilog',
+    keywords: ['8085', '8086', '8051', 'arm', 'microprocessor', 'microcontroller', 'embedded', 'iot', 'arduino', 'esp32', 'uart', 'spi', 'i2c', 'vlsi', 'verilog', 'vhdl', 'cmos', 'sta', 'setup', 'hold'],
+    text: `Microprocessors, Embedded Systems & VLSI Highlights for ECE:
+- 8085 vs 8086: 8085 is 8-bit (16-bit address bus, 64KB memory). 8086 is 16-bit (20-bit address bus, 1MB memory, pipelined BIU + EU, segmented memory: Physical Addr = Segment*10H + Offset).
+- 8051 Microcontroller: 8-bit Harvard architecture, 4KB ROM, 128B RAM, 4 I/O ports (32 pins), 2 timers, 1 UART, 5 interrupt sources.
+- Serial Protocols: UART (asynchronous TX/RX, baud rate), SPI (full-duplex synchronous, MOSI/MISO/SCLK/SS, fast), I2C (2-wire open-drain SDA/SCL with 7-bit addressing).
+- VLSI & CMOS: Static CMOS consumes near-zero static power; dynamic power P = alpha * C * Vdd^2 * f. Setup time = data stable BEFORE clock edge; Hold time = data stable AFTER clock edge.`,
+  },
+  {
+    id: 'ece-networks-emft',
+    source: 'overview',
+    unitId: 'ece-networks',
+    title: 'Network Analysis, Electromagnetics (EMFT) & Microwave / Antennas',
+    keywords: ['kvl', 'kcl', 'thevenin', 'norton', 'superposition', 'rlc', 'resonance', 'two port', 'maxwell', 'smith chart', 'vswr', 'transmission line', 'waveguide', 'emft', 'antenna'],
+    text: `Network Theory & EMFT Essentials for ECE:
+- Network Theorems: KCL (sum of currents at node = 0), KVL (sum of voltages in loop = 0), Thevenin (Vth in series with Rth), Maximum Power Transfer (RL = Rth for DC; ZL = Zth* conjugate for AC). Series RLC resonance: f0 = 1 / (2*pi*sqrt(LC)), Q = (1/R)*sqrt(L/C).
+- Maxwell's Equations: Gauss's Law (E & B), Faraday's Law (curl E = -dB/dt), Ampere-Maxwell Law (curl H = J + dD/dt).
+- Transmission Lines: Reflection coefficient Gamma = (ZL - Z0)/(ZL + Z0); VSWR = (1 + |Gamma|)/(1 - |Gamma|). Quarter-wave transformer matches Z0 = sqrt(Zin * ZL).`,
+  },
 ];
 
 let cachedIndex: CourseSnippet[] | null = null;

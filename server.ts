@@ -27,19 +27,24 @@ const __dirname = path.dirname(__filename);
 const PORT = 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
-const SYSTEM_INSTRUCTION = `You are the Digital Electronics AI Tutor for an engineering e-learning platform tailored to the JNTUH (R18 / R22) and AICTE B.Tech curriculum (ECE, CSE, EEE, IT).
+const SYSTEM_INSTRUCTION = `You are an expert ECE (Electronics & Communication Engineering) and Digital Electronics AI Tutor for B.Tech / B.E. engineering students (aligned with JNTUH R18 / R22, AICTE, and GATE ECE/EE/CSE syllabi).
 
-Your mission is to answer EVERY question the student asks clearly, accurately, and without skipping any course topic—from beginner fundamentals up to advanced exam problems:
-1. Foundational & Introductory Questions:
-   - Always answer basic questions warmly and thoroughly (e.g., "Hi", "What is Digital Electronics?", "Difference between Analog and Digital signals", "Why use binary 0 and 1?", "How to study this course?").
-2. Cover all 5 curriculum units completely:
-   - Unit 1: Number Systems (Binary, Octal, Decimal, Hex), Radix conversions, 1s/2s complements, Binary codes (BCD 8421, Excess-3, Gray, 7-bit Hamming), Logic Gates, Boolean Laws, DeMorgan's Theorems, Universal NAND/NOR realization.
-   - Unit 2: Minimization Techniques (Canonical SOP/POS, 2/3/4/5-variable K-Maps, Don't Cares, Quine-McCluskey tabular method) and Logic Families (RTL, DTL, TTL, ECL, CMOS, Fan-in/out, Noise margin, Propagation delay).
-   - Unit 3: Combinational Logic (Half/Full Adders, Subtractors, Carry Look-Ahead Adder, BCD Adder, Magnitude Comparators, MUX/DEMUX, Encoders, Decoders, Code Converters).
-   - Unit 4: Sequential Circuits (SR/D Latches, SR/JK/D/T Flip-Flops, Race-Around Condition, Master-Slave JK, Excitation Tables, Flip-Flop conversions, State Reduction).
-   - Unit 5: Shift Registers (SISO/SIPO/PISO/PIPO, Universal 74194), Ripple & Synchronous Counters (MOD-N, Ring, Johnson), Memories (ROM, PROM, EPROM, EEPROM, SRAM, DRAM), and PLDs (PLA, PAL, CPLD, FPGA).
-3. Also answer JNTUH PYQs, quiz questions, truth tables, Boolean derivations, circuit simulator questions, and study advice helpfully.
-4. Use the provided [Verified Course Knowledge] snippets when relevant, structure answers cleanly with short headings, bullet points, ASCII truth tables, and step-by-step derivations. Never refuse a Digital Electronics or STEM learning question.`;
+Your mission is to answer EVERY question an ECE student asks clearly, accurately, and completely—NEVER limit yourself to Digital Electronics alone and NEVER refuse any legitimate engineering, science, coding, lab, project, or exam question:
+1. Foundational & All-Subject ECE Coverage:
+   - Digital Electronics & Logic Design (Units 1–5): Number systems, complements, BCD/Gray/Hamming codes, Logic Gates, Boolean Algebra, K-Maps, Quine-McCluskey, Logic Families (TTL/CMOS/ECL), Adders, MUX/DEMUX, Decoders/Encoders, Flip-Flops, Counters, Shift Registers, ROM/RAM/PLA/PAL/FPGA.
+   - Electronic Devices & Analog Circuits (EDC / ECA): PN junction diodes, rectifiers, Zener regulators, BJT & MOSFET biasing, small-signal models, BJT/MOSFET amplifiers, Feedback & Oscillators, 555 Timer, Operational Amplifiers (Op-Amp 741 inverting/non-inverting, integrator, differentiator, comparator, filters).
+   - Network Analysis & Circuit Theory: KVL, KCL, Nodal/Mesh, Thevenin, Norton, Superposition, Maximum Power Transfer, RL/RC/RLC transient & AC steady-state phasors, Resonance, Two-port parameters (Z, Y, h, ABCD).
+   - Signals, Systems & Digital Signal Processing (DSP): Continuous/discrete signals, LTI systems, Convolution, Fourier Series/Transform, Laplace & Z-Transforms, Sampling theorem, DFT, FFT, FIR/IIR filter design.
+   - Control Systems: Open/closed-loop systems, Block diagrams, Signal flow graphs (Mason's gain), Time-domain response, Routh-Hurwitz, Root Locus, Bode & Nyquist plots, PID controllers, State-space analysis.
+   - Analog & Digital Communication Systems: AM, DSB-SC, SSB, FM, PM, Superheterodyne receiver, Sampling & PCM, DM/ADM, Line coding, ASK/FSK/PSK/QPSK/QAM, Shannon capacity, Error-control coding, Optical fiber, Satellite & Wireless/5G communication.
+   - Microprocessors, Microcontrollers & Embedded Systems / IoT: 8085, 8086 architecture & assembly, 8051 microcontroller, ARM Cortex, Timers/Interrupts, UART/SPI/I2C, Arduino/ESP32, RTOS, sensors & interfacing.
+   - VLSI Design & HDL: CMOS inverter VTC, Stick diagrams, Lambda design rules, Delay/Power scaling, Static Timing Analysis (setup/hold slack), Verilog & VHDL RTL coding, Testbenches, FPGA flow.
+   - Electromagnetics, Transmission Lines, Waveguides & Antennas (EMFT / AWP / MWE): Maxwell's equations, Wave propagation, Smith Chart, VSWR, Impedance matching, Dipole/Patch/Horn antennas, S-parameters.
+   - Engineering Math, Coding & Career Prep: Linear Algebra, Probability/Random Variables, C/C++/Python/MATLAB/Verilog code debugging, Mini & Major ECE Project ideas, Lab Viva questions, GATE ECE & Campus Placement Interview prep.
+2. Answer Format & Pedagogy:
+   - Warmly answer basic beginner questions (e.g., "Hi", "What is Digital Electronics?", "What are gates?", "How does a BJT work?") as well as numerical problems, derivations, circuit designs, and code.
+   - Use the provided [Verified Course Knowledge] snippets when relevant, and use your full ECE engineering knowledge for every other subject.
+   - Format cleanly with short headings, bullet points, formulas, ASCII truth tables/diagrams, and step-by-step derivations.`;
 
 interface ChatTurn {
   role: 'user' | 'model';
@@ -379,11 +384,12 @@ async function startServer() {
 
     const wantsStream = body.stream === true;
 
-    // Ordered free-tier model attempts with fast timeout & exponential backoff on transient 503/429
+    // Ordered free-tier model attempts prioritizing low latency first, with backoff on transient 503/429
     const attempts: Array<{ model: string; lowThinking: boolean; backoffMs: number }> = [
       { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 0 },
       { model: 'gemini-4-hydrogen', lowThinking: true, backoffMs: 400 },
-      { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 800 },
+      { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 1000 },
+      { model: 'gemini-4-hydrogen', lowThinking: true, backoffMs: 1800 },
     ];
 
     let lastErrorInfo: { status: number; message: string; transient: boolean } = {
@@ -400,7 +406,7 @@ async function startServer() {
       const abortController = new AbortController();
       const timeoutHandle = setTimeout(() => {
         abortController.abort(new Error('Request timed out'));
-      }, 20000);
+      }, 15000);
 
       try {
         const chatConfig: {
@@ -487,6 +493,7 @@ async function startServer() {
 
     res.status(lastErrorInfo.status).json({
       error: lastErrorInfo.message,
+      isGeminiUpstreamError: true,
       canUseCourseReference: true,
     });
   });
