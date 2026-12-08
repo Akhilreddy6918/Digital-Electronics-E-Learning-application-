@@ -367,9 +367,9 @@ async function startServer() {
       }
     }
 
-    const knowledgeHits = retrieveCourseContext(rawMessage, unitTitleHint, 3);
+    const knowledgeHits = retrieveCourseContext(rawMessage, unitTitleHint, 2);
     const courseGrounding = knowledgeHits
-      .map((hit) => `### ${hit.title}\n${hit.text.slice(0, 900)}`)
+      .map((hit) => `### ${hit.title}\n${hit.text.slice(0, 700)}`)
       .join('\n\n');
 
     const promptSections: string[] = [];
@@ -385,11 +385,11 @@ async function startServer() {
     const wantsStream = body.stream === true;
 
     // Ordered free-tier model attempts prioritizing low latency first, with backoff on transient 503/429
-    const attempts: Array<{ model: string; lowThinking: boolean; backoffMs: number }> = [
-      { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 0 },
-      { model: 'gemini-4-hydrogen', lowThinking: true, backoffMs: 400 },
-      { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 1000 },
-      { model: 'gemini-4-hydrogen', lowThinking: true, backoffMs: 1800 },
+    const attempts: Array<{ model: string; lowThinking: boolean; backoffMs: number; timeoutMs: number }> = [
+      { model: 'gemini-4-hydrogen', lowThinking: true, backoffMs: 0, timeoutMs: 12000 },
+      { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 300, timeoutMs: 12000 },
+      { model: 'gemini-4-hydrogen', lowThinking: true, backoffMs: 800, timeoutMs: 14000 },
+      { model: 'gemini-3.1-flash-lite', lowThinking: false, backoffMs: 1400, timeoutMs: 14000 },
     ];
 
     let lastErrorInfo: { status: number; message: string; transient: boolean } = {
@@ -406,7 +406,7 @@ async function startServer() {
       const abortController = new AbortController();
       const timeoutHandle = setTimeout(() => {
         abortController.abort(new Error('Request timed out'));
-      }, 15000);
+      }, attempt.timeoutMs);
 
       try {
         const chatConfig: {
@@ -491,10 +491,12 @@ async function startServer() {
       }
     }
 
+    const fallbackStudyRef = buildCourseStudyResponse(rawMessage);
     res.status(lastErrorInfo.status).json({
       error: lastErrorInfo.message,
       isGeminiUpstreamError: true,
       canUseCourseReference: true,
+      fallbackReference: fallbackStudyRef.content,
     });
   });
 
@@ -526,6 +528,7 @@ async function startServer() {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

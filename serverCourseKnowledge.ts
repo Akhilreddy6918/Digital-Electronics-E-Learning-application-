@@ -132,6 +132,17 @@ Prescribed Textbooks: Morris Mano (Digital Design), A. Anand Kumar (Switching Th
 - Maxwell's Equations: Gauss's Law (E & B), Faraday's Law (curl E = -dB/dt), Ampere-Maxwell Law (curl H = J + dD/dt).
 - Transmission Lines: Reflection coefficient Gamma = (ZL - Z0)/(ZL + Z0); VSWR = (1 + |Gamma|)/(1 - |Gamma|). Quarter-wave transformer matches Z0 = sqrt(Zin * ZL).`,
   },
+  {
+    id: 'ece-basics-coding-ohms',
+    source: 'overview',
+    unitId: 'ece-basics',
+    title: 'Fundamental Electrical Laws, Coding (C/Python/Verilog) & ECE Lab Prep',
+    keywords: ['ohm', 'ohms law', 'voltage', 'current', 'resistance', 'power', 'capacitor', 'inductor', 'verilog', 'embedded c', 'python', 'matlab', 'project', 'viva', 'gate', 'ece'],
+    text: `Fundamental ECE Laws & Coding Quick Reference:
+- Ohm's Law & Power: V = I * R (at constant temperature); Electrical Power P = V * I = I^2 * R = V^2 / R. Capacitor: i = C * (dV/dt); Inductor: v = L * (dI/dt).
+- Semiconductor Basics: Silicon bandgap ~1.1 eV, diode forward drop ~0.7V; Intrinsic vs Extrinsic (N-type pentavalent donors, P-type trivalent acceptors).
+- ECE Programming & HDL: Embedded C (bit masking PORT |= (1<<n), volatile registers, ISR), Verilog HDL (module/endmodule, assign for combinational, always @(posedge clk) for flip-flops), Python/MATLAB for DSP & control simulations.`,
+  },
 ];
 
 let cachedIndex: CourseSnippet[] | null = null;

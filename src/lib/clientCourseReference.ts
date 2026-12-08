@@ -41,6 +41,11 @@ const ECE_TOPICS: Array<{ title: string; keywords: string[]; body: string }> = [
     keywords: ['kvl', 'kcl', 'thevenin', 'norton', 'superposition', 'rlc', 'resonance', 'two port', 'maxwell', 'smith chart', 'vswr', 'transmission line', 'waveguide', 'emft', 'antenna'],
     body: `- **Circuit Theorems**: KCL (node current sum = 0), KVL (loop voltage sum = 0), Thevenin/Norton equivalents, Max Power Transfer (RL = Rth DC; ZL = Zth* AC).\n- **Series RLC Resonance**: f0 = 1/(2*pi*sqrt(LC)), Q = (1/R)*sqrt(L/C).\n- **EMFT & Transmission Lines**: Maxwell's equations; Reflection Gamma = (ZL - Z0)/(ZL + Z0); VSWR = (1 + |Gamma|)/(1 - |Gamma|); Quarter-wave matching Z0 = sqrt(Zin*ZL).`,
   },
+  {
+    title: "Fundamental Electrical Laws, Semiconductors & ECE Coding (C / Verilog / MATLAB)",
+    keywords: ['ohm', 'ohms', 'voltage', 'current', 'resistance', 'power', 'capacitor', 'inductor', 'semiconductor', 'verilog', 'embedded c', 'python', 'matlab', 'viva', 'project', 'ece'],
+    body: `- **Ohm's Law & Power**: \`V = I * R\` (at constant temperature); Power \`P = V * I = I^2 * R = V^2 / R\`. Capacitor: \`i = C * dV/dt\`; Inductor: \`v = L * dI/dt\`.\n- **Semiconductor Basics**: Silicon bandgap ~1.1 eV, diode knee ~0.7V; N-type uses pentavalent donors (electrons majority), P-type uses trivalent acceptors (holes majority).\n- **ECE Coding & Verilog**: Embedded C bit manipulation (\`PORT |= (1 << n)\`, \`volatile\` ISR flags); Verilog \`assign\` for combinational gates and \`always @(posedge clk)\` for sequential Flip-Flops.`,
+  },
 ];
 
 export function searchClientCourseNotes(query: string): string {

@@ -25,6 +25,7 @@ interface ChatMessage {
   error?: boolean;
   failedQuestion?: string;
   isCourseReference?: boolean;
+  noticeText?: string;
 }
 
 const STARTER_PROMPTS = [
@@ -202,7 +203,7 @@ export const AiTutorDrawer: React.FC = () => {
         stream,
       });
 
-    const showStaticReferenceFallback = () => {
+    const showStaticReferenceFallback = (notice?: string) => {
       const refText = searchClientCourseNotes(trimmed);
       setMessages((prev) =>
         prev.map((m) =>
@@ -214,6 +215,7 @@ export const AiTutorDrawer: React.FC = () => {
                 isStreaming: false,
                 isCourseReference: true,
                 failedQuestion: trimmed,
+                noticeText: notice,
               }
             : m
         )
@@ -232,20 +234,48 @@ export const AiTutorDrawer: React.FC = () => {
       if (!response.ok) {
         let errorMessage = `Request failed (${response.status})`;
         let hasJsonError = false;
+        let serverFallbackRef = '';
         try {
           const errJson = await response.json();
           if (errJson?.error) {
             errorMessage = String(errJson.error);
             hasJsonError = true;
           }
+          if (typeof errJson?.fallbackReference === 'string' && errJson.fallbackReference.trim()) {
+            serverFallbackRef = errJson.fallbackReference;
+          }
         } catch {
           // non-JSON response (such as static-host HTML 404 page)
         }
 
         // If static hosting URL lacks the Express backend (/api/ai-tutor returns HTML 404),
-        // seamlessly answer from the built-in ECE & Digital Electronics Reference without a red error box.
+        // seamlessly answer from the built-in ECE & Digital Electronics Reference.
         if (response.status === 404 && !hasJsonError) {
-          showStaticReferenceFallback();
+          showStaticReferenceFallback(
+            'Static URL preview active (no backend). Showing built-in ECE Study Reference — open the Development App URL or publish the Node server for Live AI.'
+          );
+          setIsSending(false);
+          return;
+        }
+
+        // For transient upstream Gemini 503/429 high-demand spikes, display the honest upstream status notice
+        // alongside the verified ECE Study Reference answer + Retry Live AI button so the student is never blocked.
+        if (response.status === 503 || response.status === 429) {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId
+                ? {
+                    ...m,
+                    text: serverFallbackRef || searchClientCourseNotes(trimmed),
+                    error: false,
+                    isStreaming: false,
+                    isCourseReference: true,
+                    failedQuestion: trimmed,
+                    noticeText: `${errorMessage} Showing verified ECE Study Reference while Gemini models recover.`,
+                  }
+                : m
+            )
+          );
           setIsSending(false);
           return;
         }
@@ -386,7 +416,36 @@ export const AiTutorDrawer: React.FC = () => {
             return;
           }
         } else if (retryRes.status === 404) {
-          showStaticReferenceFallback();
+          showStaticReferenceFallback(
+            'Static URL preview active (no backend). Showing built-in ECE Study Reference.'
+          );
+          setIsSending(false);
+          return;
+        } else if (retryRes.status === 503 || retryRes.status === 429) {
+          let errNotice = 'Gemini AI models are currently busy with high demand.';
+          let serverRef = '';
+          try {
+            const errJson = await retryRes.json();
+            if (errJson?.error) errNotice = String(errJson.error);
+            if (typeof errJson?.fallbackReference === 'string') serverRef = errJson.fallbackReference;
+          } catch {
+            // ignore
+          }
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId
+                ? {
+                    ...m,
+                    text: serverRef || searchClientCourseNotes(trimmed),
+                    error: false,
+                    isStreaming: false,
+                    isCourseReference: true,
+                    failedQuestion: trimmed,
+                    noticeText: `${errNotice} Showing verified ECE Study Reference while Gemini models recover.`,
+                  }
+                : m
+            )
+          );
           setIsSending(false);
           return;
         }
@@ -583,7 +642,15 @@ export const AiTutorDrawer: React.FC = () => {
                     )}
                   </div>
                 ) : msg.text ? (
-                  <FormattedAiText text={msg.text} />
+                  <div className="space-y-2.5">
+                    {msg.noticeText && (
+                      <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200 flex items-start gap-2 leading-snug">
+                        <AlertCircle className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                        <span>{msg.noticeText}</span>
+                      </div>
+                    )}
+                    <FormattedAiText text={msg.text} />
+                  </div>
                 ) : (
                   <div className="flex items-center gap-2 text-xs text-sky-300">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400" />
@@ -595,7 +662,7 @@ export const AiTutorDrawer: React.FC = () => {
                   <div className="mt-2 pt-2 border-t border-blue-800/50 flex items-center justify-between gap-2 text-[11px] text-blue-300/70">
                     <span>
                       {msg.isCourseReference
-                        ? 'ECE & Digital Electronics Study Reference (Static URL Mode)'
+                        ? 'ECE & Digital Electronics Study Reference'
                         : 'AI Tutor Response'}
                     </span>
                     <div className="flex items-center gap-3 shrink-0">
