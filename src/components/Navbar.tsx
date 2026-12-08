@@ -97,24 +97,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        {/* Right Utility Controls (Dedicated clear row, never overlaps nav tabs) */}
+        {/* Right Utility Controls */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Chart Sheets Button */}
-          {onOpenChartModal && (
-            <button
-              onClick={onOpenChartModal}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sky-200 bg-[#0D2149] hover:bg-[#143066] border border-blue-700/60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
-              title="View Flip-Flops & Logic Gates Chart Sheets"
-            >
-              <Layers className="w-3.5 h-3.5 text-sky-400" />
-              <span>Charts</span>
-            </button>
-          )}
+          <span className="hidden md:inline-block text-[11px] font-mono text-blue-300/75 px-2 py-1 rounded-md bg-[#0A1A3C] border border-blue-800/50 whitespace-nowrap">
+            JNTUH R18 / R22 · AICTE
+          </span>
 
-          {/* AI Tutor Launch Button */}
+          {/* Mobile quick AI Tutor Launch Button (< lg only; desktop uses Row 2 aligned beside Books/PYQs) */}
           <button
             onClick={handleOpenAi}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+            className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors shadow-xs cursor-pointer whitespace-nowrap"
             title="Ask AI Tutor any Digital Electronics or study question"
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -130,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Bell className="w-4 h-4 text-sky-400" />
             {unreadAlertsCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.2 rounded bg-rose-600 text-white text-[10px] font-mono font-bold tabular-nums leading-tight">
+              <span className="ml-1 px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-mono font-bold tabular-nums leading-none">
                 {unreadAlertsCount > 9 ? '9+' : unreadAlertsCount}
               </span>
             )}
@@ -177,10 +169,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Row 2: Dedicated Course Navigation Bar (Desktop) */}
+      {/* Row 2: Course Navigation Tabs + Charts & AI Tutor Aligned Right Side of PYQs / Books (Desktop) */}
       <div className="hidden lg:block border-t border-blue-800/50 bg-[#050F28]/95">
-        <nav className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-11 flex items-center justify-between gap-1.5 text-xs font-semibold overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1 min-w-0">
+        <nav className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-11 flex items-center justify-between gap-3 text-xs font-semibold">
+          <div className="flex items-center gap-1 min-w-0 overflow-x-auto scrollbar-none">
             {navItems.map(item => {
               const Icon = item.icon;
               const isActive = activeView === item.id;
@@ -188,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => setActiveView(item.id)}
-                  className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-2.5 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-blue-600 text-white shadow-xs font-bold'
                       : item.highlight
@@ -202,9 +194,29 @@ export const Navbar: React.FC<NavbarProps> = ({
               );
             })}
           </div>
-          <span className="text-[11px] font-mono text-blue-300/65 whitespace-nowrap hidden xl:inline shrink-0">
-            JNTUH R18 / R22 · AICTE
-          </span>
+
+          {/* Right Side of PYQs & Books: Charts and AI Tutor aligned on the same bar */}
+          <div className="flex items-center gap-2 shrink-0 pl-3 border-l border-blue-800/60">
+            {onOpenChartModal && (
+              <button
+                onClick={onOpenChartModal}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sky-200 bg-[#0D2149] hover:bg-[#143066] border border-blue-700/60 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                title="View Flip-Flops & Logic Gates Chart Sheets"
+              >
+                <Layers className="w-3.5 h-3.5 text-sky-400" />
+                <span>Charts</span>
+              </button>
+            )}
+
+            <button
+              onClick={handleOpenAi}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors shadow-xs cursor-pointer whitespace-nowrap"
+              title="Ask AI Tutor any Digital Electronics or study question"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>AI Tutor</span>
+            </button>
+          </div>
         </nav>
       </div>
 
