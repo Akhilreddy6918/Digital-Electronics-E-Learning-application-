@@ -87,39 +87,49 @@ async function startServer() {
 
   // Account creation with Email or Mobile Number + Password
   app.post('/api/auth/register', (req, res) => {
-    const body = (req.body ?? {}) as Record<string, unknown>;
-    const result = registerAccount({
-      displayName: body.displayName,
-      identifier: body.identifier,
-      password: body.password,
-      branch: body.branch,
-      targetExam: body.targetExam,
-    });
-    if (!result.ok) {
-      res.status(result.status).json({ error: result.error });
-      return;
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const result = registerAccount({
+        displayName: body.displayName,
+        identifier: body.identifier,
+        password: body.password,
+        branch: body.branch,
+        targetExam: body.targetExam,
+      });
+      if (!result.ok) {
+        res.status(result.status).json({ error: result.error });
+        return;
+      }
+      res.status(201).json({
+        token: result.token,
+        ...sanitizeAccountView(result.account),
+      });
+    } catch (err) {
+      console.error('Register route error:', err);
+      res.status(500).json({ error: 'Unable to save new account right now. Please retry.' });
     }
-    res.status(201).json({
-      token: result.token,
-      ...sanitizeAccountView(result.account),
-    });
   });
 
   // Credential validation on every login (Email or Mobile Number + Password)
   app.post('/api/auth/login', (req, res) => {
-    const body = (req.body ?? {}) as Record<string, unknown>;
-    const result = loginWithCredentials({
-      identifier: body.identifier,
-      password: body.password,
-    });
-    if (!result.ok) {
-      res.status(result.status).json({ error: result.error });
-      return;
+    try {
+      const body = (req.body ?? {}) as Record<string, unknown>;
+      const result = loginWithCredentials({
+        identifier: body.identifier,
+        password: body.password,
+      });
+      if (!result.ok) {
+        res.status(result.status).json({ error: result.error });
+        return;
+      }
+      res.json({
+        token: result.token,
+        ...sanitizeAccountView(result.account),
+      });
+    } catch (err) {
+      console.error('Login route error:', err);
+      res.status(500).json({ error: 'Unable to validate credentials right now. Please retry.' });
     }
-    res.json({
-      token: result.token,
-      ...sanitizeAccountView(result.account),
-    });
   });
 
   function requireServerAccount(req: express.Request, res: express.Response): string | null {
@@ -480,6 +490,23 @@ async function startServer() {
       canUseCourseReference: true,
     });
   });
+
+  // Ensure any API route error returns structured JSON instead of HTML
+  app.use(
+    '/api',
+    (
+      err: unknown,
+      _req: express.Request,
+      res: express.Response,
+      _next: express.NextFunction
+    ) => {
+      console.error('Unhandled API route error:', err);
+      if (res.headersSent) return;
+      res.status(500).json({
+        error: 'Server encountered an unexpected error. Please try again.',
+      });
+    }
+  );
 
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');

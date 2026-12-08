@@ -593,18 +593,28 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(params),
         });
-        const data = await res.json();
-        if (!res.ok) {
-          const msg = String(data?.error || 'Could not create account.');
+        const rawText = await res.text();
+        let data: Record<string, unknown> | null = null;
+        try {
+          data = rawText ? (JSON.parse(rawText) as Record<string, unknown>) : null;
+        } catch {
+          data = null;
+        }
+
+        if (!res.ok || !data || !data.token) {
+          const msg =
+            (data && typeof data.error === 'string' && data.error) ||
+            `Registration service unavailable (HTTP ${res.status}). Please retry.`;
           setAuthError(msg);
           return { ok: false, error: msg };
         }
         setServerToken(String(data.token));
-        applyServerAccountSnapshot(data);
+        applyServerAccountSnapshot(data as Parameters<typeof applyServerAccountSnapshot>[0]);
+        const prof = data.profile as StudentProfileData | undefined;
         pushToast(
           {
             title: 'Account Created',
-            message: `Welcome ${data.profile?.displayName || 'Student'}! Your progress tracking is live.`,
+            message: `Welcome ${prof?.displayName || 'Student'}! Your progress tracking is live.`,
             severity: 'success',
             actionView: 'progress',
           },
@@ -612,7 +622,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         );
         return { ok: true };
       } catch {
-        const msg = 'Unable to connect to authentication service.';
+        const msg = 'Unable to connect to authentication service. Please check your connection and retry.';
         setAuthError(msg);
         return { ok: false, error: msg };
       } finally {
@@ -633,18 +643,28 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(params),
         });
-        const data = await res.json();
-        if (!res.ok) {
-          const msg = String(data?.error || 'Invalid credentials.');
+        const rawText = await res.text();
+        let data: Record<string, unknown> | null = null;
+        try {
+          data = rawText ? (JSON.parse(rawText) as Record<string, unknown>) : null;
+        } catch {
+          data = null;
+        }
+
+        if (!res.ok || !data || !data.token) {
+          const msg =
+            (data && typeof data.error === 'string' && data.error) ||
+            `Login service unavailable (HTTP ${res.status}). Please retry.`;
           setAuthError(msg);
           return { ok: false, error: msg };
         }
         setServerToken(String(data.token));
-        applyServerAccountSnapshot(data);
+        applyServerAccountSnapshot(data as Parameters<typeof applyServerAccountSnapshot>[0]);
+        const prof = data.profile as StudentProfileData | undefined;
         pushToast(
           {
             title: 'Credentials Verified',
-            message: `Welcome back, ${data.profile?.displayName || 'Student'}! Saved progress restored.`,
+            message: `Welcome back, ${prof?.displayName || 'Student'}! Saved progress restored.`,
             severity: 'success',
             actionView: 'progress',
           },
@@ -652,7 +672,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         );
         return { ok: true };
       } catch {
-        const msg = 'Unable to reach login service. Please retry.';
+        const msg = 'Unable to reach login service. Please check your connection and retry.';
         setAuthError(msg);
         return { ok: false, error: msg };
       } finally {

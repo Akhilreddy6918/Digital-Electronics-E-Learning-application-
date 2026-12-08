@@ -1,16 +1,36 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DATA_DIR = path.resolve(__dirname, '.data');
-const STORE_PATH = path.resolve(DATA_DIR, 'accounts-store.json');
+const PRIMARY_DATA_DIR = path.resolve(__dirname, '.data');
+const FALLBACK_DATA_DIR = path.resolve(os.tmpdir(), 'digital-electronics-auth-store');
+let memoryStoreFallback: StoreSchema | null = null;
 
-if (!STORE_PATH.startsWith(DATA_DIR + path.sep)) {
-  throw new Error('Invalid store path configuration.');
+function resolveWritableDataDir(): string {
+  for (const candidate of [PRIMARY_DATA_DIR, FALLBACK_DATA_DIR]) {
+    try {
+      if (!fs.existsSync(candidate)) {
+        fs.mkdirSync(candidate, { recursive: true, mode: 0o700 });
+      }
+      fs.accessSync(candidate, fs.constants.R_OK | fs.constants.W_OK);
+      const probeFile = path.resolve(candidate, 'accounts-store.json');
+      if (!probeFile.startsWith(candidate + path.sep)) {
+        continue;
+      }
+      if (fs.existsSync(probeFile)) {
+        fs.accessSync(probeFile, fs.constants.R_OK | fs.constants.W_OK);
+      }
+      return candidate;
+    } catch {
+      // Try next writable candidate directory
+    }
+  }
+  return FALLBACK_DATA_DIR;
 }
 
 // Per-process cryptographic fallback when SESSION_SECRET env var is unset
@@ -136,30 +156,38 @@ export function computeUnitMastery(u: StoredUnitProgress): number {
 
 function loadStore(): StoreSchema {
   try {
-    if (!fs.existsSync(STORE_PATH)) {
-      return { accounts: {}, identifierIndex: {} };
-    }
-    const raw = fs.readFileSync(STORE_PATH, 'utf8');
-    const parsed = JSON.parse(raw) as StoreSchema;
-    if (parsed && typeof parsed === 'object' && parsed.accounts && parsed.identifierIndex) {
-      return parsed;
+    const dataDir = resolveWritableDataDir();
+    const storePath = path.resolve(dataDir, 'accounts-store.json');
+    if (storePath.startsWith(dataDir + path.sep) && fs.existsSync(storePath)) {
+      const raw = fs.readFileSync(storePath, 'utf8');
+      const parsed = JSON.parse(raw) as StoreSchema;
+      if (parsed && typeof parsed === 'object' && parsed.accounts && parsed.identifierIndex) {
+        memoryStoreFallback = parsed;
+        return parsed;
+      }
     }
   } catch (err) {
     console.error('Failed to read auth store:', err);
+  }
+  if (memoryStoreFallback) {
+    return memoryStoreFallback;
   }
   return { accounts: {}, identifierIndex: {} };
 }
 
 function saveStore(store: StoreSchema): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
+  memoryStoreFallback = store;
+  const dataDir = resolveWritableDataDir();
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   }
-  const tmpPath = path.resolve(DATA_DIR, `accounts-store.${crypto.randomBytes(6).toString('hex')}.tmp`);
-  if (!tmpPath.startsWith(DATA_DIR + path.sep)) {
+  const storePath = path.resolve(dataDir, 'accounts-store.json');
+  const tmpPath = path.resolve(dataDir, `accounts-store.${crypto.randomBytes(6).toString('hex')}.tmp`);
+  if (!storePath.startsWith(dataDir + path.sep) || !tmpPath.startsWith(dataDir + path.sep)) {
     throw new Error('Invalid temp store path.');
   }
   fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), { encoding: 'utf8', mode: 0o600 });
-  fs.renameSync(tmpPath, STORE_PATH);
+  fs.renameSync(tmpPath, storePath);
 }
 
 export function parseIdentifier(rawInput: unknown):
