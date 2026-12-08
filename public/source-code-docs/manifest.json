@@ -1,0 +1,844 @@
+[
+  {
+    "id": "react-tsx",
+    "name": "React 19 & TSX Components",
+    "fileNameBase": "1_React_TSX_Components",
+    "technology": "React 19 / TypeScript JSX (TSX)",
+    "colorHex": "#0284c7",
+    "summary": "Core user interface, responsive layout shell, interactive circuit sandbox, authentic handwritten notes viewer, YouTube lecture browser, timed quiz engine, and modal sheets.",
+    "fileCount": 25,
+    "lineCount": 8607,
+    "byteCount": 384621,
+    "pdfUrl": "/source-code-docs/1_React_TSX_Components.pdf",
+    "odtUrl": "/source-code-docs/1_React_TSX_Components.odt",
+    "fodtUrl": "/source-code-docs/1_React_TSX_Components.fodt",
+    "files": [
+      {
+        "path": "src/App.tsx",
+        "description": "Application Root Controller, State Machine & View Router",
+        "language": "TypeScript React",
+        "lines": 205,
+        "size": 8615
+      },
+      {
+        "path": "src/main.tsx",
+        "description": "Vite React DOM Mounting Point and StrictMode initialization",
+        "language": "TypeScript React",
+        "lines": 11,
+        "size": 231
+      },
+      {
+        "path": "src/components/Navbar.tsx",
+        "description": "Top Header Navigation, view switcher & mobile responsive drawer",
+        "language": "TypeScript React",
+        "lines": 195,
+        "size": 7809
+      },
+      {
+        "path": "src/components/Dashboard.tsx",
+        "description": "Primary Overview Dashboard, curriculum hero & quick launch cards",
+        "language": "TypeScript React",
+        "lines": 634,
+        "size": 30809
+      },
+      {
+        "path": "src/components/HandWrittenNotesViewer.tsx",
+        "description": "Authentic 5-Unit Handwritten Lecture Notes Dual-Engine Viewer & Downloader",
+        "language": "TypeScript React",
+        "lines": 1127,
+        "size": 54189
+      },
+      {
+        "path": "src/components/CircuitSimulator.tsx",
+        "description": "Interactive Digital Logic Circuit Simulator with real-time signal propagation",
+        "language": "TypeScript React",
+        "lines": 773,
+        "size": 36199
+      },
+      {
+        "path": "src/components/LogicGateSymbol.tsx",
+        "description": "Standard IEEE/ANSI Logic Gate SVG Vector Component Generator",
+        "language": "TypeScript React",
+        "lines": 464,
+        "size": 11568
+      },
+      {
+        "path": "src/components/BooleanFunctionDisplay.tsx",
+        "description": "Algebraic Boolean Expression Formatter with LaTeX-style superscripts",
+        "language": "TypeScript React",
+        "lines": 120,
+        "size": 5050
+      },
+      {
+        "path": "src/components/ChartSheetModal.tsx",
+        "description": "Quick-reference Engineering Cheat Sheets for Flip-Flops and Logic Gates",
+        "language": "TypeScript React",
+        "lines": 383,
+        "size": 19704
+      },
+      {
+        "path": "src/components/LogicGateSearchModal.tsx",
+        "description": "Searchable Catalog Modal for digital components and logic gate library",
+        "language": "TypeScript React",
+        "lines": 355,
+        "size": 14096
+      },
+      {
+        "path": "src/components/YouTubeVideoLibrary.tsx",
+        "description": "228 Mapped YouTube Lecture Browser with timestamps and unit filter",
+        "language": "TypeScript React",
+        "lines": 462,
+        "size": 21809
+      },
+      {
+        "path": "src/components/QuizModule.tsx",
+        "description": "Unit-wise Examination Engine with timer, grading, and explanations",
+        "language": "TypeScript React",
+        "lines": 463,
+        "size": 21711
+      },
+      {
+        "path": "src/components/PyqModule.tsx",
+        "description": "5-Year JNTUH University Previous Year Exam Papers with model answers",
+        "language": "TypeScript React",
+        "lines": 254,
+        "size": 11740
+      },
+      {
+        "path": "src/components/ReferenceBooksModule.tsx",
+        "description": "Prescribed Textbooks & Reference Literature Catalog with syllabus mapping",
+        "language": "TypeScript React",
+        "lines": 98,
+        "size": 4377
+      },
+      {
+        "path": "src/components/InteractiveLabsCatalog.tsx",
+        "description": "Virtual laboratory experiments directory with procedure steps",
+        "language": "TypeScript React",
+        "lines": 100,
+        "size": 4405
+      },
+      {
+        "path": "src/components/CourseCatalog.tsx",
+        "description": "Comprehensive subject topic catalogue and structured learning paths",
+        "language": "TypeScript React",
+        "lines": 208,
+        "size": 10336
+      },
+      {
+        "path": "src/components/CoursePlayer.tsx",
+        "description": "Interactive course learning player interface with progress tracking",
+        "language": "TypeScript React",
+        "lines": 807,
+        "size": 36924
+      },
+      {
+        "path": "src/components/HeroSection.tsx",
+        "description": "Engineering hero banner with key syllabus highlights and stats",
+        "language": "TypeScript React",
+        "lines": 117,
+        "size": 5565
+      },
+      {
+        "path": "src/components/StudentDashboard.tsx",
+        "description": "Student learning analytics, quiz scores, and course completion tracker",
+        "language": "TypeScript React",
+        "lines": 248,
+        "size": 10766
+      },
+      {
+        "path": "src/components/CertificateModal.tsx",
+        "description": "Course completion certification generator and modal preview",
+        "language": "TypeScript React",
+        "lines": 134,
+        "size": 5901
+      },
+      {
+        "path": "src/components/LearningPathsView.tsx",
+        "description": "Structured recommended pathway for learning digital logic design",
+        "language": "TypeScript React",
+        "lines": 115,
+        "size": 5209
+      },
+      {
+        "path": "src/components/simulations/SortingVisualizer.tsx",
+        "description": "Algorithmic state visualizer simulation component",
+        "language": "TypeScript React",
+        "lines": 392,
+        "size": 14818
+      },
+      {
+        "path": "src/components/simulations/LoadBalancerSimulation.tsx",
+        "description": "Network distribution and load balancing simulation component",
+        "language": "TypeScript React",
+        "lines": 315,
+        "size": 14783
+      },
+      {
+        "path": "src/components/simulations/PlantVascularSimulation.tsx",
+        "description": "Biological system interactive model component",
+        "language": "TypeScript React",
+        "lines": 263,
+        "size": 13663
+      },
+      {
+        "path": "src/components/simulations/NeuralNetSimulation.tsx",
+        "description": "Multi-layer perceptron neural network simulation component",
+        "language": "TypeScript React",
+        "lines": 364,
+        "size": 14344
+      }
+    ]
+  },
+  {
+    "id": "typescript-types",
+    "name": "TypeScript Domain Types & Interfaces",
+    "fileNameBase": "2_TypeScript_Types",
+    "technology": "TypeScript (TS)",
+    "colorHex": "#059669",
+    "summary": "Strict TypeScript interfaces, enums, and data models governing circuits, gates, flip-flops, logic families, syllabus units, PYQs, and textbooks.",
+    "fileCount": 2,
+    "lineCount": 221,
+    "byteCount": 5000,
+    "pdfUrl": "/source-code-docs/2_TypeScript_Types.pdf",
+    "odtUrl": "/source-code-docs/2_TypeScript_Types.odt",
+    "fodtUrl": "/source-code-docs/2_TypeScript_Types.fodt",
+    "files": [
+      {
+        "path": "src/types/digitalElectronics.ts",
+        "description": "Core Digital Electronics domain interfaces, gate types, pins, and syllabus models",
+        "language": "TypeScript",
+        "lines": 117,
+        "size": 2749
+      },
+      {
+        "path": "src/types/learning.ts",
+        "description": "Learning management system types, course progress, quiz records, and student analytics",
+        "language": "TypeScript",
+        "lines": 104,
+        "size": 2251
+      }
+    ]
+  },
+  {
+    "id": "typescript-data-logic",
+    "name": "TypeScript Circuits, Logic & Educational Data",
+    "fileNameBase": "3_TypeScript_Circuits_and_Data",
+    "technology": "TypeScript (TS Data & Simulation Logic)",
+    "colorHex": "#4f46e5",
+    "summary": "Circuit connectivity graphs, truth table validators, boolean logic evaluators, handwritten note mappings, 228 lecture indices, quizzes, PYQs, and exact unit pages.",
+    "fileCount": 16,
+    "lineCount": 10422,
+    "byteCount": 461641,
+    "pdfUrl": "/source-code-docs/3_TypeScript_Circuits_and_Data.pdf",
+    "odtUrl": "/source-code-docs/3_TypeScript_Circuits_and_Data.odt",
+    "fodtUrl": "/source-code-docs/3_TypeScript_Circuits_and_Data.fodt",
+    "files": [
+      {
+        "path": "src/data/deCircuitsData.ts",
+        "description": "24 Pre-built Digital Logic Circuits (Gates, Adders, MUX, Flip-Flops, Counters, Logic Families)",
+        "language": "TypeScript",
+        "lines": 754,
+        "size": 28876
+      },
+      {
+        "path": "src/data/handwrittenNotesData.ts",
+        "description": "Unit 1 & Unit 2 Handwritten Notes syllabus outline and page mapping",
+        "language": "TypeScript",
+        "lines": 1643,
+        "size": 61545
+      },
+      {
+        "path": "src/data/handwrittenUnits345.ts",
+        "description": "Unit 3, 4 & 5 Combinational, Sequential, Counter & Memory handwritten topic syllabus",
+        "language": "TypeScript",
+        "lines": 750,
+        "size": 27178
+      },
+      {
+        "path": "src/data/notes/unit1Notes.ts",
+        "description": "Unit 1 Detailed Section-by-Section Study Notes and Theorems",
+        "language": "TypeScript",
+        "lines": 507,
+        "size": 25707
+      },
+      {
+        "path": "src/data/notes/unit2Notes.ts",
+        "description": "Unit 2 K-Map and Quine-McCluskey minimization step guides",
+        "language": "TypeScript",
+        "lines": 188,
+        "size": 9333
+      },
+      {
+        "path": "src/data/notes/unit3Notes.ts",
+        "description": "Unit 3 Combinational circuit designs, truth tables, and equations",
+        "language": "TypeScript",
+        "lines": 230,
+        "size": 10208
+      },
+      {
+        "path": "src/data/notes/unit4Notes.ts",
+        "description": "Unit 4 Flip-Flop excitation tables, state equations, and conversions",
+        "language": "TypeScript",
+        "lines": 203,
+        "size": 10418
+      },
+      {
+        "path": "src/data/notes/unit5Notes.ts",
+        "description": "Unit 5 Asynchronous/Synchronous Counters and RAM/ROM memory data",
+        "language": "TypeScript",
+        "lines": 164,
+        "size": 7600
+      },
+      {
+        "path": "src/data/deNotesData.ts",
+        "description": "Searchable master notes sections index across all 5 units",
+        "language": "TypeScript",
+        "lines": 61,
+        "size": 2566
+      },
+      {
+        "path": "src/data/deVideosData.ts",
+        "description": "Complete 228 YouTube Lecture Videos database with titles and IDs",
+        "language": "TypeScript",
+        "lines": 1199,
+        "size": 65747
+      },
+      {
+        "path": "src/data/videoNotesMapping.ts",
+        "description": "Bi-directional Cross-Reference Mapping between Videos and Note Pages",
+        "language": "TypeScript",
+        "lines": 179,
+        "size": 8759
+      },
+      {
+        "path": "src/data/deQuizData.ts",
+        "description": "Bank of 50+ Unit-wise Multiple Choice Examination Questions with explanations",
+        "language": "TypeScript",
+        "lines": 1625,
+        "size": 80212
+      },
+      {
+        "path": "src/data/dePyqData.ts",
+        "description": "5-Year University Examination Question Papers (2020–2024) with step-by-step solutions",
+        "language": "TypeScript",
+        "lines": 447,
+        "size": 17486
+      },
+      {
+        "path": "src/data/deBooksData.ts",
+        "description": "Prescribed standard textbooks (Morris Mano, Anand Kumar, Floyd, RP Jain)",
+        "language": "TypeScript",
+        "lines": 99,
+        "size": 4499
+      },
+      {
+        "path": "src/data/coursesData.ts",
+        "description": "Cross-disciplinary computing and engineering course syllabus data",
+        "language": "TypeScript",
+        "lines": 504,
+        "size": 26554
+      },
+      {
+        "path": "src/data/exactPdfPagesData.ts",
+        "description": "Comprehensive 130-page handwritten curriculum page manifest",
+        "language": "TypeScript",
+        "lines": 1869,
+        "size": 74953
+      }
+    ]
+  },
+  {
+    "id": "html5-shell",
+    "name": "HTML5 Web Shell & Metadata",
+    "fileNameBase": "4_HTML5_Web_Shell",
+    "technology": "HTML5",
+    "colorHex": "#ea580c",
+    "summary": "HTML5 entry point, OpenGraph social meta cards, PDF.js CDN script bindings, Google Fonts links, and DOM container.",
+    "fileCount": 1,
+    "lineCount": 29,
+    "byteCount": 1871,
+    "pdfUrl": "/source-code-docs/4_HTML5_Web_Shell.pdf",
+    "odtUrl": "/source-code-docs/4_HTML5_Web_Shell.odt",
+    "fodtUrl": "/source-code-docs/4_HTML5_Web_Shell.fodt",
+    "files": [
+      {
+        "path": "index.html",
+        "description": "HTML5 Document Shell, responsive viewport, SEO tags, and PDF.js CDN loader",
+        "language": "HTML5",
+        "lines": 29,
+        "size": 1871
+      }
+    ]
+  },
+  {
+    "id": "css-tailwind",
+    "name": "CSS3 & Tailwind CSS v4 Stylesheet",
+    "fileNameBase": "5_CSS_Tailwind_Styles",
+    "technology": "CSS3 / Tailwind CSS v4",
+    "colorHex": "#7c3aed",
+    "summary": "Global stylesheet, Tailwind CSS v4 directives, custom animations, print styles, and circuit canvas styling.",
+    "fileCount": 1,
+    "lineCount": 29,
+    "byteCount": 551,
+    "pdfUrl": "/source-code-docs/5_CSS_Tailwind_Styles.pdf",
+    "odtUrl": "/source-code-docs/5_CSS_Tailwind_Styles.odt",
+    "fodtUrl": "/source-code-docs/5_CSS_Tailwind_Styles.fodt",
+    "files": [
+      {
+        "path": "src/index.css",
+        "description": "Global stylesheet importing Tailwind CSS v4 and custom engineering layout styles",
+        "language": "CSS3",
+        "lines": 29,
+        "size": 551
+      }
+    ]
+  },
+  {
+    "id": "config-tooling",
+    "name": "Project Configuration & Build Tooling",
+    "fileNameBase": "6_Configuration_JSON_Vite",
+    "technology": "JSON & TypeScript Build Tooling",
+    "colorHex": "#d97706",
+    "summary": "Vite build bundler configuration, TypeScript compiler rules, npm dependencies manifest, and AI Studio metadata.",
+    "fileCount": 4,
+    "lineCount": 98,
+    "byteCount": 2567,
+    "pdfUrl": "/source-code-docs/6_Configuration_JSON_Vite.pdf",
+    "odtUrl": "/source-code-docs/6_Configuration_JSON_Vite.odt",
+    "fodtUrl": "/source-code-docs/6_Configuration_JSON_Vite.fodt",
+    "files": [
+      {
+        "path": "package.json",
+        "description": "Node.js npm package manifest, build scripts, and production dependencies",
+        "language": "JSON",
+        "lines": 40,
+        "size": 964
+      },
+      {
+        "path": "tsconfig.json",
+        "description": "TypeScript compiler configuration and strict type-checking flags",
+        "language": "JSON with Comments",
+        "lines": 28,
+        "size": 538
+      },
+      {
+        "path": "vite.config.ts",
+        "description": "Vite bundler configuration with React and Tailwind CSS v4 plugins",
+        "language": "TypeScript",
+        "lines": 23,
+        "size": 705
+      },
+      {
+        "path": "metadata.json",
+        "description": "AI Studio application metadata, display name, and project capabilities",
+        "language": "JSON",
+        "lines": 7,
+        "size": 360
+      }
+    ]
+  },
+  {
+    "id": "markdown-docs",
+    "name": "Markdown Documentation & Technical Manuals",
+    "fileNameBase": "7_Markdown_Documentation",
+    "technology": "Markdown (MD)",
+    "colorHex": "#0891b2",
+    "summary": "Full project README manual, 5-unit curriculum guide, 228 lecture index, circuit laboratory manual, and in-depth technical documentation.",
+    "fileCount": 2,
+    "lineCount": 974,
+    "byteCount": 45284,
+    "pdfUrl": "/source-code-docs/7_Markdown_Documentation.pdf",
+    "odtUrl": "/source-code-docs/7_Markdown_Documentation.odt",
+    "fodtUrl": "/source-code-docs/7_Markdown_Documentation.fodt",
+    "files": [
+      {
+        "path": "README.md",
+        "description": "Comprehensive project overview, syllabus mapping, feature guides, and installation manual",
+        "language": "Markdown",
+        "lines": 229,
+        "size": 14611
+      },
+      {
+        "path": "DOCUMENTATION.md",
+        "description": "Detailed architectural specification, domain data schemas, and module-by-module documentation",
+        "language": "Markdown",
+        "lines": 745,
+        "size": 30673
+      }
+    ]
+  },
+  {
+    "id": "master-all",
+    "name": "Complete Project Source Code & Documentation",
+    "fileNameBase": "8_Complete_Project_Source_Code",
+    "technology": "Multi-Language Complete Master Archive",
+    "colorHex": "#e11d48",
+    "summary": "Consolidated master compilation uniting all React TSX components, TypeScript domain types, data models, HTML5 shell, CSS styles, configuration, and documentation in a single publication.",
+    "fileCount": 51,
+    "lineCount": 20380,
+    "byteCount": 901535,
+    "pdfUrl": "/source-code-docs/8_Complete_Project_Source_Code.pdf",
+    "odtUrl": "/source-code-docs/8_Complete_Project_Source_Code.odt",
+    "fodtUrl": "/source-code-docs/8_Complete_Project_Source_Code.fodt",
+    "files": [
+      {
+        "path": "src/App.tsx",
+        "description": "Application Root Controller, State Machine & View Router",
+        "language": "TypeScript React",
+        "lines": 205,
+        "size": 8615
+      },
+      {
+        "path": "src/main.tsx",
+        "description": "Vite React DOM Mounting Point and StrictMode initialization",
+        "language": "TypeScript React",
+        "lines": 11,
+        "size": 231
+      },
+      {
+        "path": "src/components/Navbar.tsx",
+        "description": "Top Header Navigation, view switcher & mobile responsive drawer",
+        "language": "TypeScript React",
+        "lines": 195,
+        "size": 7809
+      },
+      {
+        "path": "src/components/Dashboard.tsx",
+        "description": "Primary Overview Dashboard, curriculum hero & quick launch cards",
+        "language": "TypeScript React",
+        "lines": 634,
+        "size": 30809
+      },
+      {
+        "path": "src/components/HandWrittenNotesViewer.tsx",
+        "description": "Authentic 5-Unit Handwritten Lecture Notes Dual-Engine Viewer & Downloader",
+        "language": "TypeScript React",
+        "lines": 1127,
+        "size": 54189
+      },
+      {
+        "path": "src/components/CircuitSimulator.tsx",
+        "description": "Interactive Digital Logic Circuit Simulator with real-time signal propagation",
+        "language": "TypeScript React",
+        "lines": 773,
+        "size": 36199
+      },
+      {
+        "path": "src/components/LogicGateSymbol.tsx",
+        "description": "Standard IEEE/ANSI Logic Gate SVG Vector Component Generator",
+        "language": "TypeScript React",
+        "lines": 464,
+        "size": 11568
+      },
+      {
+        "path": "src/components/BooleanFunctionDisplay.tsx",
+        "description": "Algebraic Boolean Expression Formatter with LaTeX-style superscripts",
+        "language": "TypeScript React",
+        "lines": 120,
+        "size": 5050
+      },
+      {
+        "path": "src/components/ChartSheetModal.tsx",
+        "description": "Quick-reference Engineering Cheat Sheets for Flip-Flops and Logic Gates",
+        "language": "TypeScript React",
+        "lines": 383,
+        "size": 19704
+      },
+      {
+        "path": "src/components/LogicGateSearchModal.tsx",
+        "description": "Searchable Catalog Modal for digital components and logic gate library",
+        "language": "TypeScript React",
+        "lines": 355,
+        "size": 14096
+      },
+      {
+        "path": "src/components/YouTubeVideoLibrary.tsx",
+        "description": "228 Mapped YouTube Lecture Browser with timestamps and unit filter",
+        "language": "TypeScript React",
+        "lines": 462,
+        "size": 21809
+      },
+      {
+        "path": "src/components/QuizModule.tsx",
+        "description": "Unit-wise Examination Engine with timer, grading, and explanations",
+        "language": "TypeScript React",
+        "lines": 463,
+        "size": 21711
+      },
+      {
+        "path": "src/components/PyqModule.tsx",
+        "description": "5-Year JNTUH University Previous Year Exam Papers with model answers",
+        "language": "TypeScript React",
+        "lines": 254,
+        "size": 11740
+      },
+      {
+        "path": "src/components/ReferenceBooksModule.tsx",
+        "description": "Prescribed Textbooks & Reference Literature Catalog with syllabus mapping",
+        "language": "TypeScript React",
+        "lines": 98,
+        "size": 4377
+      },
+      {
+        "path": "src/components/InteractiveLabsCatalog.tsx",
+        "description": "Virtual laboratory experiments directory with procedure steps",
+        "language": "TypeScript React",
+        "lines": 100,
+        "size": 4405
+      },
+      {
+        "path": "src/components/CourseCatalog.tsx",
+        "description": "Comprehensive subject topic catalogue and structured learning paths",
+        "language": "TypeScript React",
+        "lines": 208,
+        "size": 10336
+      },
+      {
+        "path": "src/components/CoursePlayer.tsx",
+        "description": "Interactive course learning player interface with progress tracking",
+        "language": "TypeScript React",
+        "lines": 807,
+        "size": 36924
+      },
+      {
+        "path": "src/components/HeroSection.tsx",
+        "description": "Engineering hero banner with key syllabus highlights and stats",
+        "language": "TypeScript React",
+        "lines": 117,
+        "size": 5565
+      },
+      {
+        "path": "src/components/StudentDashboard.tsx",
+        "description": "Student learning analytics, quiz scores, and course completion tracker",
+        "language": "TypeScript React",
+        "lines": 248,
+        "size": 10766
+      },
+      {
+        "path": "src/components/CertificateModal.tsx",
+        "description": "Course completion certification generator and modal preview",
+        "language": "TypeScript React",
+        "lines": 134,
+        "size": 5901
+      },
+      {
+        "path": "src/components/LearningPathsView.tsx",
+        "description": "Structured recommended pathway for learning digital logic design",
+        "language": "TypeScript React",
+        "lines": 115,
+        "size": 5209
+      },
+      {
+        "path": "src/components/simulations/SortingVisualizer.tsx",
+        "description": "Algorithmic state visualizer simulation component",
+        "language": "TypeScript React",
+        "lines": 392,
+        "size": 14818
+      },
+      {
+        "path": "src/components/simulations/LoadBalancerSimulation.tsx",
+        "description": "Network distribution and load balancing simulation component",
+        "language": "TypeScript React",
+        "lines": 315,
+        "size": 14783
+      },
+      {
+        "path": "src/components/simulations/PlantVascularSimulation.tsx",
+        "description": "Biological system interactive model component",
+        "language": "TypeScript React",
+        "lines": 263,
+        "size": 13663
+      },
+      {
+        "path": "src/components/simulations/NeuralNetSimulation.tsx",
+        "description": "Multi-layer perceptron neural network simulation component",
+        "language": "TypeScript React",
+        "lines": 364,
+        "size": 14344
+      },
+      {
+        "path": "src/types/digitalElectronics.ts",
+        "description": "Core Digital Electronics domain interfaces, gate types, pins, and syllabus models",
+        "language": "TypeScript",
+        "lines": 117,
+        "size": 2749
+      },
+      {
+        "path": "src/types/learning.ts",
+        "description": "Learning management system types, course progress, quiz records, and student analytics",
+        "language": "TypeScript",
+        "lines": 104,
+        "size": 2251
+      },
+      {
+        "path": "src/data/deCircuitsData.ts",
+        "description": "24 Pre-built Digital Logic Circuits (Gates, Adders, MUX, Flip-Flops, Counters, Logic Families)",
+        "language": "TypeScript",
+        "lines": 754,
+        "size": 28876
+      },
+      {
+        "path": "src/data/handwrittenNotesData.ts",
+        "description": "Unit 1 & Unit 2 Handwritten Notes syllabus outline and page mapping",
+        "language": "TypeScript",
+        "lines": 1643,
+        "size": 61545
+      },
+      {
+        "path": "src/data/handwrittenUnits345.ts",
+        "description": "Unit 3, 4 & 5 Combinational, Sequential, Counter & Memory handwritten topic syllabus",
+        "language": "TypeScript",
+        "lines": 750,
+        "size": 27178
+      },
+      {
+        "path": "src/data/notes/unit1Notes.ts",
+        "description": "Unit 1 Detailed Section-by-Section Study Notes and Theorems",
+        "language": "TypeScript",
+        "lines": 507,
+        "size": 25707
+      },
+      {
+        "path": "src/data/notes/unit2Notes.ts",
+        "description": "Unit 2 K-Map and Quine-McCluskey minimization step guides",
+        "language": "TypeScript",
+        "lines": 188,
+        "size": 9333
+      },
+      {
+        "path": "src/data/notes/unit3Notes.ts",
+        "description": "Unit 3 Combinational circuit designs, truth tables, and equations",
+        "language": "TypeScript",
+        "lines": 230,
+        "size": 10208
+      },
+      {
+        "path": "src/data/notes/unit4Notes.ts",
+        "description": "Unit 4 Flip-Flop excitation tables, state equations, and conversions",
+        "language": "TypeScript",
+        "lines": 203,
+        "size": 10418
+      },
+      {
+        "path": "src/data/notes/unit5Notes.ts",
+        "description": "Unit 5 Asynchronous/Synchronous Counters and RAM/ROM memory data",
+        "language": "TypeScript",
+        "lines": 164,
+        "size": 7600
+      },
+      {
+        "path": "src/data/deNotesData.ts",
+        "description": "Searchable master notes sections index across all 5 units",
+        "language": "TypeScript",
+        "lines": 61,
+        "size": 2566
+      },
+      {
+        "path": "src/data/deVideosData.ts",
+        "description": "Complete 228 YouTube Lecture Videos database with titles and IDs",
+        "language": "TypeScript",
+        "lines": 1199,
+        "size": 65747
+      },
+      {
+        "path": "src/data/videoNotesMapping.ts",
+        "description": "Bi-directional Cross-Reference Mapping between Videos and Note Pages",
+        "language": "TypeScript",
+        "lines": 179,
+        "size": 8759
+      },
+      {
+        "path": "src/data/deQuizData.ts",
+        "description": "Bank of 50+ Unit-wise Multiple Choice Examination Questions with explanations",
+        "language": "TypeScript",
+        "lines": 1625,
+        "size": 80212
+      },
+      {
+        "path": "src/data/dePyqData.ts",
+        "description": "5-Year University Examination Question Papers (2020–2024) with step-by-step solutions",
+        "language": "TypeScript",
+        "lines": 447,
+        "size": 17486
+      },
+      {
+        "path": "src/data/deBooksData.ts",
+        "description": "Prescribed standard textbooks (Morris Mano, Anand Kumar, Floyd, RP Jain)",
+        "language": "TypeScript",
+        "lines": 99,
+        "size": 4499
+      },
+      {
+        "path": "src/data/coursesData.ts",
+        "description": "Cross-disciplinary computing and engineering course syllabus data",
+        "language": "TypeScript",
+        "lines": 504,
+        "size": 26554
+      },
+      {
+        "path": "src/data/exactPdfPagesData.ts",
+        "description": "Comprehensive 130-page handwritten curriculum page manifest",
+        "language": "TypeScript",
+        "lines": 1869,
+        "size": 74953
+      },
+      {
+        "path": "index.html",
+        "description": "HTML5 Document Shell, responsive viewport, SEO tags, and PDF.js CDN loader",
+        "language": "HTML5",
+        "lines": 29,
+        "size": 1871
+      },
+      {
+        "path": "src/index.css",
+        "description": "Global stylesheet importing Tailwind CSS v4 and custom engineering layout styles",
+        "language": "CSS3",
+        "lines": 29,
+        "size": 551
+      },
+      {
+        "path": "package.json",
+        "description": "Node.js npm package manifest, build scripts, and production dependencies",
+        "language": "JSON",
+        "lines": 40,
+        "size": 964
+      },
+      {
+        "path": "tsconfig.json",
+        "description": "TypeScript compiler configuration and strict type-checking flags",
+        "language": "JSON with Comments",
+        "lines": 28,
+        "size": 538
+      },
+      {
+        "path": "vite.config.ts",
+        "description": "Vite bundler configuration with React and Tailwind CSS v4 plugins",
+        "language": "TypeScript",
+        "lines": 23,
+        "size": 705
+      },
+      {
+        "path": "metadata.json",
+        "description": "AI Studio application metadata, display name, and project capabilities",
+        "language": "JSON",
+        "lines": 7,
+        "size": 360
+      },
+      {
+        "path": "README.md",
+        "description": "Comprehensive project overview, syllabus mapping, feature guides, and installation manual",
+        "language": "Markdown",
+        "lines": 229,
+        "size": 14611
+      },
+      {
+        "path": "DOCUMENTATION.md",
+        "description": "Detailed architectural specification, domain data schemas, and module-by-module documentation",
+        "language": "Markdown",
+        "lines": 745,
+        "size": 30673
+      }
+    ]
+  }
+]

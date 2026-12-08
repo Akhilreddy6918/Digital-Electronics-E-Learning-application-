@@ -15,6 +15,7 @@ import {
   Layers,
   ChevronRight
 } from 'lucide-react';
+import { useLearning } from '../contexts/LearningContext';
 
 interface QuizModuleProps {
   initialUnitId?: UnitId;
@@ -24,6 +25,7 @@ interface QuizModuleProps {
 const CHAPTER_KEYS: UnitId[] = ['unit-1', 'unit-2', 'unit-3', 'unit-4', 'unit-5'];
 
 export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNotes }) => {
+  const { recordQuizCompleted, openAiTutor } = useLearning();
   // Always strictly locked to a single chapter (no mixing of chapters)
   const [selectedUnit, setSelectedUnit] = useState<UnitId>(initialUnitId || 'unit-1');
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
@@ -397,8 +399,23 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
                     <strong className="text-white">Explanation: </strong>
                     {q.explanation}
                   </p>
-                  <div className="mt-2 text-[11px] font-mono text-slate-400">
-                    Syllabus Section Reference: {q.sourceNotesSection}
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+                    <span>Syllabus Section Reference: {q.sourceNotesSection}</span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openAiTutor({
+                          activeView: 'Chapter Quiz',
+                          unitTitle: currentChapterInfo?.title,
+                          topic: q.topic,
+                          prefillQuestion: `Explain why option ${String.fromCharCode(65 + q.correctIndex)} (${q.options[q.correctIndex]}) is the correct answer for: "${q.questionText}"`
+                        })
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-bold text-[11px] transition-colors cursor-pointer"
+                    >
+                      <Sparkles className="w-3 h-3" />
+                      <span>Ask AI Tutor to Explain</span>
+                    </button>
                   </div>
                 </div>
               )}
@@ -425,7 +442,15 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
           {!isSubmitted ? (
             <button
               onClick={() => {
+                let correct = 0;
+                filteredQuestions.forEach(q => {
+                  if (selectedAnswers[q.id] === q.correctIndex) {
+                    correct++;
+                  }
+                });
+                const pct = totalQuestions > 0 ? Math.round((correct / totalQuestions) * 100) : 0;
                 setIsSubmitted(true);
+                void recordQuizCompleted(selectedUnit, pct, correct, totalQuestions);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={answeredCount === 0}

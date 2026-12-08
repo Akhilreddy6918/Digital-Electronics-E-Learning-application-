@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { UnitId } from './types/digitalElectronics';
-import { Navbar } from './components/Navbar';
+import { Navbar, AppView } from './components/Navbar';
 import { Dashboard } from './components/Dashboard';
 import { PdfNotesViewer } from './components/PdfNotesViewer';
 import { CircuitSimulator } from './components/CircuitSimulator';
@@ -10,15 +10,53 @@ import { PyqModule } from './components/PyqModule';
 import { ReferenceBooksModule } from './components/ReferenceBooksModule';
 import { ChartSheetModal, ChartType } from './components/ChartSheetModal';
 import { HandWrittenNotesViewer } from './components/HandWrittenNotesViewer';
+import { SourceCodeExportModal } from './components/SourceCodeExportModal';
+import { StudentProgressView } from './components/StudentProgressView';
+import { AiTutorDrawer } from './components/AiTutorDrawer';
+import {
+  NotificationCenterDrawer,
+  ToastNotificationStack
+} from './components/NotificationCenterDrawer';
+import { AuthGateScreen } from './components/AuthGateScreen';
+import { AiBitmojiHelper } from './components/AiBitmojiHelper';
+import { useLearning } from './contexts/LearningContext';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<'dashboard' | 'handwritten' | 'notes' | 'videos' | 'quizzes' | 'simulator' | 'pyq' | 'books'>('dashboard');
+  const { authReady, isAuthenticated } = useLearning();
+  const [activeView, setActiveView] = useState<AppView>('dashboard');
   const [selectedCircuitId, setSelectedCircuitId] = useState<string>('gate-and');
+  const [selectedHandwrittenUnitId, setSelectedHandwrittenUnitId] = useState<string>('unit-1');
   const [selectedNotesSectionId, setSelectedNotesSectionId] = useState<string>('sec-u1-1');
   const [notesSearchQuery, setNotesSearchQuery] = useState<string>('');
   const [selectedQuizUnit, setSelectedQuizUnit] = useState<UnitId | undefined>(undefined);
   const [isChartModalOpen, setIsChartModalOpen] = useState<boolean>(false);
   const [chartModalInitial, setChartModalInitial] = useState<ChartType>('flipflops');
+  const [isCodeExportModalOpen, setIsCodeExportModalOpen] = useState<boolean>(false);
+
+  if (!authReady) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-200 flex items-center justify-center font-sans text-sm">
+        Loading your learning workspace...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <>
+        <AuthGateScreen />
+        <ToastNotificationStack onNavigateView={() => {}} />
+      </>
+    );
+  }
+
+  const navigateToView = (view: AppView, subId?: string) => {
+    if (view === 'handwritten' && subId) {
+      setSelectedHandwrittenUnitId(subId);
+    }
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Global search handler from Dashboard
   const handleGlobalSearch = (query: string) => {
@@ -44,7 +82,7 @@ export default function App() {
   };
 
   // Watch video by sequence number
-  const handleWatchVideo = (seqNo: number) => {
+  const handleWatchVideo = (_seqNo: number) => {
     setActiveView('videos');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -52,25 +90,27 @@ export default function App() {
   const isDarkCanvas = activeView === 'simulator';
 
   return (
-    <div className={`min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white ${isDarkCanvas ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+    <div
+      className={`min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white ${
+        isDarkCanvas ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-900'
+      }`}
+    >
       {/* Top Bar Navigation */}
       <Navbar
         activeView={activeView}
-        setActiveView={setActiveView}
+        setActiveView={view => navigateToView(view)}
         onOpenChartModal={() => {
           setChartModalInitial('flipflops');
           setIsChartModalOpen(true);
         }}
+        onOpenCodeExportModal={() => setIsCodeExportModalOpen(true)}
       />
 
       {/* Main View Router */}
       <main className="flex-1">
         {activeView === 'dashboard' && (
           <Dashboard
-            onNavigate={dest => {
-              setActiveView(dest);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onNavigate={navigateToView}
             onOpenCircuit={handleOpenCircuit}
             onWatchVideo={handleWatchVideo}
             onSearchGlobal={handleGlobalSearch}
@@ -78,11 +118,20 @@ export default function App() {
               setChartModalInitial('flipflops');
               setIsChartModalOpen(true);
             }}
+            onOpenCodeExportModal={() => setIsCodeExportModalOpen(true)}
           />
         )}
 
+        {activeView === 'progress' && (
+          <StudentProgressView onNavigateView={navigateToView} />
+        )}
+
         {activeView === 'handwritten' && (
-          <HandWrittenNotesViewer onNavigateToSimulator={handleOpenCircuit} />
+          <HandWrittenNotesViewer
+            key={selectedHandwrittenUnitId}
+            initialUnitId={selectedHandwrittenUnitId}
+            onNavigateToSimulator={handleOpenCircuit}
+          />
         )}
 
         {activeView === 'notes' && (
@@ -91,14 +140,10 @@ export default function App() {
             initialSearchQuery={notesSearchQuery}
             onLaunchSimulator={handleOpenCircuit}
             onWatchVideo={handleWatchVideo}
-            onOpenHandwritten={() => {
-              setActiveView('handwritten');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onOpenHandwritten={() => navigateToView('handwritten')}
             onOpenQuiz={uId => {
               setSelectedQuizUnit(uId);
-              setActiveView('quizzes');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              navigateToView('quizzes');
             }}
           />
         )}
@@ -118,8 +163,7 @@ export default function App() {
               onOpenSimulator={handleOpenCircuit}
               onOpenQuiz={uId => {
                 setSelectedQuizUnit(uId);
-                setActiveView('quizzes');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                navigateToView('quizzes');
               }}
             />
           </div>
@@ -129,33 +173,20 @@ export default function App() {
           <div className="py-6">
             <QuizModule
               initialUnitId={selectedQuizUnit}
-              onOpenNotes={uId => {
-                setActiveView('notes');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              onOpenNotes={() => navigateToView('notes')}
             />
           </div>
         )}
 
         {activeView === 'pyq' && (
           <div className="py-6">
-            <PyqModule
-              onOpenNotes={uId => {
-                setActiveView('notes');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+            <PyqModule onOpenNotes={() => navigateToView('notes')} />
           </div>
         )}
 
         {activeView === 'books' && (
           <div className="py-6">
-            <ReferenceBooksModule
-              onOpenNotes={() => {
-                setActiveView('notes');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+            <ReferenceBooksModule onOpenNotes={() => navigateToView('notes')} />
           </div>
         )}
       </main>
@@ -165,32 +196,52 @@ export default function App() {
         <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 mt-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
             <div>
-              <span className="text-white font-bold text-sm block">Digital Electronics E-Learning Platform</span>
+              <span className="text-white font-bold text-sm block">
+                Digital Electronics E-Learning Platform
+              </span>
               <p className="text-slate-400 mt-1">
-                Major Project Stage-1 · Preserving JNTUH R18/R22 syllabus materials, 228 lecture links, interactive circuit simulation, and 5-year PYQs.
+                AI Bitmoji Helper, Saved Student Progress Tracking, Alert Notifications, HandWritten Notes, 228 Lectures, Simulator &amp; 5-Year PYQs.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-5 text-slate-300 font-medium">
-              <button onClick={() => { setActiveView('handwritten'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-amber-400 hover:text-amber-300 font-bold cursor-pointer">HandWritten Notes</button>
-              <button onClick={() => { setActiveView('notes'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white cursor-pointer">PDF Notes</button>
-              <button onClick={() => { setActiveView('simulator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white cursor-pointer">Circuit Simulator</button>
-              <button onClick={() => { setActiveView('videos'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white cursor-pointer">228 Videos</button>
-              <button onClick={() => { setActiveView('quizzes'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white cursor-pointer">Quizzes</button>
-              <button onClick={() => { setActiveView('pyq'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white cursor-pointer">PYQ (2020–2024)</button>
-              <button onClick={() => { setActiveView('books'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-white cursor-pointer">Reference Books</button>
+              <button onClick={() => navigateToView('progress')} className="text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">Student Progress</button>
+              <button onClick={() => navigateToView('handwritten')} className="text-amber-400 hover:text-amber-300 font-bold cursor-pointer">HandWritten Notes</button>
+              <button onClick={() => navigateToView('notes')} className="hover:text-white cursor-pointer">PDF Notes</button>
+              <button onClick={() => navigateToView('simulator')} className="hover:text-white cursor-pointer">Circuit Simulator</button>
+              <button onClick={() => navigateToView('videos')} className="hover:text-white cursor-pointer">228 Videos</button>
+              <button onClick={() => navigateToView('quizzes')} className="hover:text-white cursor-pointer">Quizzes</button>
+              <button onClick={() => navigateToView('pyq')} className="hover:text-white cursor-pointer">PYQ (2020–2024)</button>
+              <button onClick={() => navigateToView('books')} className="hover:text-white cursor-pointer">Reference Books</button>
+              <button onClick={() => setIsCodeExportModalOpen(true)} className="text-sky-400 hover:text-sky-300 font-bold cursor-pointer">ODF &amp; PDF Source Code</button>
             </div>
           </div>
         </footer>
       )}
 
-      {/* Global Engineering Chart Sheets Modal (Flip-Flops & Logic Gates) */}
+      {/* Global Engineering Chart Sheets Modal */}
       <ChartSheetModal
         isOpen={isChartModalOpen}
         onClose={() => setIsChartModalOpen(false)}
         initialChart={chartModalInitial}
         onSimulateCircuit={handleOpenCircuit}
       />
+
+      {/* Source Code & Documentation Export Center Modal */}
+      <SourceCodeExportModal
+        isOpen={isCodeExportModalOpen}
+        onClose={() => setIsCodeExportModalOpen(false)}
+      />
+
+      {/* Always-On Floating AI Helper Bitmoji (Opens AI Tutor Chatbot) */}
+      <AiBitmojiHelper activeViewLabel={activeView} />
+
+      {/* Global AI Tutor Slide-Over Drawer */}
+      <AiTutorDrawer />
+
+      {/* Global Notification Center Drawer & Live Alert Toasts */}
+      <NotificationCenterDrawer onNavigateView={view => navigateToView(view as AppView)} />
+      <ToastNotificationStack onNavigateView={view => navigateToView(view as AppView)} />
     </div>
   );
 }

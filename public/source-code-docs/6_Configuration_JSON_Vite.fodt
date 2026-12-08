@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+                 xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+                 xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+                 xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+                 xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+                 xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+                 xmlns:xlink="http://www.w3.org/1999/xlink"
+                 xmlns:dc="http://purl.org/dc/elements/1.1/"
+                 xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0"
+                 xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0"
+                 xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+                 office:version="1.3"
+                 office:mimetype="application/vnd.oasis.opendocument.text">
+  <office:document-meta>
+    <meta:generator>Digital Electronics E-Learning Platform ODF Code Exporter</meta:generator>
+    <dc:title>Project Configuration &amp; Build Tooling</dc:title>
+    <dc:subject>JSON &amp; TypeScript Build Tooling</dc:subject>
+    <dc:description>Vite build bundler configuration, TypeScript compiler rules, npm dependencies manifest, and AI Studio metadata.</dc:description>
+    <meta:keyword>Digital Electronics</meta:keyword>
+    <meta:keyword>Source Code</meta:keyword>
+    <meta:keyword>JSON &amp; TypeScript Build Tooling</meta:keyword>
+    <meta:keyword>JNTUH</meta:keyword>
+  </office:document-meta>
+
+  <office:font-face-decls>
+    <style:font-face style:name="Liberation Sans" svg:font-family="'Liberation Sans', 'Segoe UI', Arial, sans-serif"/>
+    <style:font-face style:name="Liberation Mono" svg:font-family="'Liberation Mono', 'Courier New', monospace"/>
+  </office:font-face-decls>
+
+  <office:styles>
+    <style:default-style style:family="paragraph">
+      <style:paragraph-properties fo:line-height="120%" fo:text-align="start"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt" fo:color="#0f172a"/>
+    </style:default-style>
+
+    <style:style style:name="Standard" style:family="paragraph" style:class="text"/>
+
+    <style:style style:name="DocTitle" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-top="0.4cm" fo:margin-bottom="0.2cm" fo:keep-with-next="always"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="22pt" fo:font-weight="bold" fo:color="#d97706"/>
+    </style:style>
+
+    <style:style style:name="DocSubtitle" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-bottom="0.4cm"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="12pt" fo:color="#475569"/>
+    </style:style>
+
+    <style:style style:name="DocSummary" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-bottom="0.6cm" fo:background-color="#f8fafc" fo:padding="0.3cm" fo:border="0.5pt solid #e2e8f0"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="9.5pt" fo:color="#334155"/>
+    </style:style>
+
+    <style:style style:name="FileHeading" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-top="0.6cm" fo:margin-bottom="0.15cm" fo:keep-with-next="always" fo:background-color="#f1f5f9" fo:padding="0.15cm" fo:border="0.5pt solid #cbd5e1"/>
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="11pt" fo:font-weight="bold" fo:color="#0f172a"/>
+    </style:style>
+
+    <style:style style:name="FileMetadata" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-bottom="0.25cm"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="8.5pt" fo:font-style="italic" fo:color="#64748b"/>
+    </style:style>
+
+    <style:style style:name="CodeLine" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:line-height="115%" fo:margin-bottom="0cm" fo:margin-top="0cm"/>
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="7.5pt"/>
+    </style:style>
+
+    <style:style style:name="LineNumber" style:family="text">
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="7.5pt" fo:color="#94a3b8" fo:font-weight="bold"/>
+    </style:style>
+
+    <style:style style:name="CodeText" style:family="text">
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="7.5pt" fo:color="#1e293b"/>
+    </style:style>
+  </office:styles>
+
+  <office:body>
+    <office:text>
+      <!-- Title & Cover Section -->
+      <text:p text:style-name="DocTitle">Project Configuration &amp; Build Tooling</text:p>
+      <text:p text:style-name="DocSubtitle">Technology: JSON &amp; TypeScript Build Tooling | Files: 4 | Lines: 98</text:p>
+      <text:p text:style-name="DocSummary">Vite build bundler configuration, TypeScript compiler rules, npm dependencies manifest, and AI Studio metadata. (Curriculum: JNTUH B.Tech R18/R22 &amp; AICTE Model Curriculum for Digital Electronics / Digital Logic Design)</text:p>
+
+      <!-- Source Code Body -->
+
+    <!-- FILE 1: package.json -->
+    <text:h text:outline-level="2" text:style-name="FileHeading">1. package.json</text:h>
+    <text:p text:style-name="FileMetadata">Language: JSON | Lines: 40 | Size: 0.9 KB | Purpose: Node.js npm package manifest, build scripts, and production dependencies</text:p>
+    <text:section text:name="Section_1">
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0001 | </text:span><text:span text:style-name="CodeText">{</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0002 | </text:span><text:span text:style-name="CodeText">  &quot;name&quot;: &quot;react-example&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0003 | </text:span><text:span text:style-name="CodeText">  &quot;private&quot;: true,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0004 | </text:span><text:span text:style-name="CodeText">  &quot;version&quot;: &quot;0.0.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0005 | </text:span><text:span text:style-name="CodeText">  &quot;type&quot;: &quot;module&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0006 | </text:span><text:span text:style-name="CodeText">  &quot;scripts&quot;: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0007 | </text:span><text:span text:style-name="CodeText">    &quot;dev&quot;: &quot;vite --port=3000 --host=0.0.0.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0008 | </text:span><text:span text:style-name="CodeText">    &quot;build&quot;: &quot;vite build&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0009 | </text:span><text:span text:style-name="CodeText">    &quot;preview&quot;: &quot;vite preview&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0010 | </text:span><text:span text:style-name="CodeText">    &quot;clean&quot;: &quot;rm -rf dist server.js&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0011 | </text:span><text:span text:style-name="CodeText">    &quot;lint&quot;: &quot;tsc --noEmit&quot;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0012 | </text:span><text:span text:style-name="CodeText">  },</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0013 | </text:span><text:span text:style-name="CodeText">  &quot;dependencies&quot;: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0014 | </text:span><text:span text:style-name="CodeText">    &quot;@google/genai&quot;: &quot;^2.4.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0015 | </text:span><text:span text:style-name="CodeText">    &quot;@tailwindcss/vite&quot;: &quot;^4.3.3&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0016 | </text:span><text:span text:style-name="CodeText">    &quot;@vitejs/plugin-react&quot;: &quot;^6.1.1&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0017 | </text:span><text:span text:style-name="CodeText">    &quot;dotenv&quot;: &quot;^17.2.3&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0018 | </text:span><text:span text:style-name="CodeText">    &quot;express&quot;: &quot;^4.21.2&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0019 | </text:span><text:span text:style-name="CodeText">    &quot;jspdf&quot;: &quot;^4.2.1&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0020 | </text:span><text:span text:style-name="CodeText">    &quot;jszip&quot;: &quot;^3.10.2&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0021 | </text:span><text:span text:style-name="CodeText">    &quot;lucide-react&quot;: &quot;^0.546.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0022 | </text:span><text:span text:style-name="CodeText">    &quot;motion&quot;: &quot;^12.23.24&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0023 | </text:span><text:span text:style-name="CodeText">    &quot;react&quot;: &quot;^19.0.1&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0024 | </text:span><text:span text:style-name="CodeText">    &quot;react-dom&quot;: &quot;^19.0.1&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0025 | </text:span><text:span text:style-name="CodeText">    &quot;vite&quot;: &quot;^8.3.0&quot;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0026 | </text:span><text:span text:style-name="CodeText">  },</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0027 | </text:span><text:span text:style-name="CodeText">  &quot;devDependencies&quot;: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0028 | </text:span><text:span text:style-name="CodeText">    &quot;@types/express&quot;: &quot;^4.17.21&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0029 | </text:span><text:span text:style-name="CodeText">    &quot;@types/jszip&quot;: &quot;^3.4.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0030 | </text:span><text:span text:style-name="CodeText">    &quot;@types/node&quot;: &quot;^22.14.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0031 | </text:span><text:span text:style-name="CodeText">    &quot;@types/react&quot;: &quot;^19.3.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0032 | </text:span><text:span text:style-name="CodeText">    &quot;@types/react-dom&quot;: &quot;^19.3.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0033 | </text:span><text:span text:style-name="CodeText">    &quot;autoprefixer&quot;: &quot;^10.4.21&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0034 | </text:span><text:span text:style-name="CodeText">    &quot;esbuild&quot;: &quot;^0.25.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0035 | </text:span><text:span text:style-name="CodeText">    &quot;tailwindcss&quot;: &quot;^4.3.3&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0036 | </text:span><text:span text:style-name="CodeText">    &quot;tsx&quot;: &quot;^4.21.0&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0037 | </text:span><text:span text:style-name="CodeText">    &quot;typescript&quot;: &quot;^7.0.2&quot;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0038 | </text:span><text:span text:style-name="CodeText">  }</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0039 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0040 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+    </text:section>
+    <text:p text:style-name="Standard"/>
+    
+
+    <!-- FILE 2: tsconfig.json -->
+    <text:h text:outline-level="2" text:style-name="FileHeading">2. tsconfig.json</text:h>
+    <text:p text:style-name="FileMetadata">Language: JSON with Comments | Lines: 28 | Size: 0.5 KB | Purpose: TypeScript compiler configuration and strict type-checking flags</text:p>
+    <text:section text:name="Section_2">
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0001 | </text:span><text:span text:style-name="CodeText">{</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0002 | </text:span><text:span text:style-name="CodeText">  &quot;compilerOptions&quot;: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0003 | </text:span><text:span text:style-name="CodeText">    &quot;target&quot;: &quot;ES2022&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0004 | </text:span><text:span text:style-name="CodeText">    &quot;experimentalDecorators&quot;: true,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0005 | </text:span><text:span text:style-name="CodeText">    &quot;useDefineForClassFields&quot;: false,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0006 | </text:span><text:span text:style-name="CodeText">    &quot;module&quot;: &quot;ESNext&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0007 | </text:span><text:span text:style-name="CodeText">    &quot;types&quot;: [&quot;vite/client&quot;],</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0008 | </text:span><text:span text:style-name="CodeText">    &quot;lib&quot;: [</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0009 | </text:span><text:span text:style-name="CodeText">      &quot;ES2022&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0010 | </text:span><text:span text:style-name="CodeText">      &quot;DOM&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0011 | </text:span><text:span text:style-name="CodeText">      &quot;DOM.Iterable&quot;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0012 | </text:span><text:span text:style-name="CodeText">    ],</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0013 | </text:span><text:span text:style-name="CodeText">    &quot;skipLibCheck&quot;: true,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0014 | </text:span><text:span text:style-name="CodeText">    &quot;moduleResolution&quot;: &quot;bundler&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0015 | </text:span><text:span text:style-name="CodeText">    &quot;isolatedModules&quot;: true,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0016 | </text:span><text:span text:style-name="CodeText">    &quot;moduleDetection&quot;: &quot;force&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0017 | </text:span><text:span text:style-name="CodeText">    &quot;allowJs&quot;: true,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0018 | </text:span><text:span text:style-name="CodeText">    &quot;jsx&quot;: &quot;react-jsx&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0019 | </text:span><text:span text:style-name="CodeText">    &quot;paths&quot;: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0020 | </text:span><text:span text:style-name="CodeText">      &quot;@/*&quot;: [</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0021 | </text:span><text:span text:style-name="CodeText">        &quot;./*&quot;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0022 | </text:span><text:span text:style-name="CodeText">      ]</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0023 | </text:span><text:span text:style-name="CodeText">    },</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0024 | </text:span><text:span text:style-name="CodeText">    &quot;allowImportingTsExtensions&quot;: true,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0025 | </text:span><text:span text:style-name="CodeText">    &quot;noEmit&quot;: true</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0026 | </text:span><text:span text:style-name="CodeText">  }</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0027 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0028 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+    </text:section>
+    <text:p text:style-name="Standard"/>
+    
+
+    <!-- FILE 3: vite.config.ts -->
+    <text:h text:outline-level="2" text:style-name="FileHeading">3. vite.config.ts</text:h>
+    <text:p text:style-name="FileMetadata">Language: TypeScript | Lines: 23 | Size: 0.7 KB | Purpose: Vite bundler configuration with React and Tailwind CSS v4 plugins</text:p>
+    <text:section text:name="Section_3">
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0001 | </text:span><text:span text:style-name="CodeText">import tailwindcss from &apos;@tailwindcss/vite&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0002 | </text:span><text:span text:style-name="CodeText">import react from &apos;@vitejs/plugin-react&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0003 | </text:span><text:span text:style-name="CodeText">import path from &apos;path&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0004 | </text:span><text:span text:style-name="CodeText">import {defineConfig} from &apos;vite&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0005 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0006 | </text:span><text:span text:style-name="CodeText">export default defineConfig(() =&gt; {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0007 | </text:span><text:span text:style-name="CodeText">  return {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0008 | </text:span><text:span text:style-name="CodeText">    plugins: [react(), tailwindcss()],</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0009 | </text:span><text:span text:style-name="CodeText">    resolve: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0010 | </text:span><text:span text:style-name="CodeText">      alias: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0011 | </text:span><text:span text:style-name="CodeText">        &apos;@&apos;: path.resolve(__dirname, &apos;.&apos;),</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0012 | </text:span><text:span text:style-name="CodeText">      },</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0013 | </text:span><text:span text:style-name="CodeText">    },</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0014 | </text:span><text:span text:style-name="CodeText">    server: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0015 | </text:span><text:span text:style-name="CodeText">      // HMR is disabled in AI Studio via DISABLE_HMR env var.</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0016 | </text:span><text:span text:style-name="CodeText">      // Do not modify—file watching is disabled to prevent flickering during agent edits.</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0017 | </text:span><text:span text:style-name="CodeText">      hmr: process.env.DISABLE_HMR !== &apos;true&apos;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0018 | </text:span><text:span text:style-name="CodeText">      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0019 | </text:span><text:span text:style-name="CodeText">      watch: process.env.DISABLE_HMR === &apos;true&apos; ? null : {},</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0020 | </text:span><text:span text:style-name="CodeText">    },</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0021 | </text:span><text:span text:style-name="CodeText">  };</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0022 | </text:span><text:span text:style-name="CodeText">});</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0023 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+    </text:section>
+    <text:p text:style-name="Standard"/>
+    
+
+    <!-- FILE 4: metadata.json -->
+    <text:h text:outline-level="2" text:style-name="FileHeading">4. metadata.json</text:h>
+    <text:p text:style-name="FileMetadata">Language: JSON | Lines: 7 | Size: 0.4 KB | Purpose: AI Studio application metadata, display name, and project capabilities</text:p>
+    <text:section text:name="Section_4">
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0001 | </text:span><text:span text:style-name="CodeText">{</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0002 | </text:span><text:span text:style-name="CodeText">  &quot;name&quot;: &quot;Digital Electronics E-Learning Platform&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0003 | </text:span><text:span text:style-name="CodeText">  &quot;description&quot;: &quot;Digital Electronics web platform combining searchable PDF notes, 228 YouTube video lectures, interactive circuit simulator, topic quizzes, 5-year JNTUH PYQs, and reference textbooks.&quot;,</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0004 | </text:span><text:span text:style-name="CodeText">  &quot;requestFramePermissions&quot;: [],</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0005 | </text:span><text:span text:style-name="CodeText">  &quot;majorCapabilities&quot;: [&quot;MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API&quot;]</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0006 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0007 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+    </text:section>
+    <text:p text:style-name="Standard"/>
+    
+    </office:text>
+  </office:body>
+</office:document>

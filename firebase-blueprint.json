@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or administrator profile and aggregate XP/streak metrics",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Public display name"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "admin"],
+          "description": "Account role"
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Engineering branch (e.g. ECE, CSE, EEE)"
+        },
+        "targetExam": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Target curriculum or exam (e.g. JNTUH R22)"
+        },
+        "xpPoints": {
+          "type": "integer",
+          "description": "Accumulated learning experience points"
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive active learning days"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "ISO calendar date YYYY-MM-DD of last activity"
+        },
+        "browserAlertsEnabled": {
+          "type": "boolean",
+          "description": "Whether browser notifications are enabled"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": ["uid", "displayName", "role", "xpPoints", "streakDays", "lastActiveDate", "browserAlertsEnabled", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing user email address",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "UnitProgress": {
+      "title": "UnitProgress",
+      "description": "Per-unit student mastery tracking for notes, videos, circuits, quizzes, and PYQs",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "supplemental"]
+        },
+        "notesPagesViewed": {
+          "type": "array",
+          "description": "Bounded list (<=100) of viewed note page numbers"
+        },
+        "videosCompleted": {
+          "type": "array",
+          "description": "Bounded list (<=100) of completed video IDs"
+        },
+        "circuitsTested": {
+          "type": "array",
+          "description": "Bounded list (<=50) of tested simulator circuit IDs"
+        },
+        "pyqsReviewed": {
+          "type": "array",
+          "description": "Bounded list (<=50) of reviewed PYQ IDs"
+        },
+        "quizBestScore": {
+          "type": "integer"
+        },
+        "quizAttempts": {
+          "type": "integer"
+        },
+        "masteryPercent": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "unitId", "notesPagesViewed", "videosCompleted", "circuitsTested", "pyqsReviewed", "quizBestScore", "quizAttempts", "masteryPercent", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Timeline entry for student learning milestones and study actions",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["quiz", "video", "notes", "circuit", "pyq", "ai"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["unit-1", "unit-2", "unit-3", "unit-4", "unit-5", "supplemental"]
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "type", "title", "unitId", "detail", "xpEarned", "createdAt"]
+    },
+    "StudentAlert": {
+      "title": "StudentAlert",
+      "description": "Personalized alert notification delivered to a specific student",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "success", "warning", "urgent"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["milestone", "quiz", "streak", "reminder", "system"]
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "actionView": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "message", "severity", "category", "isRead", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide alert broadcast sent by administrators or instructors",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["info", "exam", "urgent"]
+        },
+        "targetUnit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "message", "priority", "targetUnit", "authorId", "authorName", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and aggregate progress stats"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document (email) restricted strictly to owner and admin"
+    },
+    "/users/{userId}/progress/{unitId}": {
+      "schema": { "$ref": "#/entities/UnitProgress" },
+      "description": "Per-unit student mastery tracking"
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Chronological learning activity timeline"
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/StudentAlert" },
+      "description": "Student personal notifications and reminders"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global platform alert broadcasts from instructors/admins"
+    }
+  }
+}

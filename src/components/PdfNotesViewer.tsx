@@ -8,7 +8,6 @@ import {
   ChevronRight,
   BookOpen,
   Printer,
-  Download,
   FlaskConical,
   Play,
   FileText,
@@ -179,23 +178,6 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
     }
   };
 
-  // Handle export / download notes
-  const handleDownloadNotes = () => {
-    const header = `=======================================================\n` +
-      `COGNITA DIGITAL ELECTRONICS LECTURE NOTES (JNTUH R18/R22)\n` +
-      `Unit: ${activeSection.unitTitle}\n` +
-      `Topic: ${activeSection.title} (Page ${activeSection.pageNumber} of ${totalSections})\n` +
-      `=======================================================\n\n`;
-    const blob = new Blob([header + activeSection.content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Digital_Electronics_${activeSection.id}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  };
-
   return (
     <div className="flex flex-col h-[calc(100vh-64px)] bg-slate-100 text-slate-800 overflow-hidden font-sans">
       {/* Top Banner & PDF Search Control Bar */}
@@ -216,7 +198,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
 
             <div className="h-5 w-[1px] bg-slate-700 hidden sm:block" />
 
-            {/* Provided Course Notes PDF Link & HandWritten Notes */}
+            {/* HandWritten Notes Switcher */}
             <div className="flex items-center gap-1.5">
               {onOpenHandwritten && (
                 <button
@@ -231,19 +213,6 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 </button>
               )}
 
-              <a
-                href="/digital-electronics-notes-130-pages.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
-                title="Open DIGITAL ELECTRONICS NOTES PDF in a new tab"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Course Notes PDF</span>
-                <span className="sm:hidden">Course PDF</span>
-                <ExternalLink className="w-3 h-3 opacity-80" />
-              </a>
-
               {/* View PDF File Embedded Toggle */}
               <button
                 type="button"
@@ -253,21 +222,11 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                     ? 'bg-sky-900 border-sky-400 text-white'
                     : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
                 }`}
-                title="Toggle Embedded PDF Document View"
+                title="Toggle Embedded Document View"
               >
                 <BookOpen className="w-3.5 h-3.5 text-sky-400" />
-                <span className="hidden md:inline">{viewMode === 'customPdf' ? 'Interactive View' : 'Embed PDF'}</span>
+                <span className="hidden md:inline">{viewMode === 'customPdf' ? 'Interactive View' : 'Embed Document'}</span>
               </button>
-
-              <a
-                href="/digital-electronics-notes-130-pages.pdf"
-                download="digital-electronics-notes-130-pages.pdf"
-                className="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors border border-slate-700"
-                title="Download DIGITAL ELECTRONICS NOTES PDF (130 Pages)"
-              >
-                <Download className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="hidden xl:inline">Download</span>
-              </a>
 
               <button
                 onClick={() => fileInputRef.current?.click()}
@@ -439,33 +398,13 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               </button>
             </div>
 
-            {/* Print & Download 130-Page PDF */}
-            <a
-              href="/digital-electronics-notes-130-pages.pdf"
-              download="digital-electronics-notes-130-pages.pdf"
-              className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs"
-              title="Download Complete 130-Page PDF Document"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Download PDF (130 Pgs)</span>
-              <span className="md:hidden">PDF</span>
-            </a>
-
+            {/* Print / Save */}
             <button
               onClick={() => window.print()}
               className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer"
               title="Print Document or Save as PDF"
             >
               <Printer className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={handleDownloadNotes}
-              className="px-2.5 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Download Notes Text"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Text</span>
             </button>
           </div>
         </div>

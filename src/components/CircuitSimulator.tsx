@@ -22,8 +22,10 @@ import {
   Eye,
   Image as ImageIcon,
   Minimize2,
-  Cpu
+  Cpu,
+  Sparkles
 } from 'lucide-react';
+import { useLearning } from '../contexts/LearningContext';
 
 interface CircuitSimulatorProps {
   initialCircuitId?: string;
@@ -47,6 +49,7 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
   onOpenNotes,
   onWatchVideo
 }) => {
+  const { recordCircuitTested, openAiTutor } = useLearning();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeCircuitId, setActiveCircuitId] = useState<string>(initialCircuitId || CIRCUITS_DATA[0].id);
@@ -129,6 +132,7 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
     if (evaluation.nextState) {
       setInternalState(evaluation.nextState);
     }
+    void recordCircuitTested(activeCircuit.unitId, activeCircuit.id, activeCircuit.name);
   };
 
   // Auto clock generator
@@ -168,6 +172,7 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
       ...prev,
       [name]: prev[name] === 1 ? 0 : 1
     }));
+    void recordCircuitTested(activeCircuit.unitId, activeCircuit.id, activeCircuit.name);
   };
 
   const resetCircuit = () => {
@@ -330,8 +335,24 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
             <p className="text-xs text-slate-300 mt-1 max-w-xl leading-relaxed">{activeCircuit.description}</p>
           </div>
 
-          {/* Quick Links to Notes & Video */}
-          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+          {/* Quick Links to Notes, Video & AI Tutor */}
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto shrink-0">
+            <button
+              onClick={() =>
+                openAiTutor({
+                  activeView: 'Circuit Simulator',
+                  unitTitle: activeCircuit.unitId.toUpperCase(),
+                  circuitName: activeCircuit.name,
+                  topic: activeCircuit.booleanExpression,
+                  prefillQuestion: `Explain how the ${activeCircuit.name} (${activeCircuit.booleanExpression}) works and walk through its truth table step by step.`
+                })
+              }
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Ask AI About Circuit</span>
+            </button>
+
             {activeCircuit.notesRef && onOpenNotes && (
               <button
                 onClick={() => onOpenNotes(activeCircuit.notesRef!)}

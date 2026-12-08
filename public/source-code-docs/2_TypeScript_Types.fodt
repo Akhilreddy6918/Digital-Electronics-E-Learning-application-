@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+                 xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"
+                 xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"
+                 xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+                 xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0"
+                 xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"
+                 xmlns:xlink="http://www.w3.org/1999/xlink"
+                 xmlns:dc="http://purl.org/dc/elements/1.1/"
+                 xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0"
+                 xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0"
+                 xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0"
+                 office:version="1.3"
+                 office:mimetype="application/vnd.oasis.opendocument.text">
+  <office:document-meta>
+    <meta:generator>Digital Electronics E-Learning Platform ODF Code Exporter</meta:generator>
+    <dc:title>TypeScript Domain Types &amp; Interfaces</dc:title>
+    <dc:subject>TypeScript (TS)</dc:subject>
+    <dc:description>Strict TypeScript interfaces, enums, and data models governing circuits, gates, flip-flops, logic families, syllabus units, PYQs, and textbooks.</dc:description>
+    <meta:keyword>Digital Electronics</meta:keyword>
+    <meta:keyword>Source Code</meta:keyword>
+    <meta:keyword>TypeScript (TS)</meta:keyword>
+    <meta:keyword>JNTUH</meta:keyword>
+  </office:document-meta>
+
+  <office:font-face-decls>
+    <style:font-face style:name="Liberation Sans" svg:font-family="'Liberation Sans', 'Segoe UI', Arial, sans-serif"/>
+    <style:font-face style:name="Liberation Mono" svg:font-family="'Liberation Mono', 'Courier New', monospace"/>
+  </office:font-face-decls>
+
+  <office:styles>
+    <style:default-style style:family="paragraph">
+      <style:paragraph-properties fo:line-height="120%" fo:text-align="start"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt" fo:color="#0f172a"/>
+    </style:default-style>
+
+    <style:style style:name="Standard" style:family="paragraph" style:class="text"/>
+
+    <style:style style:name="DocTitle" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-top="0.4cm" fo:margin-bottom="0.2cm" fo:keep-with-next="always"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="22pt" fo:font-weight="bold" fo:color="#059669"/>
+    </style:style>
+
+    <style:style style:name="DocSubtitle" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-bottom="0.4cm"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="12pt" fo:color="#475569"/>
+    </style:style>
+
+    <style:style style:name="DocSummary" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-bottom="0.6cm" fo:background-color="#f8fafc" fo:padding="0.3cm" fo:border="0.5pt solid #e2e8f0"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="9.5pt" fo:color="#334155"/>
+    </style:style>
+
+    <style:style style:name="FileHeading" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-top="0.6cm" fo:margin-bottom="0.15cm" fo:keep-with-next="always" fo:background-color="#f1f5f9" fo:padding="0.15cm" fo:border="0.5pt solid #cbd5e1"/>
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="11pt" fo:font-weight="bold" fo:color="#0f172a"/>
+    </style:style>
+
+    <style:style style:name="FileMetadata" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:margin-bottom="0.25cm"/>
+      <style:text-properties style:font-name="Liberation Sans" fo:font-size="8.5pt" fo:font-style="italic" fo:color="#64748b"/>
+    </style:style>
+
+    <style:style style:name="CodeLine" style:family="paragraph" style:parent-style-name="Standard">
+      <style:paragraph-properties fo:line-height="115%" fo:margin-bottom="0cm" fo:margin-top="0cm"/>
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="7.5pt"/>
+    </style:style>
+
+    <style:style style:name="LineNumber" style:family="text">
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="7.5pt" fo:color="#94a3b8" fo:font-weight="bold"/>
+    </style:style>
+
+    <style:style style:name="CodeText" style:family="text">
+      <style:text-properties style:font-name="Liberation Mono" fo:font-size="7.5pt" fo:color="#1e293b"/>
+    </style:style>
+  </office:styles>
+
+  <office:body>
+    <office:text>
+      <!-- Title & Cover Section -->
+      <text:p text:style-name="DocTitle">TypeScript Domain Types &amp; Interfaces</text:p>
+      <text:p text:style-name="DocSubtitle">Technology: TypeScript (TS) | Files: 2 | Lines: 221</text:p>
+      <text:p text:style-name="DocSummary">Strict TypeScript interfaces, enums, and data models governing circuits, gates, flip-flops, logic families, syllabus units, PYQs, and textbooks. (Curriculum: JNTUH B.Tech R18/R22 &amp; AICTE Model Curriculum for Digital Electronics / Digital Logic Design)</text:p>
+
+      <!-- Source Code Body -->
+
+    <!-- FILE 1: src/types/digitalElectronics.ts -->
+    <text:h text:outline-level="2" text:style-name="FileHeading">1. src/types/digitalElectronics.ts</text:h>
+    <text:p text:style-name="FileMetadata">Language: TypeScript | Lines: 117 | Size: 2.7 KB | Purpose: Core Digital Electronics domain interfaces, gate types, pins, and syllabus models</text:p>
+    <text:section text:name="Section_1">
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0001 | </text:span><text:span text:style-name="CodeText">export type UnitId = &apos;unit-1&apos; | &apos;unit-2&apos; | &apos;unit-3&apos; | &apos;unit-4&apos; | &apos;unit-5&apos; | &apos;supplemental&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0002 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0003 | </text:span><text:span text:style-name="CodeText">export interface VideoRecord {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0004 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0005 | </text:span><text:span text:style-name="CodeText">  sequence_no: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0006 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0007 | </text:span><text:span text:style-name="CodeText">  youtube_url: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0008 | </text:span><text:span text:style-name="CodeText">  youtube_id?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0009 | </text:span><text:span text:style-name="CodeText">  unit: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0010 | </text:span><text:span text:style-name="CodeText">  unitId: UnitId;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0011 | </text:span><text:span text:style-name="CodeText">  topic: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0012 | </text:span><text:span text:style-name="CodeText">  description: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0013 | </text:span><text:span text:style-name="CodeText">  content_type: &apos;concept&apos; | &apos;problem-solving&apos; | &apos;quiz&apos; | &apos;simulation&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0014 | </text:span><text:span text:style-name="CodeText">  notes_reference?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0015 | </text:span><text:span text:style-name="CodeText">  quiz_available: boolean;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0016 | </text:span><text:span text:style-name="CodeText">  simulator_available: boolean;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0017 | </text:span><text:span text:style-name="CodeText">  simulator_circuit_id?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0018 | </text:span><text:span text:style-name="CodeText">  pyq_topics?: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0019 | </text:span><text:span text:style-name="CodeText">  isVerified?: boolean;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0020 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0021 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0022 | </text:span><text:span text:style-name="CodeText">export interface NoteSection {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0023 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0024 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0025 | </text:span><text:span text:style-name="CodeText">  unitId: UnitId;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0026 | </text:span><text:span text:style-name="CodeText">  unitTitle: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0027 | </text:span><text:span text:style-name="CodeText">  summary: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0028 | </text:span><text:span text:style-name="CodeText">  pageNumber: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0029 | </text:span><text:span text:style-name="CodeText">  content: string; // Rich markdown-like or HTML text for fast rendering and search highlighting</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0030 | </text:span><text:span text:style-name="CodeText">  keyFormulas?: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0031 | </text:span><text:span text:style-name="CodeText">  circuitIds?: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0032 | </text:span><text:span text:style-name="CodeText">  videoSequenceNos?: number[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0033 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0034 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0035 | </text:span><text:span text:style-name="CodeText">export interface BooleanTransferFunction {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0036 | </text:span><text:span text:style-name="CodeText">  standardForm: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0037 | </text:span><text:span text:style-name="CodeText">  expandedForm?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0038 | </text:span><text:span text:style-name="CodeText">  deMorganForm?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0039 | </text:span><text:span text:style-name="CodeText">  characteristicEquation?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0040 | </text:span><text:span text:style-name="CodeText">  wordDescription: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0041 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0042 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0043 | </text:span><text:span text:style-name="CodeText">export interface CircuitDefinition {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0044 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0045 | </text:span><text:span text:style-name="CodeText">  name: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0046 | </text:span><text:span text:style-name="CodeText">  category: &apos;Gates&apos; | &apos;Combinational&apos; | &apos;Sequential&apos; | &apos;Counters &amp; Registers&apos; | &apos;Logic Families&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0047 | </text:span><text:span text:style-name="CodeText">  unitId: UnitId;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0048 | </text:span><text:span text:style-name="CodeText">  description: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0049 | </text:span><text:span text:style-name="CodeText">  booleanExpression?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0050 | </text:span><text:span text:style-name="CodeText">  booleanDetails?: BooleanTransferFunction;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0051 | </text:span><text:span text:style-name="CodeText">  inputs: { name: string; label: string; defaultVal: 0 | 1 }[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0052 | </text:span><text:span text:style-name="CodeText">  outputs: { name: string; label: string }[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0053 | </text:span><text:span text:style-name="CodeText">  truthTable: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0054 | </text:span><text:span text:style-name="CodeText">    inputs: number[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0055 | </text:span><text:span text:style-name="CodeText">    outputs: number[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0056 | </text:span><text:span text:style-name="CodeText">    state?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0057 | </text:span><text:span text:style-name="CodeText">  }[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0058 | </text:span><text:span text:style-name="CodeText">  computeOutput: (inputs: Record&lt;string, number&gt;, state?: any) =&gt; { outputs: Record&lt;string, number&gt;; nextState?: any };</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0059 | </text:span><text:span text:style-name="CodeText">  initialState?: any;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0060 | </text:span><text:span text:style-name="CodeText">  hasClock?: boolean;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0061 | </text:span><text:span text:style-name="CodeText">  notesRef?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0062 | </text:span><text:span text:style-name="CodeText">  videoRef?: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0063 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0064 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0065 | </text:span><text:span text:style-name="CodeText">export interface QuizQuestion {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0066 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0067 | </text:span><text:span text:style-name="CodeText">  unitId: UnitId;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0068 | </text:span><text:span text:style-name="CodeText">  topic: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0069 | </text:span><text:span text:style-name="CodeText">  questionText: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0070 | </text:span><text:span text:style-name="CodeText">  options: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0071 | </text:span><text:span text:style-name="CodeText">  correctIndex: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0072 | </text:span><text:span text:style-name="CodeText">  explanation: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0073 | </text:span><text:span text:style-name="CodeText">  difficulty: &apos;Easy&apos; | &apos;Medium&apos; | &apos;Hard&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0074 | </text:span><text:span text:style-name="CodeText">  sourceNotesSection: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0075 | </text:span><text:span text:style-name="CodeText">  isPyq?: boolean;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0076 | </text:span><text:span text:style-name="CodeText">  pyqYear?: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0077 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0078 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0079 | </text:span><text:span text:style-name="CodeText">export interface PYQQuestion {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0080 | </text:span><text:span text:style-name="CodeText">  questionNumber: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0081 | </text:span><text:span text:style-name="CodeText">  part: &apos;Part-A&apos; | &apos;Part-B&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0082 | </text:span><text:span text:style-name="CodeText">  subQuestion?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0083 | </text:span><text:span text:style-name="CodeText">  unitId: UnitId;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0084 | </text:span><text:span text:style-name="CodeText">  topic: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0085 | </text:span><text:span text:style-name="CodeText">  text: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0086 | </text:span><text:span text:style-name="CodeText">  marks: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0087 | </text:span><text:span text:style-name="CodeText">  orWith?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0088 | </text:span><text:span text:style-name="CodeText">  solutionHint: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0089 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0090 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0091 | </text:span><text:span text:style-name="CodeText">export interface PYQPaper {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0092 | </text:span><text:span text:style-name="CodeText">  year: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0093 | </text:span><text:span text:style-name="CodeText">  month: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0094 | </text:span><text:span text:style-name="CodeText">  code: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0095 | </text:span><text:span text:style-name="CodeText">  regulation: &apos;R18&apos; | &apos;R22&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0096 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0097 | </text:span><text:span text:style-name="CodeText">  subject: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0098 | </text:span><text:span text:style-name="CodeText">  branch: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0099 | </text:span><text:span text:style-name="CodeText">  timeHours: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0100 | </text:span><text:span text:style-name="CodeText">  maxMarks: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0101 | </text:span><text:span text:style-name="CodeText">  instructions: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0102 | </text:span><text:span text:style-name="CodeText">  questions: PYQQuestion[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0103 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0104 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0105 | </text:span><text:span text:style-name="CodeText">export interface ReferenceBook {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0106 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0107 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0108 | </text:span><text:span text:style-name="CodeText">  author: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0109 | </text:span><text:span text:style-name="CodeText">  edition: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0110 | </text:span><text:span text:style-name="CodeText">  publisher: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0111 | </text:span><text:span text:style-name="CodeText">  year?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0112 | </text:span><text:span text:style-name="CodeText">  coverImage?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0113 | </text:span><text:span text:style-name="CodeText">  description: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0114 | </text:span><text:span text:style-name="CodeText">  syllabusUnitsCovered: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0115 | </text:span><text:span text:style-name="CodeText">  keyChapters: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0116 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0117 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+    </text:section>
+    <text:p text:style-name="Standard"/>
+    
+
+    <!-- FILE 2: src/types/learning.ts -->
+    <text:h text:outline-level="2" text:style-name="FileHeading">2. src/types/learning.ts</text:h>
+    <text:p text:style-name="FileMetadata">Language: TypeScript | Lines: 104 | Size: 2.2 KB | Purpose: Learning management system types, course progress, quiz records, and student analytics</text:p>
+    <text:section text:name="Section_2">
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0001 | </text:span><text:span text:style-name="CodeText">export type SubjectCategory = &apos;all&apos; | &apos;ai-ml&apos; | &apos;biology&apos; | &apos;cloud&apos; | &apos;algorithms&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0002 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0003 | </text:span><text:span text:style-name="CodeText">export type DifficultyLevel = &apos;All Levels&apos; | &apos;Foundational&apos; | &apos;Intermediate&apos; | &apos;Advanced&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0004 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0005 | </text:span><text:span text:style-name="CodeText">export interface QuizQuestion {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0006 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0007 | </text:span><text:span text:style-name="CodeText">  question: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0008 | </text:span><text:span text:style-name="CodeText">  options: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0009 | </text:span><text:span text:style-name="CodeText">  correctIndex: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0010 | </text:span><text:span text:style-name="CodeText">  explanation: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0011 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0012 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0013 | </text:span><text:span text:style-name="CodeText">export interface Flashcard {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0014 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0015 | </text:span><text:span text:style-name="CodeText">  front: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0016 | </text:span><text:span text:style-name="CodeText">  back: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0017 | </text:span><text:span text:style-name="CodeText">  hint?: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0018 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0019 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0020 | </text:span><text:span text:style-name="CodeText">export interface DiscussionPost {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0021 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0022 | </text:span><text:span text:style-name="CodeText">  author: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0023 | </text:span><text:span text:style-name="CodeText">  avatarText: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0024 | </text:span><text:span text:style-name="CodeText">  role: &apos;Student&apos; | &apos;Instructor&apos; | &apos;Teaching Assistant&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0025 | </text:span><text:span text:style-name="CodeText">  timeAgo: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0026 | </text:span><text:span text:style-name="CodeText">  content: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0027 | </text:span><text:span text:style-name="CodeText">  upvotes: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0028 | </text:span><text:span text:style-name="CodeText">  repliesCount: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0029 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0030 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0031 | </text:span><text:span text:style-name="CodeText">export interface Lesson {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0032 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0033 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0034 | </text:span><text:span text:style-name="CodeText">  durationMinutes: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0035 | </text:span><text:span text:style-name="CodeText">  type: &apos;video&apos; | &apos;lab&apos; | &apos;quiz&apos; | &apos;reading&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0036 | </text:span><text:span text:style-name="CodeText">  videoDurationText: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0037 | </text:span><text:span text:style-name="CodeText">  summary: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0038 | </text:span><text:span text:style-name="CodeText">  contentMarkdown: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0039 | </text:span><text:span text:style-name="CodeText">  simulationType?: &apos;neural-net&apos; | &apos;plant-vascular&apos; | &apos;load-balancer&apos; | &apos;sorting-viz&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0040 | </text:span><text:span text:style-name="CodeText">  quizQuestions?: QuizQuestion[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0041 | </text:span><text:span text:style-name="CodeText">  flashcards?: Flashcard[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0042 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0043 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0044 | </text:span><text:span text:style-name="CodeText">export interface CourseModule {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0045 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0046 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0047 | </text:span><text:span text:style-name="CodeText">  description: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0048 | </text:span><text:span text:style-name="CodeText">  lessons: Lesson[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0049 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0050 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0051 | </text:span><text:span text:style-name="CodeText">export interface Instructor {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0052 | </text:span><text:span text:style-name="CodeText">  name: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0053 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0054 | </text:span><text:span text:style-name="CodeText">  affiliation: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0055 | </text:span><text:span text:style-name="CodeText">  avatarInitials: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0056 | </text:span><text:span text:style-name="CodeText">  bio: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0057 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0058 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0059 | </text:span><text:span text:style-name="CodeText">export interface Course {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0060 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0061 | </text:span><text:span text:style-name="CodeText">  slug: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0062 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0063 | </text:span><text:span text:style-name="CodeText">  tagline: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0064 | </text:span><text:span text:style-name="CodeText">  category: &apos;ai-ml&apos; | &apos;biology&apos; | &apos;cloud&apos; | &apos;algorithms&apos;;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0065 | </text:span><text:span text:style-name="CodeText">  categoryLabel: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0066 | </text:span><text:span text:style-name="CodeText">  level: DifficultyLevel;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0067 | </text:span><text:span text:style-name="CodeText">  durationHours: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0068 | </text:span><text:span text:style-name="CodeText">  rating: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0069 | </text:span><text:span text:style-name="CodeText">  reviewsCount: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0070 | </text:span><text:span text:style-name="CodeText">  studentsCount: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0071 | </text:span><text:span text:style-name="CodeText">  image: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0072 | </text:span><text:span text:style-name="CodeText">  imageAlt: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0073 | </text:span><text:span text:style-name="CodeText">  instructor: Instructor;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0074 | </text:span><text:span text:style-name="CodeText">  prerequisites: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0075 | </text:span><text:span text:style-name="CodeText">  skillsLearned: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0076 | </text:span><text:span text:style-name="CodeText">  modules: CourseModule[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0077 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0078 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0079 | </text:span><text:span text:style-name="CodeText">export interface LearningPath {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0080 | </text:span><text:span text:style-name="CodeText">  id: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0081 | </text:span><text:span text:style-name="CodeText">  title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0082 | </text:span><text:span text:style-name="CodeText">  role: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0083 | </text:span><text:span text:style-name="CodeText">  estimatedWeeks: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0084 | </text:span><text:span text:style-name="CodeText">  coursesCount: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0085 | </text:span><text:span text:style-name="CodeText">  description: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0086 | </text:span><text:span text:style-name="CodeText">  milestones: {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0087 | </text:span><text:span text:style-name="CodeText">    title: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0088 | </text:span><text:span text:style-name="CodeText">    description: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0089 | </text:span><text:span text:style-name="CodeText">    courseId: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0090 | </text:span><text:span text:style-name="CodeText">  }[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0091 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0092 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0093 | </text:span><text:span text:style-name="CodeText">export interface UserProgress {</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0094 | </text:span><text:span text:style-name="CodeText">  enrolledCourseIds: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0095 | </text:span><text:span text:style-name="CodeText">  completedLessonIds: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0096 | </text:span><text:span text:style-name="CodeText">  quizScores: Record&lt;string, number&gt;; // quizId -&gt; score (0-100)</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0097 | </text:span><text:span text:style-name="CodeText">  notes: Record&lt;string, string&gt;; // courseId -&gt; notes</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0098 | </text:span><text:span text:style-name="CodeText">  bookmarkedLessonIds: string[];</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0099 | </text:span><text:span text:style-name="CodeText">  xp: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0100 | </text:span><text:span text:style-name="CodeText">  streakDays: number;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0101 | </text:span><text:span text:style-name="CodeText">  lastStudiedDate: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0102 | </text:span><text:span text:style-name="CodeText">  userName: string;</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0103 | </text:span><text:span text:style-name="CodeText">}</text:span></text:p>
+      <text:p text:style-name="CodeLine"><text:span text:style-name="LineNumber">0104 | </text:span><text:span text:style-name="CodeText"></text:span></text:p>
+    </text:section>
+    <text:p text:style-name="Standard"/>
+    
+    </office:text>
+  </office:body>
+</office:document>

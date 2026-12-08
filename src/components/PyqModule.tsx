@@ -11,14 +11,17 @@ import {
   ChevronDown,
   ChevronUp,
   HelpCircle,
-  ExternalLink
+  ExternalLink,
+  Sparkles
 } from 'lucide-react';
+import { useLearning } from '../contexts/LearningContext';
 
 interface PyqModuleProps {
   onOpenNotes?: (unitId: UnitId) => void;
 }
 
 export const PyqModule: React.FC<PyqModuleProps> = ({ onOpenNotes }) => {
+  const { recordPyqReviewed, openAiTutor } = useLearning();
   const [selectedYear, setSelectedYear] = useState<number>(2024);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [expandedSolutions, setExpandedSolutions] = useState<Record<string, boolean>>({});
@@ -26,11 +29,15 @@ export const PyqModule: React.FC<PyqModuleProps> = ({ onOpenNotes }) => {
 
   const activePaper = PYQ_PAPERS.find(p => p.year === selectedYear) || PYQ_PAPERS[0];
 
-  const toggleSolution = (qNum: string) => {
+  const toggleSolution = (qNum: string, unitId: UnitId, topic: string) => {
+    const nextOpen = !expandedSolutions[qNum];
     setExpandedSolutions(prev => ({
       ...prev,
-      [qNum]: !prev[qNum]
+      [qNum]: nextOpen
     }));
+    if (nextOpen) {
+      void recordPyqReviewed(unitId, `${activePaper.year}-${qNum}`, topic);
+    }
   };
 
   // Filter questions by search or unit
@@ -174,8 +181,8 @@ export const PyqModule: React.FC<PyqModuleProps> = ({ onOpenNotes }) => {
                         [{q.marks} Mark{q.marks > 1 ? 's' : ''}]
                       </span>
                       <button
-                        onClick={() => toggleSolution(q.questionNumber)}
-                        className="px-2.5 py-1 text-xs font-medium text-sky-700 hover:text-sky-800 bg-sky-50 rounded transition-colors"
+                        onClick={() => toggleSolution(q.questionNumber, q.unitId, q.topic)}
+                        className="px-2.5 py-1 text-xs font-medium text-sky-700 hover:text-sky-800 bg-sky-50 rounded transition-colors cursor-pointer"
                       >
                         {isExpanded ? 'Hide Solution' : 'View Solution'}
                       </button>
@@ -183,9 +190,26 @@ export const PyqModule: React.FC<PyqModuleProps> = ({ onOpenNotes }) => {
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-3 ml-10 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-mono">
-                      <strong className="text-sky-800 block mb-1">Key Examination Solution / Hint:</strong>
-                      {q.solutionHint}
+                    <div className="mt-3 ml-10 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-mono space-y-2">
+                      <div>
+                        <strong className="text-sky-800 block mb-1">Key Examination Solution / Hint:</strong>
+                        {q.solutionHint}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openAiTutor({
+                            activeView: 'PYQ Papers',
+                            unitTitle: q.unitId.toUpperCase(),
+                            topic: q.topic,
+                            prefillQuestion: `Write a complete exam-ready ${q.marks}-mark step-by-step solution for this JNTUH ${activePaper.year} question: "${q.text}"`
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-bold text-[11px] cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Ask AI for Full {q.marks}-Mark Answer</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -228,8 +252,8 @@ export const PyqModule: React.FC<PyqModuleProps> = ({ onOpenNotes }) => {
                         [{q.marks} Marks]
                       </span>
                       <button
-                        onClick={() => toggleSolution(q.questionNumber)}
-                        className="px-2.5 py-1 text-xs font-medium text-sky-700 hover:text-sky-800 bg-sky-50 rounded transition-colors"
+                        onClick={() => toggleSolution(q.questionNumber, q.unitId, q.topic)}
+                        className="px-2.5 py-1 text-xs font-medium text-sky-700 hover:text-sky-800 bg-sky-50 rounded transition-colors cursor-pointer"
                       >
                         {isExpanded ? 'Hide Solution' : 'View Solution'}
                       </button>
@@ -237,9 +261,26 @@ export const PyqModule: React.FC<PyqModuleProps> = ({ onOpenNotes }) => {
                   </div>
 
                   {isExpanded && (
-                    <div className="mt-3 ml-10 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-mono">
-                      <strong className="text-sky-800 block mb-1">Key Examination Solution / Hint:</strong>
-                      {q.solutionHint}
+                    <div className="mt-3 ml-10 p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-mono space-y-2">
+                      <div>
+                        <strong className="text-sky-800 block mb-1">Key Examination Solution / Hint:</strong>
+                        {q.solutionHint}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openAiTutor({
+                            activeView: 'PYQ Papers',
+                            unitTitle: q.unitId.toUpperCase(),
+                            topic: q.topic,
+                            prefillQuestion: `Write a complete exam-ready ${q.marks}-mark step-by-step solution for this JNTUH ${activePaper.year} question: "${q.text}"`
+                          })
+                        }
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-sans font-bold text-[11px] cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Ask AI for Full {q.marks}-Mark Answer</span>
+                      </button>
                     </div>
                   )}
                 </div>

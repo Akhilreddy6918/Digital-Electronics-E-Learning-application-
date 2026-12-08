@@ -1,0 +1,298 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Primitive Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'drakshayanitanneru4@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUnitId(unitId) {
+      return unitId is string && unitId.size() <= 32 && unitId in ['unit-1', 'unit-2', 'unit-3', 'unit-4', 'unit-5', 'supplemental'];
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'role', 'xpPoints', 'streakDays',
+          'lastActiveDate', 'browserAlertsEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'role', 'branch', 'targetExam',
+          'xpPoints', 'streakDays', 'lastActiveDate', 'browserAlertsEnabled',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role is string && data.role in ['student', 'admin']
+        && (!('branch' in data) || (data.branch is string && data.branch.size() <= 60))
+        && (!('targetExam' in data) || (data.targetExam is string && data.targetExam.size() <= 60))
+        && data.xpPoints is int && data.xpPoints >= 0 && data.xpPoints <= 1000000
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650
+        && data.lastActiveDate is string && data.lastActiveDate.size() == 10 && data.lastActiveDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.browserAlertsEnabled is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPrivateInfo(data) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBoundedIntList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is int);
+    }
+
+    function isValidBoundedStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 64));
+    }
+
+    function isValidUnitProgress(data) {
+      return data.keys().hasAll([
+          'userId', 'unitId', 'notesPagesViewed', 'videosCompleted',
+          'circuitsTested', 'pyqsReviewed', 'quizBestScore', 'quizAttempts',
+          'masteryPercent', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'unitId', 'notesPagesViewed', 'videosCompleted',
+          'circuitsTested', 'pyqsReviewed', 'quizBestScore', 'quizAttempts',
+          'masteryPercent', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && isValidUnitId(data.unitId)
+        && isValidBoundedIntList(data.notesPagesViewed, 100)
+        && isValidBoundedStringList(data.videosCompleted, 100)
+        && isValidBoundedStringList(data.circuitsTested, 50)
+        && isValidBoundedStringList(data.pyqsReviewed, 50)
+        && data.quizBestScore is int && data.quizBestScore >= 0 && data.quizBestScore <= 100
+        && data.quizAttempts is int && data.quizAttempts >= 0 && data.quizAttempts <= 10000
+        && data.masteryPercent is int && data.masteryPercent >= 0 && data.masteryPercent <= 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['userId', 'type', 'title', 'unitId', 'detail', 'xpEarned', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'type', 'title', 'unitId', 'detail', 'xpEarned', 'createdAt'])
+        && isValidId(data.userId)
+        && data.type is string && data.type in ['quiz', 'video', 'notes', 'circuit', 'pyq', 'ai']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isValidUnitId(data.unitId)
+        && data.detail is string && data.detail.size() <= 300
+        && data.xpEarned is int && data.xpEarned >= 0 && data.xpEarned <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStudentAlert(data) {
+      return data.keys().hasAll(['userId', 'title', 'message', 'severity', 'category', 'isRead', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'title', 'message', 'severity', 'category', 'isRead', 'actionView', 'createdAt'])
+        && isValidId(data.userId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 600
+        && data.severity is string && data.severity in ['info', 'success', 'warning', 'urgent']
+        && data.category is string && data.category in ['milestone', 'quiz', 'streak', 'reminder', 'system']
+        && data.isRead is bool
+        && (!('actionView' in data) || (data.actionView is string && data.actionView.size() <= 40))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['title', 'message', 'priority', 'targetUnit', 'authorId', 'authorName', 'active', 'createdAt'])
+        && data.keys().hasOnly(['title', 'message', 'priority', 'targetUnit', 'authorId', 'authorName', 'active', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 1000
+        && data.priority is string && data.priority in ['info', 'exam', 'urgent']
+        && data.targetUnit is string && data.targetUnit.size() >= 1 && data.targetUnit.size() <= 32
+        && isValidId(data.authorId)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100
+        && data.active is bool
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list, write: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && (incoming().role == 'student' || isAdmin())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'branch', 'targetExam', 'xpPoints',
+              'streakDays', 'lastActiveDate', 'browserAlertsEnabled', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && docId == 'info' && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create, update: if isValidId(userId) && isValidId(docId) && docId == 'info'
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidPrivateInfo(incoming())
+          && incoming().uid == userId
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isAdmin();
+      }
+
+      // Per-Unit Progress subcollection
+      match /progress/{unitId} {
+        allow get: if isValidId(userId) && isValidUnitId(unitId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidUnitId(unitId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidUnitProgress(incoming())
+          && incoming().userId == userId
+          && incoming().unitId == unitId
+          && incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) && isValidUnitId(unitId)
+          && isVerifiedUser()
+          && isValidUnitProgress(incoming())
+          && (isOwner(userId) || isAdmin())
+          && incoming().userId == existing().userId
+          && incoming().unitId == existing().unitId
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'notesPagesViewed', 'videosCompleted', 'circuitsTested',
+            'pyqsReviewed', 'quizBestScore', 'quizAttempts',
+            'masteryPercent', 'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId) && isAdmin();
+      }
+
+      // Chronological Activity Timeline subcollection
+      match /activity/{activityId} {
+        allow get: if isValidId(userId) && isValidId(activityId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(activityId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidActivityLog(incoming())
+          && incoming().userId == userId
+          && incoming().createdAt == request.time;
+
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(activityId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Personal Student Alerts subcollection
+      match /alerts/{alertId} {
+        allow get: if isValidId(userId) && isValidId(alertId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+        allow create: if isValidId(userId) && isValidId(alertId)
+          && isVerifiedUser()
+          && isValidStudentAlert(incoming())
+          && incoming().userId == userId
+          && incoming().createdAt == request.time
+          && (isOwner(userId) || isAdmin());
+
+        allow update: if isValidId(userId) && isValidId(alertId)
+          && isVerifiedUser()
+          && isValidStudentAlert(incoming())
+          && (isOwner(userId) || isAdmin())
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+
+        allow delete: if isValidId(userId) && isValidId(alertId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Platform Broadcast Announcements (Sent by Admins / Instructors)
+    match /announcements/{announcementId} {
+      allow get: if isValidId(announcementId) && (isAdmin() || (isSignedIn() && existing().active == true));
+      allow list: if isAdmin() || (isSignedIn() && existing().active == true);
+
+      allow create: if isValidId(announcementId)
+        && isAdmin()
+        && isValidAnnouncement(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(announcementId)
+        && isAdmin()
+        && isValidAnnouncement(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'message', 'priority', 'targetUnit', 'active'
+        ]);
+
+      allow delete: if isValidId(announcementId) && isAdmin();
+    }
+
+    // Connection validation probe doc (read-only)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+  }
+}

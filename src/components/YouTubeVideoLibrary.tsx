@@ -14,8 +14,10 @@ import {
   Clock,
   Layers,
   List,
-  LayoutGrid
+  LayoutGrid,
+  Sparkles
 } from 'lucide-react';
+import { useLearning, CoreUnitId } from '../contexts/LearningContext';
 
 interface YouTubeVideoLibraryProps {
   onOpenNotes?: (notesRef: string) => void;
@@ -28,28 +30,42 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
   onOpenSimulator,
   onOpenQuiz
 }) => {
+  const { unitProgress, recordVideoCompleted, openAiTutor } = useLearning();
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedUnit, setSelectedUnit] = useState<string>('All');
   const [selectedType, setSelectedType] = useState<string>('All');
   const [displayMode, setDisplayMode] = useState<'line-wise' | 'grid'>('line-wise');
   const [activeVideoModal, setActiveVideoModal] = useState<VideoRecord | null>(null);
-  const [watchedVideoIds, setWatchedVideoIds] = useState<string[]>(() => {
+  const [localWatchedIds, setLocalWatchedIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem('cognita_watched_videos');
-      return saved ? JSON.parse(saved) : ['vid-1', 'vid-2'];
-    } catch (e) {
-      return ['vid-1'];
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
     }
   });
 
-  const toggleWatched = (videoId: string) => {
-    setWatchedVideoIds(prev => {
-      const updated = prev.includes(videoId)
-        ? prev.filter(id => id !== videoId)
-        : [...prev, videoId];
+  const syncedVideoIds = React.useMemo(() => {
+    const coreUnits: CoreUnitId[] = ['unit-1', 'unit-2', 'unit-3', 'unit-4', 'unit-5'];
+    const set = new Set<string>(localWatchedIds);
+    coreUnits.forEach(u => {
+      (unitProgress[u]?.videosCompleted || []).forEach(id => set.add(id));
+    });
+    return Array.from(set);
+  }, [localWatchedIds, unitProgress]);
+
+  const toggleWatched = (video: VideoRecord) => {
+    const alreadyWatched = syncedVideoIds.includes(video.id);
+    if (!alreadyWatched) {
+      void recordVideoCompleted(video.unitId, video.id, video.title);
+    }
+    setLocalWatchedIds(prev => {
+      const updated = prev.includes(video.id)
+        ? prev.filter(id => id !== video.id)
+        : [...prev, video.id];
       try {
         localStorage.setItem('cognita_watched_videos', JSON.stringify(updated));
-      } catch (e) {
+      } catch {
         // ignore
       }
       return updated;
@@ -97,12 +113,12 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
         <div className="bg-slate-900/90 rounded-xl border border-slate-800 p-4 self-start md:self-auto shrink-0 text-center min-w-[160px]">
           <span className="text-[11px] text-slate-400 block font-medium">Lectures Completed</span>
           <span className="text-2xl font-bold font-mono text-emerald-400 tabular-nums">
-            {watchedVideoIds.length} <span className="text-sm text-slate-500 font-normal">/ 228</span>
+            {syncedVideoIds.length} <span className="text-sm text-slate-500 font-normal">/ 228</span>
           </span>
           <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
             <div
               className="bg-emerald-500 h-full rounded-full transition-all duration-300"
-              style={{ width: `${Math.round((watchedVideoIds.length / 228) * 100)}%` }}
+              style={{ width: `${Math.round((syncedVideoIds.length / 228) * 100)}%` }}
             />
           </div>
         </div>
@@ -198,7 +214,7 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
               </thead>
               <tbody className="divide-y divide-slate-100 font-sans">
                 {filteredVideos.map(video => {
-                  const isWatched = watchedVideoIds.includes(video.id);
+                  const isWatched = syncedVideoIds.includes(video.id);
 
                   return (
                     <tr
@@ -255,7 +271,7 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
                           <button
                             onClick={() => {
                               setActiveVideoModal(video);
-                              if (!isWatched) toggleWatched(video.id);
+                              if (!isWatched) toggleWatched(video);
                             }}
                             className="px-2.5 py-1.5 bg-slate-900 hover:bg-sky-600 text-white rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer shadow-xs whitespace-nowrap"
                           >
@@ -284,7 +300,7 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
                           )}
 
                           <button
-                            onClick={() => toggleWatched(video.id)}
+                            onClick={() => toggleWatched(video)}
                             className="p-1.5 text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
                             title={isWatched ? 'Mark as unwatched' : 'Mark as completed'}
                           >
@@ -305,7 +321,7 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
       {displayMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredVideos.map(video => {
-          const isWatched = watchedVideoIds.includes(video.id);
+          const isWatched = syncedVideoIds.includes(video.id);
 
           return (
             <div
@@ -320,7 +336,7 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
                   </span>
                   <span className="truncate">{video.unit.split('–')[0]}</span>
                   <button
-                    onClick={() => toggleWatched(video.id)}
+                    onClick={() => toggleWatched(video)}
                     className="p-1 text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
                     title={isWatched ? 'Mark as unwatched' : 'Mark as watched'}
                   >
@@ -359,7 +375,7 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
                 <button
                   onClick={() => {
                     setActiveVideoModal(video);
-                    if (!isWatched) toggleWatched(video.id);
+                    if (!isWatched) toggleWatched(video);
                   }}
                   className="flex-1 py-1.5 px-3 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
@@ -443,15 +459,34 @@ export const YouTubeVideoLibrary: React.FC<YouTubeVideoLibraryProps> = ({
             {/* Modal Footer Info */}
             <div className="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <span className="text-slate-600 line-clamp-1">{activeVideoModal.description}</span>
-              <a
-                href={activeVideoModal.youtube_url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sky-600 hover:text-sky-800 font-semibold flex items-center gap-1 shrink-0"
-              >
-                <span>Direct URL</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const vid = activeVideoModal;
+                    setActiveVideoModal(null);
+                    openAiTutor({
+                      activeView: 'Video Lectures',
+                      unitTitle: vid.unit,
+                      topic: vid.topic,
+                      prefillQuestion: `Summarize and explain the concepts from Lecture #${vid.sequence_no}: "${vid.title}" (${vid.topic}) with worked examples.`
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Ask AI About Lecture</span>
+                </button>
+                <a
+                  href={activeVideoModal.youtube_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sky-600 hover:text-sky-800 font-semibold flex items-center gap-1"
+                >
+                  <span>Direct URL</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
