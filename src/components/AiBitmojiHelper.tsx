@@ -42,23 +42,23 @@ export const AiBitmojiHelper: React.FC<AiBitmojiHelperProps> = ({ activeViewLabe
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-end gap-2.5 max-w-[calc(100vw-2rem)]">
       {/* Friendly Contextual Prompt Bubble (Desktop / Tablet) */}
       {!bubbleDismissed && (
-        <div className="hidden sm:flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-3.5 py-2.5 shadow-lg max-w-[230px]">
+        <div className="hidden sm:flex items-center gap-2 bg-[#0B1B3B] border border-blue-700/70 rounded-2xl px-3.5 py-2.5 shadow-xl max-w-[230px]">
           <button
             type="button"
             onClick={handleOpenChatbot}
             className="text-left cursor-pointer group"
           >
-            <span className="text-[11px] font-bold text-indigo-700 block">
+            <span className="text-[11px] font-bold text-sky-300 block">
               AI Study Helper
             </span>
-            <span className="text-xs text-slate-700 group-hover:text-slate-950 leading-snug block">
+            <span className="text-xs text-blue-100/85 group-hover:text-white leading-snug block">
               {hintText}
             </span>
           </button>
           <button
             type="button"
             onClick={() => setBubbleDismissed(true)}
-            className="p-1 text-slate-400 hover:text-slate-700 rounded-lg shrink-0 cursor-pointer"
+            className="p-1 text-blue-300/70 hover:text-white rounded-lg shrink-0 cursor-pointer"
             aria-label="Hide helper message"
           >
             <X className="w-3.5 h-3.5" />
@@ -70,11 +70,11 @@ export const AiBitmojiHelper: React.FC<AiBitmojiHelperProps> = ({ activeViewLabe
       <button
         type="button"
         onClick={handleOpenChatbot}
-        className="group relative flex items-center gap-2 rounded-full bg-white p-1 border-2 border-indigo-600 shadow-xl hover:scale-105 active:scale-95 transition-transform duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        className="group relative flex items-center gap-2 rounded-full bg-[#0B1B3B] p-1 border-2 border-sky-400 shadow-2xl hover:scale-105 active:scale-95 transition-transform duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
         title="Tap AI Helper Bitmoji to clarify your doubts"
         aria-label="Open AI Tutor Chatbot via Bitmoji Helper"
       >
-        <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-full overflow-hidden bg-indigo-50 flex items-center justify-center shrink-0">
+        <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-full overflow-hidden bg-[#061129] flex items-center justify-center shrink-0">
           {!imgFailed ? (
             <img
               src={bitmojiAvatar}
@@ -83,7 +83,7 @@ export const AiBitmojiHelper: React.FC<AiBitmojiHelperProps> = ({ activeViewLabe
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full bg-indigo-600 text-white flex flex-col items-center justify-center">
+            <div className="w-full h-full bg-blue-600 text-white flex flex-col items-center justify-center">
               <Cpu className="w-5 h-5" />
               <span className="text-[10px] font-bold mt-0.5">AI</span>
             </div>
@@ -91,7 +91,7 @@ export const AiBitmojiHelper: React.FC<AiBitmojiHelperProps> = ({ activeViewLabe
         </div>
 
         {/* Small Speech Tag Overlay */}
-        <span className="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-indigo-600 text-white border-2 border-white flex items-center justify-center shadow-xs">
+        <span className="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-blue-600 text-white border-2 border-[#040B1B] flex items-center justify-center shadow-xs">
           <MessageCircle className="w-3.5 h-3.5" />
         </span>
       </button>

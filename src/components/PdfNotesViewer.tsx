@@ -179,16 +179,18 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-64px)] bg-slate-100 text-slate-800 overflow-hidden font-sans">
+    <div className="flex flex-col h-[calc(100vh-64px)] bg-[#040B1B] text-slate-100 overflow-hidden font-sans print:bg-white print:text-slate-900">
       {/* Top Banner & PDF Search Control Bar */}
-      <div className="bg-slate-900 border-b border-slate-800 text-white px-4 py-2.5 shrink-0 z-30 shadow-md">
+      <div className="bg-[#071430] border-b border-blue-800/60 text-white px-4 py-2.5 shrink-0 z-30 shadow-md print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Left: View Mode Toggle & Table of Contents button */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors ${
-                isSidebarOpen ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:text-white'
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors border cursor-pointer ${
+                isSidebarOpen
+                  ? 'bg-blue-600 text-white border-blue-500'
+                  : 'bg-[#0B1B3B] text-blue-200 hover:text-white border-blue-800/70'
               }`}
               title="Toggle Unit Outline & Index"
             >
@@ -196,7 +198,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               <span>{isSidebarOpen ? 'Hide Index' : 'Show Index'}</span>
             </button>
 
-            <div className="h-5 w-[1px] bg-slate-700 hidden sm:block" />
+            <div className="h-5 w-[1px] bg-blue-800/70 hidden sm:block" />
 
             {/* HandWritten Notes Switcher */}
             <div className="flex items-center gap-1.5">
@@ -204,7 +206,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 <button
                   type="button"
                   onClick={onOpenHandwritten}
-                  className="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                  className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
                   title="Switch to HandWritten Notes Viewer"
                 >
                   <PenTool className="w-3.5 h-3.5 text-slate-950" />
@@ -217,10 +219,10 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode(viewMode === 'customPdf' ? 'paginated' : 'customPdf')}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors border ${
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors border cursor-pointer ${
                   viewMode === 'customPdf'
-                    ? 'bg-sky-900 border-sky-400 text-white'
-                    : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white'
+                    ? 'bg-blue-600 border-sky-400 text-white'
+                    : 'bg-[#0B1B3B] border-blue-800/70 text-blue-200 hover:text-white'
                 }`}
                 title="Toggle Embedded Document View"
               >
@@ -230,7 +232,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
 
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="p-1.5 rounded-lg text-xs transition-colors cursor-pointer border bg-slate-800 border-slate-700 text-slate-400 hover:text-white"
+                className="p-1.5 rounded-lg text-xs transition-colors cursor-pointer border bg-[#0B1B3B] border-blue-800/70 text-blue-200 hover:text-white"
                 title="Upload & attach your exact local PDF file"
               >
                 <Upload className="w-3.5 h-3.5" />
@@ -254,13 +256,13 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 placeholder="Search topics, formulas e.g. K-Map, De Morgan, Flip-Flop, Full Adder..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 hover:border-sky-500 focus:border-sky-400 rounded-lg pl-9 pr-20 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all shadow-inner"
+                className="w-full bg-[#061129] border border-blue-800/80 hover:border-sky-500 focus:border-sky-400 rounded-lg pl-9 pr-20 py-2 text-xs text-white placeholder-blue-300/45 focus:outline-none focus:ring-2 focus:ring-sky-500/40 transition-all shadow-inner"
               />
 
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 p-1 text-slate-400 hover:text-white transition-colors"
+                  className="absolute right-2.5 p-1 text-blue-300 hover:text-white transition-colors cursor-pointer"
                   title="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -268,15 +270,14 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               )}
             </div>
 
-            {/* Quick Keyword Pills for Instant Demo */}
             {!searchQuery && (
-              <div className="hidden lg:flex items-center gap-1.5 mt-1.5 overflow-x-auto text-[10px] text-slate-400">
-                <span className="text-slate-400 shrink-0 font-medium">Try searching:</span>
+              <div className="hidden lg:flex items-center gap-1.5 mt-1.5 overflow-x-auto text-[10px] text-blue-300/75">
+                <span className="shrink-0 font-medium">Try searching:</span>
                 {quickSearches.slice(0, 5).map(q => (
                   <button
                     key={q}
                     onClick={() => setSearchQuery(q)}
-                    className="px-2 py-0.5 bg-slate-800/80 hover:bg-sky-600 hover:text-white rounded text-slate-300 transition-colors whitespace-nowrap"
+                    className="px-2 py-0.5 bg-[#0B1B3B] hover:bg-blue-600 hover:text-white border border-blue-800/60 rounded text-blue-100 transition-colors whitespace-nowrap cursor-pointer"
                   >
                     {q}
                   </button>
@@ -286,14 +287,14 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
 
             {/* Live Search Results Dropdown */}
             {searchQuery.trim() && (
-              <div className="absolute left-0 right-0 top-full mt-2 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl p-2 z-50 max-h-80 overflow-y-auto">
-                <div className="flex items-center justify-between px-2 py-1.5 text-xs text-slate-400 border-b border-slate-800 mb-1">
+              <div className="absolute left-0 right-0 top-full mt-2 bg-[#0B1B3B] border border-blue-700/80 rounded-xl shadow-2xl p-2 z-50 max-h-80 overflow-y-auto">
+                <div className="flex items-center justify-between px-2 py-1.5 text-xs text-blue-200/80 border-b border-blue-800/60 mb-1">
                   <span className="font-semibold text-white">
                     Found {searchResults.length} topic{searchResults.length === 1 ? '' : 's'} matching &ldquo;{searchQuery}&rdquo;
                   </span>
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="text-[11px] text-sky-400 hover:underline"
+                    className="text-[11px] text-sky-300 hover:underline cursor-pointer"
                   >
                     Close
                   </button>
@@ -301,9 +302,9 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
 
                 {/* Gate Search Indicator */}
                 {isGateSearchQuery(searchQuery).isGate && (
-                  <div className="p-2.5 mb-2 bg-gradient-to-r from-sky-950 to-slate-900 border border-sky-500 rounded-xl flex items-center justify-between">
+                  <div className="p-2.5 mb-2 bg-[#071430] border border-sky-400/60 rounded-xl flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-6 h-6 rounded-lg bg-sky-600 flex items-center justify-center text-white">
+                      <div className="w-6 h-6 rounded-lg bg-blue-600 flex items-center justify-center text-white">
                         <Zap className="w-3.5 h-3.5" />
                       </div>
                       <div>
@@ -322,7 +323,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 )}
 
                 {searchResults.length === 0 && !isGateSearchQuery(searchQuery).isGate ? (
-                  <div className="p-4 text-center text-xs text-slate-400">
+                  <div className="p-4 text-center text-xs text-blue-200/75">
                     No matching topics found in the 5 units for &ldquo;{searchQuery}&rdquo;. Try searching for <em>AND</em>, <em>NAND</em>, <em>XOR</em>, <em>K-Map</em>, or <em>Adder</em>.
                   </div>
                 ) : (
@@ -331,20 +332,20 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                       <button
                         key={section.id}
                         onClick={() => handleSelectSearchResult(section.id)}
-                        className={`w-full text-left p-2.5 rounded-lg text-xs transition-colors flex flex-col gap-0.5 ${
+                        className={`w-full text-left p-2.5 rounded-lg text-xs transition-colors flex flex-col gap-0.5 border cursor-pointer ${
                           section.id === activeSectionId
-                            ? 'bg-sky-950 border border-sky-600 text-white'
-                            : 'hover:bg-slate-800 text-slate-300'
+                            ? 'bg-blue-600/25 border-sky-400 text-white'
+                            : 'border-transparent hover:bg-[#071430] text-blue-100'
                         }`}
                       >
                         <div className="flex items-center justify-between font-mono text-[10px]">
-                          <span className="text-sky-400 font-semibold">{section.unitTitle.split('–')[0]}</span>
-                          <span className="bg-amber-400/20 text-amber-300 px-1.5 py-0.2 rounded font-bold">
+                          <span className="text-sky-300 font-semibold">{section.unitTitle.split('–')[0]}</span>
+                          <span className="bg-amber-400/20 text-amber-300 px-1.5 py-0.2 rounded font-bold tabular-nums">
                             {matches} hit{matches > 1 ? 's' : ''} · Page {section.pageNumber}
                           </span>
                         </div>
-                        <span className="font-bold text-slate-100">{section.title}</span>
-                        <p className="text-[11px] text-slate-400 line-clamp-1">{snippet}</p>
+                        <span className="font-bold text-white">{section.title}</span>
+                        <p className="text-[11px] text-blue-200/75 line-clamp-1">{snippet}</p>
                       </button>
                     ))}
                   </div>
@@ -356,11 +357,11 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
           {/* Right: Page Navigation, Zoom, and Actions */}
           <div className="flex items-center gap-2 justify-end">
             {viewMode === 'paginated' && (
-              <div className="flex items-center bg-slate-800 rounded-lg p-0.5 text-xs text-slate-300 font-mono">
+              <div className="flex items-center bg-[#0B1B3B] border border-blue-800/70 rounded-lg p-0.5 text-xs text-blue-100 font-mono">
                 <button
                   onClick={handlePrevPage}
                   disabled={currentSectionIndex === 0}
-                  className="p-1 hover:text-white disabled:opacity-30 transition-colors"
+                  className="p-1 hover:text-white disabled:opacity-30 transition-colors cursor-pointer"
                   title="Previous Page"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -371,7 +372,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 <button
                   onClick={handleNextPage}
                   disabled={currentSectionIndex === totalSections - 1}
-                  className="p-1 hover:text-white disabled:opacity-30 transition-colors"
+                  className="p-1 hover:text-white disabled:opacity-30 transition-colors cursor-pointer"
                   title="Next Page"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -380,10 +381,10 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
             )}
 
             {/* Zoom Controls */}
-            <div className="hidden sm:flex items-center bg-slate-800 rounded-lg p-0.5 text-xs text-slate-300">
+            <div className="hidden sm:flex items-center bg-[#0B1B3B] border border-blue-800/70 rounded-lg p-0.5 text-xs text-blue-100">
               <button
                 onClick={() => setZoomLevel(prev => Math.max(70, prev - 15))}
-                className="p-1 hover:text-white transition-colors"
+                className="p-1 hover:text-white transition-colors cursor-pointer"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
@@ -391,7 +392,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               <span className="px-1 text-[11px] font-mono tabular-nums">{zoomLevel}%</span>
               <button
                 onClick={() => setZoomLevel(prev => Math.min(150, prev + 15))}
-                className="p-1 hover:text-white transition-colors"
+                className="p-1 hover:text-white transition-colors cursor-pointer"
                 title="Zoom In"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -401,7 +402,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
             {/* Print / Save */}
             <button
               onClick={() => window.print()}
-              className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer"
+              className="p-1.5 bg-[#0B1B3B] border border-blue-800/70 hover:bg-blue-900/60 text-blue-100 hover:text-white rounded-lg transition-colors cursor-pointer"
               title="Print Document or Save as PDF"
             >
               <Printer className="w-4 h-4" />
@@ -414,16 +415,16 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar: Table of Contents & Unit Hierarchy */}
         {isSidebarOpen && (
-          <aside className="w-72 sm:w-80 bg-white border-r border-slate-200 flex flex-col shrink-0 overflow-hidden shadow-xs">
+          <aside className="w-72 sm:w-80 bg-[#071430] border-r border-blue-800/60 flex flex-col shrink-0 overflow-hidden shadow-lg print:hidden">
             {/* Unit Selector */}
-            <div className="p-3 bg-slate-50 border-b border-slate-200">
-              <label className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
+            <div className="p-3 bg-[#0B1B3B]/60 border-b border-blue-800/60">
+              <label className="text-[11px] font-bold text-sky-300 uppercase tracking-wider block mb-1">
                 Filter by Syllabus Unit
               </label>
               <select
                 value={selectedUnitFilter}
                 onChange={e => setSelectedUnitFilter(e.target.value as any)}
-                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 font-medium"
+                className="w-full bg-[#061129] border border-blue-800/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-sky-500 font-medium"
               >
                 <option value="all">All 5 Units (Full Syllabus)</option>
                 {UNIT_OVERVIEWS.map(u => (
@@ -435,7 +436,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
             </div>
 
             {/* Topic List */}
-            <div className="flex-1 overflow-y-auto divide-y divide-slate-100 p-2 space-y-1">
+            <div className="flex-1 overflow-y-auto divide-y divide-blue-900/50 p-2 space-y-1">
               {NOTE_SECTIONS.filter(
                 s => selectedUnitFilter === 'all' || s.unitId === selectedUnitFilter
               ).map(sec => {
@@ -451,22 +452,22 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                       setActiveSectionId(sec.id);
                       setViewMode('paginated');
                     }}
-                    className={`w-full text-left p-2.5 rounded-lg text-xs transition-all flex flex-col gap-1 ${
+                    className={`w-full text-left p-2.5 rounded-lg text-xs transition-all flex flex-col gap-1 border cursor-pointer ${
                       isActive
-                        ? 'bg-sky-50 border border-sky-400 text-sky-950 font-semibold shadow-xs'
-                        : 'hover:bg-slate-50 text-slate-700 border border-transparent'
+                        ? 'bg-blue-600/25 border-sky-400 text-white font-semibold shadow-xs'
+                        : 'hover:bg-[#0B1B3B] text-blue-100/85 border-transparent'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+                    <div className="flex items-center justify-between text-[10px] text-blue-300/75 font-mono">
                       <span>Page {sec.pageNumber}</span>
                       {matches > 0 && (
-                        <span className="bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded border border-amber-300">
+                        <span className="bg-amber-400/20 text-amber-300 font-bold px-1.5 py-0.2 rounded border border-amber-400/30">
                           {matches} match{matches > 1 ? 'es' : ''}
                         </span>
                       )}
                     </div>
-                    <span className="line-clamp-2 leading-snug">{sec.title}</span>
-                    <span className="text-[11px] text-slate-500 line-clamp-1 font-normal">{sec.summary}</span>
+                    <span className="line-clamp-2 leading-snug text-white">{sec.title}</span>
+                    <span className="text-[11px] text-blue-200/70 line-clamp-1 font-normal">{sec.summary}</span>
                   </button>
                 );
               })}
@@ -477,38 +478,38 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
         {/* Center / Right: Reader Stage */}
         <div
           ref={documentContainerRef}
-          className="flex-1 overflow-y-auto bg-slate-200 p-4 sm:p-8 flex justify-center print:p-0 print:bg-white"
+          className="flex-1 overflow-y-auto bg-[#040B1B] p-4 sm:p-8 flex justify-center print:p-0 print:bg-white"
         >
-          {/* PDF Document Embed Mode (Default provided 130-page PDF or uploaded custom PDF) */}
+          {/* PDF Document Embed Mode */}
           {viewMode === 'customPdf' && (
-            <div className="w-full max-w-5xl h-full min-h-[80vh] flex flex-col bg-white rounded-xl shadow-xl overflow-hidden border border-slate-300">
-              <div className="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+            <div className="w-full max-w-5xl h-full min-h-[80vh] flex flex-col bg-[#0B1B3B] rounded-xl shadow-2xl overflow-hidden border border-blue-800/70">
+              <div className="bg-[#071430] border-b border-blue-800/60 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold flex items-center gap-2">
                   <FileText className="w-4 h-4 text-sky-400" />
                   <span>
                     Viewing: <strong>{customPdfName || 'DIGITAL ELECTRONICS NOTES PDF (130 Pages)'}</strong>
                   </span>
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={customPdfUrl || '/digital-electronics-notes-130-pages.pdf'}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 inline-flex items-center gap-1"
+                    className="px-2.5 py-1 bg-[#0B1B3B] hover:bg-blue-900/60 border border-blue-800/70 rounded text-blue-100 inline-flex items-center gap-1"
                   >
                     <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
                     <span>Open in New Tab</span>
                   </a>
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 inline-flex items-center gap-1"
+                    className="px-2.5 py-1 bg-[#0B1B3B] hover:bg-blue-900/60 border border-blue-800/70 rounded text-blue-100 inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>{customPdfUrl ? 'Upload Another' : 'Upload Exact PDF'}</span>
                   </button>
                   <button
                     onClick={() => setViewMode('paginated')}
-                    className="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 rounded text-white font-semibold"
+                    className="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded text-white font-semibold cursor-pointer"
                   >
                     Back to Interactive Notes
                   </button>
@@ -516,7 +517,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               </div>
               <iframe
                 src={customPdfUrl || '/digital-electronics-notes-130-pages.pdf'}
-                className="w-full flex-1 min-h-[75vh] border-0"
+                className="w-full flex-1 min-h-[75vh] border-0 bg-[#040B1B]"
                 title="DIGITAL ELECTRONICS NOTES PDF"
               />
             </div>
@@ -525,10 +526,9 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
           {/* Paginated PDF Document Page View */}
           {viewMode === 'paginated' && (
             <div
-              className="w-full max-w-4xl bg-white text-slate-900 shadow-xl rounded-xl p-8 sm:p-14 border border-slate-300 relative transition-all duration-150 print:shadow-none print:border-none print:p-0"
+              className="w-full max-w-4xl bg-[#0B1B3B] text-slate-100 shadow-2xl rounded-2xl p-6 sm:p-12 border border-blue-800/60 relative transition-all duration-150 print:bg-white print:text-slate-900 print:shadow-none print:border-none print:p-0 h-fit"
               style={{ fontSize: `${(zoomLevel / 100) * 14}px` }}
             >
-              {/* Logic Gate Diagram & Truth Table Image (Appears whenever user searches for any gate, or on gates topic) */}
               {(isGateSearchQuery(searchQuery).isGate || activeSection.id === 'sec-u1-5') && (
                 <div className="mb-6">
                   <LogicGateSearchCard
@@ -538,40 +538,40 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 </div>
               )}
 
-              {/* Academic Watermark / Top Header */}
-              <div className="border-b-2 border-slate-800 pb-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              {/* Academic Top Header */}
+              <div className="border-b border-blue-800/70 pb-4 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-sky-700 uppercase">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-sky-400 uppercase">
                     <BookOpen className="w-4 h-4" />
                     <span>JNTUH R18 / R22 DIGITAL LOGIC DESIGN (DLD)</span>
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif tracking-tight mt-1">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white print:text-slate-900 font-serif tracking-tight mt-1">
                     {renderHighlighted(activeSection.title)}
                   </h1>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1 font-sans">
+                  <p className="text-xs sm:text-sm text-blue-100/80 print:text-slate-600 mt-1 font-sans">
                     {renderHighlighted(activeSection.summary)}
                   </p>
                 </div>
 
                 <div className="text-right sm:self-start shrink-0">
-                  <span className="inline-block text-xs font-mono font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-md border border-slate-300">
+                  <span className="inline-block text-xs font-mono font-semibold text-sky-300 bg-[#061129] px-3 py-1 rounded-md border border-blue-800/70 tabular-nums">
                     Page {activeSection.pageNumber} of {totalSections}
                   </span>
                 </div>
               </div>
 
-              {/* Interactive Bridges: Circuit Simulator & YouTube Video Links */}
-              <div className="mb-8 p-3.5 bg-sky-50/80 rounded-xl border border-sky-200 flex flex-wrap items-center justify-between gap-3 text-xs print:hidden">
-                <div className="flex items-center gap-2 text-sky-900 font-medium">
-                  <Sparkles className="w-4 h-4 text-sky-600" />
+              {/* Interactive Bridges */}
+              <div className="mb-8 p-3.5 bg-[#061129] rounded-xl border border-blue-800/70 flex flex-wrap items-center justify-between gap-3 text-xs print:hidden">
+                <div className="flex items-center gap-2 text-sky-300 font-medium">
+                  <Sparkles className="w-4 h-4 text-sky-400" />
                   <span>Interactive Study Integrations for this topic:</span>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {activeSection.circuitIds && activeSection.circuitIds.length > 0 && onLaunchSimulator && (
                     <button
                       onClick={() => onLaunchSimulator(activeSection.circuitIds![0])}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-semibold transition-colors shadow-xs"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-semibold transition-colors shadow-xs cursor-pointer"
                     >
                       <FlaskConical className="w-3.5 h-3.5" />
                       <span>Test in Circuit Simulator</span>
@@ -581,9 +581,9 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                   {activeSection.videoSequenceNos && activeSection.videoSequenceNos.length > 0 && onWatchVideo && (
                     <button
                       onClick={() => onWatchVideo(activeSection.videoSequenceNos![0])}
-                      className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg font-semibold transition-colors shadow-xs"
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0B1B3B] hover:bg-blue-900/60 border border-blue-700/70 text-white rounded-lg font-semibold transition-colors shadow-xs cursor-pointer"
                     >
-                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <Play className="w-3.5 h-3.5 fill-current text-rose-400" />
                       <span>Watch Lecture Video #{activeSection.videoSequenceNos[0]}</span>
                     </button>
                   )}
@@ -592,14 +592,14 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
 
               {/* Key Formulas & Theorems Callout */}
               {activeSection.keyFormulas && activeSection.keyFormulas.length > 0 && (
-                <div className="mb-8 p-4 bg-amber-50/70 border-l-4 border-amber-500 rounded-r-xl">
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-900 block mb-2 font-mono">
+                <div className="mb-8 p-4 bg-[#061129] border border-amber-400/40 rounded-xl">
+                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300 block mb-2 font-mono">
                     Key Equations, Laws & Theorems:
                   </span>
-                  <ul className="space-y-1 text-xs sm:text-sm font-mono text-slate-900">
+                  <ul className="space-y-1 text-xs sm:text-sm font-mono text-blue-100">
                     {activeSection.keyFormulas.map((formula, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="text-amber-600 font-bold">▸</span>
+                        <span className="text-amber-400 font-bold">▸</span>
                         <span>{renderHighlighted(formula)}</span>
                       </li>
                     ))}
@@ -607,14 +607,14 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                 </div>
               )}
 
-              {/* Document Text Body with Search Highlight */}
-              <div className="prose prose-slate max-w-none text-slate-800 leading-relaxed font-sans whitespace-pre-line text-justify">
+              {/* Document Text Body */}
+              <div className="max-w-none text-blue-100/90 print:text-slate-800 leading-relaxed font-sans whitespace-pre-line text-justify">
                 {renderHighlighted(activeSection.content)}
               </div>
 
-              {/* End of Chapter Quiz Prompt (20 Questions specifically about this chapter) */}
+              {/* End of Chapter Quiz Prompt */}
               {onOpenQuiz && (
-                <div className="mt-10 p-5 bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 border-2 border-emerald-500/70 rounded-2xl text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
+                <div className="mt-10 p-5 bg-[#071430] border border-emerald-400/50 rounded-2xl text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider">
                       <HelpCircle className="w-4 h-4" />
@@ -623,7 +623,7 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
                     <h3 className="text-base font-bold text-white">
                       Test Your Mastery of {activeSection.unitTitle}
                     </h3>
-                    <p className="text-xs text-slate-300 max-w-lg leading-relaxed">
+                    <p className="text-xs text-blue-100/80 max-w-lg leading-relaxed">
                       Attempt <strong>20 dedicated exam questions</strong> strictly focused on this chapter with instant scoring, step-by-step rationales, and past university PYQs.
                     </p>
                   </div>
@@ -639,24 +639,24 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
               )}
 
               {/* Bottom Pagination Bar */}
-              <div className="mt-12 pt-6 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 print:hidden">
+              <div className="mt-12 pt-6 border-t border-blue-800/60 flex items-center justify-between text-xs text-blue-300/75 print:hidden">
                 <button
                   onClick={handlePrevPage}
                   disabled={currentSectionIndex === 0}
-                  className="flex items-center gap-1 font-semibold text-slate-700 hover:text-sky-600 disabled:opacity-40"
+                  className="flex items-center gap-1 font-semibold text-blue-100 hover:text-sky-300 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Previous Page</span>
                 </button>
 
-                <span className="font-mono text-slate-400">
+                <span className="font-mono text-blue-300/75">
                   {activeSection.unitTitle} · Page {activeSection.pageNumber}
                 </span>
 
                 <button
                   onClick={handleNextPage}
                   disabled={currentSectionIndex === totalSections - 1}
-                  className="flex items-center gap-1 font-semibold text-slate-700 hover:text-sky-600 disabled:opacity-40"
+                  className="flex items-center gap-1 font-semibold text-blue-100 hover:text-sky-300 disabled:opacity-40 cursor-pointer"
                 >
                   <span>Next Page</span>
                   <ChevronRight className="w-4 h-4" />
@@ -673,26 +673,26 @@ export const PdfNotesViewer: React.FC<PdfNotesViewerProps> = ({
             >
               {NOTE_SECTIONS.filter(
                 s => selectedUnitFilter === 'all' || s.unitId === selectedUnitFilter
-              ).map((sec, idx) => (
+              ).map(sec => (
                 <div
                   key={sec.id}
-                  className="bg-white text-slate-900 shadow-lg rounded-xl p-8 sm:p-12 border border-slate-300"
+                  className="bg-[#0B1B3B] text-slate-100 shadow-lg rounded-2xl p-6 sm:p-10 border border-blue-800/60 print:bg-white print:text-slate-900"
                 >
-                  <div className="border-b border-slate-200 pb-3 mb-6 flex justify-between items-center">
+                  <div className="border-b border-blue-800/60 pb-3 mb-6 flex justify-between items-center">
                     <div>
-                      <span className="text-xs font-mono font-bold text-sky-700 uppercase">
+                      <span className="text-xs font-mono font-bold text-sky-400 uppercase">
                         {sec.unitTitle}
                       </span>
-                      <h2 className="text-xl sm:text-2xl font-bold font-serif text-slate-900 mt-1">
+                      <h2 className="text-xl sm:text-2xl font-bold font-serif text-white mt-1">
                         {renderHighlighted(sec.title)}
                       </h2>
                     </div>
-                    <span className="text-xs font-mono bg-slate-100 px-2.5 py-1 rounded border border-slate-200">
+                    <span className="text-xs font-mono bg-[#061129] text-sky-300 px-2.5 py-1 rounded border border-blue-800/70 tabular-nums">
                       Page {sec.pageNumber}
                     </span>
                   </div>
 
-                  <div className="prose prose-slate max-w-none text-slate-800 leading-relaxed font-sans whitespace-pre-line text-justify">
+                  <div className="max-w-none text-blue-100/90 leading-relaxed font-sans whitespace-pre-line text-justify">
                     {renderHighlighted(sec.content)}
                   </div>
                 </div>

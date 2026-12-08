@@ -10,7 +10,6 @@ import { PyqModule } from './components/PyqModule';
 import { ReferenceBooksModule } from './components/ReferenceBooksModule';
 import { ChartSheetModal, ChartType } from './components/ChartSheetModal';
 import { HandWrittenNotesViewer } from './components/HandWrittenNotesViewer';
-import { SourceCodeExportModal } from './components/SourceCodeExportModal';
 import { StudentProgressView } from './components/StudentProgressView';
 import { AiTutorDrawer } from './components/AiTutorDrawer';
 import {
@@ -31,11 +30,10 @@ export default function App() {
   const [selectedQuizUnit, setSelectedQuizUnit] = useState<UnitId | undefined>(undefined);
   const [isChartModalOpen, setIsChartModalOpen] = useState<boolean>(false);
   const [chartModalInitial, setChartModalInitial] = useState<ChartType>('flipflops');
-  const [isCodeExportModalOpen, setIsCodeExportModalOpen] = useState<boolean>(false);
 
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-200 flex items-center justify-center font-sans text-sm">
+      <div className="min-h-screen bg-[#040B1B] text-blue-100 flex items-center justify-center font-sans text-sm">
         Loading your learning workspace...
       </div>
     );
@@ -87,14 +85,8 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isDarkCanvas = activeView === 'simulator';
-
   return (
-    <div
-      className={`min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white ${
-        isDarkCanvas ? 'bg-slate-900 text-slate-100' : 'bg-slate-50 text-slate-900'
-      }`}
-    >
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col font-sans bg-[#040B1B] text-slate-100 selection:bg-sky-500 selection:text-white">
       {/* Top Bar Navigation */}
       <Navbar
         activeView={activeView}
@@ -103,11 +95,10 @@ export default function App() {
           setChartModalInitial('flipflops');
           setIsChartModalOpen(true);
         }}
-        onOpenCodeExportModal={() => setIsCodeExportModalOpen(true)}
       />
 
       {/* Main View Router */}
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         {activeView === 'dashboard' && (
           <Dashboard
             onNavigate={navigateToView}
@@ -118,7 +109,6 @@ export default function App() {
               setChartModalInitial('flipflops');
               setIsChartModalOpen(true);
             }}
-            onOpenCodeExportModal={() => setIsCodeExportModalOpen(true)}
           />
         )}
 
@@ -193,27 +183,26 @@ export default function App() {
 
       {/* Footer */}
       {activeView !== 'notes' && activeView !== 'simulator' && (
-        <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 py-10 mt-12">
+        <footer className="bg-[#071430] border-t border-blue-900/60 text-blue-200/80 py-10 mt-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs">
             <div>
               <span className="text-white font-bold text-sm block">
                 Digital Electronics E-Learning Platform
               </span>
-              <p className="text-slate-400 mt-1">
+              <p className="text-blue-300/75 mt-1">
                 AI Bitmoji Helper, Saved Student Progress Tracking, Alert Notifications, HandWritten Notes, 228 Lectures, Simulator &amp; 5-Year PYQs.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-slate-300 font-medium">
-              <button onClick={() => navigateToView('progress')} className="text-emerald-400 hover:text-emerald-300 font-bold cursor-pointer">Student Progress</button>
-              <button onClick={() => navigateToView('handwritten')} className="text-amber-400 hover:text-amber-300 font-bold cursor-pointer">HandWritten Notes</button>
+            <div className="flex flex-wrap items-center gap-5 text-blue-200 font-medium">
+              <button onClick={() => navigateToView('progress')} className="text-emerald-300 hover:text-emerald-200 font-bold cursor-pointer">Student Progress</button>
+              <button onClick={() => navigateToView('handwritten')} className="text-amber-300 hover:text-amber-200 font-bold cursor-pointer">HandWritten Notes</button>
               <button onClick={() => navigateToView('notes')} className="hover:text-white cursor-pointer">PDF Notes</button>
               <button onClick={() => navigateToView('simulator')} className="hover:text-white cursor-pointer">Circuit Simulator</button>
               <button onClick={() => navigateToView('videos')} className="hover:text-white cursor-pointer">228 Videos</button>
               <button onClick={() => navigateToView('quizzes')} className="hover:text-white cursor-pointer">Quizzes</button>
               <button onClick={() => navigateToView('pyq')} className="hover:text-white cursor-pointer">PYQ (2020–2024)</button>
               <button onClick={() => navigateToView('books')} className="hover:text-white cursor-pointer">Reference Books</button>
-              <button onClick={() => setIsCodeExportModalOpen(true)} className="text-sky-400 hover:text-sky-300 font-bold cursor-pointer">ODF &amp; PDF Source Code</button>
             </div>
           </div>
         </footer>
@@ -225,12 +214,6 @@ export default function App() {
         onClose={() => setIsChartModalOpen(false)}
         initialChart={chartModalInitial}
         onSimulateCircuit={handleOpenCircuit}
-      />
-
-      {/* Source Code & Documentation Export Center Modal */}
-      <SourceCodeExportModal
-        isOpen={isCodeExportModalOpen}
-        onClose={() => setIsCodeExportModalOpen(false)}
       />
 
       {/* Always-On Floating AI Helper Bitmoji (Opens AI Tutor Chatbot) */}

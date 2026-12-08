@@ -6,23 +6,27 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
+  background-color: #040b1b;
+  color: #f1f5f9;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
-/* Custom scrollbars for clean code and lesson panels */
+/* Custom dark-blue scrollbars for lesson and simulator panels */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #040b1b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+  background: #1d3b72;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #2563eb;
 }
-
