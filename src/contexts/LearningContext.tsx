@@ -3,8 +3,11 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
 } from 'firebase/auth';
+import firebaseConfig from '../../firebase-applet-config.json';
 import {
   doc,
   collection,
@@ -158,6 +161,8 @@ interface LearningContextValue {
   signInWithGoogle: () => Promise<void>;
   signOutUser: () => Promise<void>;
   authError: string | null;
+  authErrorKind: 'none' | 'unauthorized-domain' | 'not-found' | 'generic';
+  firebaseConsoleAuthUrl: string;
   clearAuthError: () => void;
   updateProfilePreferences: (updates: {
     displayName?: string;
@@ -276,6 +281,8 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Short-lived Bearer token held strictly in memory (never in localStorage/sessionStorage)
   const [serverToken, setServerToken] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authErrorKind, setAuthErrorKind] = useState<'none' | 'unauthorized-domain' | 'not-found' | 'generic'>('none');
+  const firebaseConsoleAuthUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`;
 
   const [profile, setProfile] = useState<StudentProfileData>(DEFAULT_PROFILE);
   const [unitProgress, setUnitProgress] = useState<Record<CoreUnitId, UnitProgressData>>(
@@ -333,7 +340,10 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  const clearAuthError = useCallback(() => setAuthError(null), []);
+  const clearAuthError = useCallback(() => {
+    setAuthError(null);
+    setAuthErrorKind('none');
+  }, []);
 
   const applyServerAccountSnapshot = useCallback(
     (data: {
@@ -466,6 +476,21 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       }
 
       setAuthReady(true);
+    });
+
+    // Also resolve any pending Google OAuth redirect result if popup fell back to redirect
+    getRedirectResult(auth).catch((error: unknown) => {
+      const errCode = (error as { code?: string })?.code || '';
+      if (errCode === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        setAuthErrorKind('unauthorized-domain');
+        setAuthError(
+          `Google Sign-In requires "${host}" to be added under Firebase Console -> Authentication -> Settings -> Authorized domains.`
+        );
+      } else if (errCode && errCode !== 'auth/no-auth-event') {
+        setAuthErrorKind('generic');
+        setAuthError(error instanceof Error ? error.message : 'Google sign-in redirect did not complete.');
+      }
     });
 
     return () => unsub();
@@ -695,6 +720,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           const localRes = await localLoginWithCredentials(params);
           if (!localRes.ok) {
             const msg = 'error' in localRes ? localRes.error : 'Invalid email / mobile number or password.';
+            setAuthErrorKind(msg.includes('Create Account') ? 'not-found' : 'generic');
             setAuthError(msg);
             return { ok: false, error: msg };
           }
@@ -724,6 +750,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           const msg =
             (data && typeof data.error === 'string' && data.error) ||
             `Login service unavailable (HTTP ${res?.status ?? 'network'}). Please retry.`;
+          setAuthErrorKind(msg.includes('No account') ? 'not-found' : 'generic');
           setAuthError(msg);
           return { ok: false, error: msg };
         }
@@ -742,6 +769,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         return { ok: true };
       } catch {
         const msg = 'Unable to reach login service. Please retry.';
+        setAuthErrorKind('generic');
         setAuthError(msg);
         return { ok: false, error: msg };
       } finally {
@@ -753,6 +781,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
+    setAuthErrorKind('none');
     setAuthBusy(true);
     try {
       await signInWithPopup(auth, googleProvider);
@@ -760,15 +789,53 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const errCode = (error as { code?: string })?.code || '';
       const rawMsg = error instanceof Error ? error.message : 'Google sign-in failed.';
       const host = typeof window !== 'undefined' ? window.location.hostname : '';
-      const msg =
-        errCode === 'auth/unauthorized-domain' || rawMsg.includes('unauthorized-domain')
-          ? `Google Sign-In is not authorized for "${host}". Please sign in using Email or Mobile Number above, or add "${host}" in Firebase Console → Authentication → Settings → Authorized domains.`
-          : rawMsg;
-      setAuthError(msg);
+
+      if (errCode === 'auth/popup-blocked') {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr: unknown) {
+          const redCode = (redirectErr as { code?: string })?.code || '';
+          if (redCode === 'auth/unauthorized-domain') {
+            setAuthErrorKind('unauthorized-domain');
+            setAuthError(
+              `Google Sign-In is blocked because "${host}" is not yet in Firebase Authorized Domains. Add "${host}" in Firebase Console or sign in with Email / Mobile above.`
+            );
+          } else {
+            setAuthErrorKind('generic');
+            setAuthError('Popup was blocked by your browser. Please allow popups for this site or sign in with Email / Mobile above.');
+          }
+          return;
+        }
+      }
+
+      if (errCode === 'auth/popup-closed-by-user' || errCode === 'auth/cancelled-popup-request') {
+        setAuthErrorKind('generic');
+        setAuthError('Google sign-in window was closed before completing. Click Continue with Google Account to try again.');
+        return;
+      }
+
+      if (errCode === 'auth/unauthorized-domain' || rawMsg.includes('unauthorized-domain')) {
+        setAuthErrorKind('unauthorized-domain');
+        const msg = `Google Sign-In is not authorized for "${host}". Add "${host}" in Firebase Console -> Authentication -> Settings -> Authorized domains, or sign in with Email / Mobile above.`;
+        setAuthError(msg);
+        pushToast(
+          {
+            title: 'Google Sign-In Domain Authorization Needed',
+            message: `Add "${host}" to Firebase Authorized Domains or use Email / Mobile sign-in.`,
+            severity: 'warning',
+          },
+          false
+        );
+        return;
+      }
+
+      setAuthErrorKind('generic');
+      setAuthError(rawMsg);
       pushToast(
         {
-          title: 'Google Sign-In Unavailable on This Domain',
-          message: msg,
+          title: 'Google Sign-In Notice',
+          message: rawMsg,
           severity: 'warning',
         },
         false
@@ -1531,6 +1598,8 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         signInWithGoogle,
         signOutUser,
         authError,
+        authErrorKind,
+        firebaseConsoleAuthUrl,
         clearAuthError,
         updateProfilePreferences,
         toggleBrowserAlerts,

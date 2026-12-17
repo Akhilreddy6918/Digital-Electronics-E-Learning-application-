@@ -10,6 +10,7 @@ interface AiBitmojiHelperProps {
 const HELPER_PROMPTS_BY_VIEW: Record<string, string> = {
   dashboard: 'Need a study plan or help picking a topic?',
   progress: 'Want me to analyze your weak units?',
+  profile: 'Want a personalized study plan for your exam target?',
   handwritten: 'Confused by any derivation in these notes?',
   notes: 'Ask me to simplify any formula or theorem.',
   simulator: 'Need help verifying this logic gate truth table?',
@@ -70,11 +71,11 @@ export const AiBitmojiHelper: React.FC<AiBitmojiHelperProps> = ({ activeViewLabe
       <button
         type="button"
         onClick={handleOpenChatbot}
-        className="group relative flex items-center gap-2 rounded-full bg-white p-1 border-2 border-blue-600 shadow-lg hover:scale-105 active:scale-95 transition-transform duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="group relative flex items-center gap-2 rounded-full bg-white dark:bg-slate-900 p-1 border-2 border-blue-600 shadow-lg hover:scale-105 active:scale-95 transition-transform duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         title="Tap AI Helper Bitmoji to clarify your doubts"
         aria-label="Open AI Tutor Chatbot via Bitmoji Helper"
       >
-        <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center shrink-0">
+        <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
           {!imgFailed ? (
             <img
               src={bitmojiAvatar}
@@ -91,7 +92,7 @@ export const AiBitmojiHelper: React.FC<AiBitmojiHelperProps> = ({ activeViewLabe
         </div>
 
         {/* Small Speech Tag Overlay */}
-        <span className="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-blue-600 text-white border-2 border-white flex items-center justify-center shadow-xs">
+        <span className="absolute -top-1.5 -left-1.5 w-6 h-6 rounded-full bg-blue-600 text-white border-2 border-white dark:border-slate-900 flex items-center justify-center shadow-xs">
           <MessageCircle className="w-3.5 h-3.5" />
         </span>
       </button>

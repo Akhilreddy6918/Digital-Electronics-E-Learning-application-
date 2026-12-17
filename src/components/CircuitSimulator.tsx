@@ -529,18 +529,18 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
         </div>
 
         {/* Interactive Breadboard Stage */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm relative overflow-hidden">
-          {/* Light Engineering Breadboard Grid Pattern */}
-          <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] opacity-65 pointer-events-none" />
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm relative overflow-hidden">
+          {/* Engineering Breadboard Grid Pattern */}
+          <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:20px_20px] opacity-65 pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 min-h-[300px]">
             {/* Left Inputs Column */}
             <div className="w-full md:w-64 flex flex-col gap-3">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
                   Digital Inputs
                 </span>
-                <span className="text-[10px] text-slate-500 font-mono">Click to toggle (0 / 1)</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Click to toggle (0 / 1)</span>
               </div>
 
               {activeCircuit.inputs.map(inp => {
@@ -550,12 +550,12 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
                   <div
                     key={inp.name}
                     className={`p-3 rounded-xl border flex items-center justify-between gap-3 shadow-2xs transition-all ${
-                      isHigh ? 'bg-blue-50/80 border-blue-300' : 'bg-slate-50 border-slate-200'
+                      isHigh ? 'bg-blue-50/80 dark:bg-blue-500/15 border-blue-300 dark:border-blue-500/40' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'
                     }`}
                   >
                     <div>
-                      <span className="text-xs font-bold text-slate-900 block">{inp.label}</span>
-                      <span className="text-[10px] font-mono text-slate-500">Pin {inp.name}</span>
+                      <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block">{inp.label}</span>
+                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Pin {inp.name}</span>
                     </div>
 
                     <button
@@ -563,13 +563,15 @@ export const CircuitSimulator: React.FC<CircuitSimulatorProps> = ({
                       className={`w-14 h-8 rounded-full transition-colors relative p-1 border cursor-pointer ${
                         isHigh
                           ? 'bg-red-600 border-red-700'
-                          : 'bg-slate-200 border-slate-300'
+                          : 'bg-slate-200 dark:bg-slate-700 border-slate-300 dark:border-slate-600'
                       }`}
                       title={`Toggle ${inp.label} (Current: ${val})`}
                     >
                       <div
                         className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-transform shadow-xs ${
-                          isHigh ? 'translate-x-6 bg-white text-red-700' : 'translate-x-0 bg-white text-slate-700'
+                          isHigh
+                            ? 'translate-x-6 bg-white dark:bg-white text-red-700 dark:text-red-700'
+                            : 'translate-x-0 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200'
                         }`}
                       >
                         {val}

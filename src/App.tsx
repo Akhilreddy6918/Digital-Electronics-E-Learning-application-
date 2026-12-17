@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { UnitId } from './types/digitalElectronics';
 import { Navbar, AppView } from './components/Navbar';
 import { Dashboard } from './components/Dashboard';
@@ -11,6 +11,7 @@ import { ReferenceBooksModule } from './components/ReferenceBooksModule';
 import { ChartSheetModal, ChartType } from './components/ChartSheetModal';
 import { HandWrittenNotesViewer } from './components/HandWrittenNotesViewer';
 import { StudentProgressView } from './components/StudentProgressView';
+import { ProfileView } from './components/ProfileView';
 import { AiTutorDrawer } from './components/AiTutorDrawer';
 import {
   NotificationCenterDrawer,
@@ -32,9 +33,26 @@ export default function App() {
   const [isChartModalOpen, setIsChartModalOpen] = useState<boolean>(false);
   const [chartModalInitial, setChartModalInitial] = useState<ChartType>('flipflops');
 
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const stateView = event.state?.appView as AppView | undefined;
+      if (stateView) {
+        setActiveView(stateView);
+        setViewHistory(prev => prev.slice(0, -1));
+      } else {
+        setActiveView('dashboard');
+        setViewHistory([]);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-slate-50 text-slate-700 flex items-center justify-center font-sans text-sm font-medium">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0b1120] text-slate-700 dark:text-slate-300 flex items-center justify-center font-sans text-sm font-medium">
         Loading your learning workspace...
       </div>
     );
@@ -52,6 +70,11 @@ export default function App() {
   const pushHistoryAndSwitch = (nextView: AppView) => {
     if (nextView !== activeView) {
       setViewHistory(prev => [...prev.slice(-24), activeView]);
+      try {
+        window.history.pushState({ appView: nextView }, '', `#${nextView}`);
+      } catch {
+        // ignore sandboxed history restrictions
+      }
     }
     setActiveView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -102,8 +125,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col font-sans bg-slate-50 text-slate-900 selection:bg-blue-600 selection:text-white">
-      {/* Top Bar Navigation with Top-Left Backward Arrow */}
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col font-sans bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 selection:bg-blue-600 selection:text-white transition-colors duration-200">
+      {/* Top Bar Navigation with Top-Left Back Button & Dark Mode Toggle */}
       <Navbar
         activeView={activeView}
         setActiveView={view => navigateToView(view)}
@@ -132,6 +155,10 @@ export default function App() {
 
         {activeView === 'progress' && (
           <StudentProgressView onNavigateView={navigateToView} />
+        )}
+
+        {activeView === 'profile' && (
+          <ProfileView onNavigateView={navigateToView} />
         )}
 
         {activeView === 'handwritten' && (
@@ -213,6 +240,7 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-5 text-slate-600 font-medium">
+              <button onClick={() => navigateToView('profile')} className="text-blue-700 hover:text-blue-800 font-bold cursor-pointer">Profile</button>
               <button onClick={() => navigateToView('progress')} className="text-emerald-700 hover:text-emerald-800 font-bold cursor-pointer">Student Progress</button>
               <button onClick={() => navigateToView('handwritten')} className="text-amber-700 hover:text-amber-800 font-bold cursor-pointer">HandWritten Notes</button>
               <button onClick={() => navigateToView('notes')} className="hover:text-blue-600 cursor-pointer">PDF Notes</button>

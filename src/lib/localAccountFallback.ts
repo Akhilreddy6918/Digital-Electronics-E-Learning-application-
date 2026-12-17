@@ -281,12 +281,15 @@ export async function localLoginWithCredentials(params: {
   const accountId = store.identifierIndex[parsed.normalized];
   const record = accountId ? store.accounts[accountId] : undefined;
   if (!record) {
-    return { ok: false, error: 'Invalid email / mobile number or password.' };
+    return {
+      ok: false,
+      error: 'No student account found for this email or mobile on this browser yet. Switch to "Create Account" above to register in seconds.',
+    };
   }
 
   const derived = await derivePasswordHashHex(params.password, record.saltHex);
   if (!timingSafeEqualHex(derived.hashHex, record.hashHex)) {
-    return { ok: false, error: 'Invalid email / mobile number or password.' };
+    return { ok: false, error: 'Incorrect password. Please check your password and try again.' };
   }
 
   const today = todayIsoDate();

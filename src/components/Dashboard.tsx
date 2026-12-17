@@ -21,7 +21,7 @@ import { LogicGateSymbol, SupportedGate } from './LogicGateSymbol';
 import { useLearning } from '../contexts/LearningContext';
 
 interface DashboardProps {
-  onNavigate: (destination: 'notes' | 'handwritten' | 'videos' | 'quizzes' | 'simulator' | 'pyq' | 'books' | 'progress', unitOrSectionId?: string) => void;
+  onNavigate: (destination: 'notes' | 'handwritten' | 'videos' | 'quizzes' | 'simulator' | 'pyq' | 'books' | 'progress' | 'profile', unitOrSectionId?: string) => void;
   onOpenCircuit: (circuitId: string) => void;
   onWatchVideo: (seqNo: number) => void;
   onSearchGlobal: (query: string) => void;

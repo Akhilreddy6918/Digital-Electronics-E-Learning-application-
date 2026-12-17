@@ -21,7 +21,7 @@ import { CIRCUITS_DATA } from '../data/deCircuitsData';
 
 interface StudentProgressViewProps {
   onNavigateView: (
-    view: 'dashboard' | 'handwritten' | 'notes' | 'videos' | 'quizzes' | 'simulator' | 'pyq' | 'books',
+    view: 'dashboard' | 'handwritten' | 'notes' | 'videos' | 'quizzes' | 'simulator' | 'pyq' | 'books' | 'profile',
     subId?: string
   ) => void;
 }
@@ -124,7 +124,7 @@ export const StudentProgressView: React.FC<StudentProgressViewProps> = ({
                 </button>
               </form>
             ) : (
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   {profile.displayName}
                 </h1>
@@ -139,7 +139,16 @@ export const StudentProgressView: React.FC<StudentProgressViewProps> = ({
                   className="text-xs font-semibold text-blue-700 hover:text-blue-800 inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
-                  <span>Edit</span>
+                  <span>Quick Edit</span>
+                </button>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <button
+                  type="button"
+                  onClick={() => onNavigateView('profile')}
+                  className="text-xs font-semibold text-blue-700 hover:text-blue-800 inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Full Profile</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             )}
