@@ -7,12 +7,10 @@ import {
   XCircle,
   RotateCcw,
   Award,
-  Zap,
   BookOpen,
   ArrowRight,
   GraduationCap,
   Sparkles,
-  Layers,
   ChevronRight
 } from 'lucide-react';
 import { useLearning } from '../contexts/LearningContext';
@@ -26,12 +24,10 @@ const CHAPTER_KEYS: UnitId[] = ['unit-1', 'unit-2', 'unit-3', 'unit-4', 'unit-5'
 
 export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNotes }) => {
   const { recordQuizCompleted, openAiTutor } = useLearning();
-  // Always strictly locked to a single chapter (no mixing of chapters)
   const [selectedUnit, setSelectedUnit] = useState<UnitId>(initialUnitId || 'unit-1');
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
-  // Sync when initialUnitId changes (e.g. when navigated directly from Notes or Dashboard)
   useEffect(() => {
     if (initialUnitId && CHAPTER_KEYS.includes(initialUnitId)) {
       setSelectedUnit(initialUnitId);
@@ -40,7 +36,6 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
     }
   }, [initialUnitId]);
 
-  // Filter questions STRICTLY for the chosen chapter
   const filteredQuestions = DE_QUIZ_QUESTIONS.filter(q => q.unitId === selectedUnit);
   const currentChapterInfo = CHAPTER_QUIZ_INFO[selectedUnit];
   const currentChapterIndex = CHAPTER_KEYS.indexOf(selectedUnit);
@@ -64,7 +59,6 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
     setIsSubmitted(false);
   };
 
-  // Calculate score
   const totalQuestions = filteredQuestions.length;
   const answeredCount = filteredQuestions.filter(q => selectedAnswers[q.id] !== undefined).length;
   let correctCount = 0;
@@ -77,7 +71,6 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
   }
   const scorePercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
 
-  // Move to next chapter quiz helper
   const handleNextChapter = () => {
     if (currentChapterIndex !== -1 && currentChapterIndex < CHAPTER_KEYS.length - 1) {
       handleUnitChange(CHAPTER_KEYS[currentChapterIndex + 1]);
@@ -86,19 +79,19 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6 selection:bg-blue-600 selection:text-white">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6 text-slate-900 selection:bg-blue-600 selection:text-white">
       {/* Chapter Selection Banner */}
-      <div className="bg-[#071430] rounded-2xl border border-blue-800/60 p-6 sm:p-8 shadow-xl">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-2 font-mono">
+            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-2 font-mono">
               <HelpCircle className="w-4 h-4" />
               <span>Chapter-Specific Assessment Engine</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-sans">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-sans">
               Chapter Assessment Quizzes (20 Questions Each)
             </h1>
-            <p className="text-xs sm:text-sm text-blue-100/80 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl leading-relaxed">
               Every chapter features <strong>20 dedicated exam questions</strong> strictly focused on that particular chapter’s syllabus, derivations, problem-solving, and university PYQ papers.
             </p>
           </div>
@@ -107,23 +100,23 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
             {onOpenNotes && (
               <button
                 onClick={() => onOpenNotes(selectedUnit)}
-                className="px-3.5 py-2 bg-[#0B1B3B] hover:bg-blue-900/60 text-sky-300 hover:text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-blue-800/70 transition-colors cursor-pointer"
+                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-blue-700 hover:text-blue-900 rounded-xl text-xs font-semibold flex items-center gap-1.5 border border-slate-200 transition-colors cursor-pointer"
                 title="Read Course Notes for this Chapter"
               >
-                <BookOpen className="w-3.5 h-3.5 text-sky-400" />
+                <BookOpen className="w-3.5 h-3.5 text-blue-600" />
                 <span>Read Chapter {currentChapterIndex + 1} Notes</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Chapter Selection Tabs (Strictly 5 Chapters, 20 Questions each) */}
-        <div className="mt-6 pt-6 border-t border-blue-800/60">
+        {/* Chapter Selection Tabs */}
+        <div className="mt-6 pt-6 border-t border-slate-200">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-200/80 font-mono">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 font-mono">
               Select Chapter to Test (20 Questions Strictly About That Chapter):
             </span>
-            <span className="text-[10px] font-mono text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded border border-emerald-400/30 font-bold">
+            <span className="text-[10px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 font-bold">
               100 Total Questions Across 5 Chapters
             </span>
           </div>
@@ -138,22 +131,22 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
                   onClick={() => handleUnitChange(u)}
                   className={`p-3 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-blue-600/30 border-sky-400 text-white shadow-lg ring-1 ring-sky-400/50'
-                      : 'bg-[#0B1B3B] border-blue-800/60 text-blue-200/80 hover:text-white hover:border-blue-700'
+                      ? 'bg-blue-50 border-blue-500 text-slate-900 shadow-xs ring-1 ring-blue-500/40'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-blue-300'
                   }`}
                 >
                   <div className="flex items-center justify-between w-full">
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold uppercase">
+                    <span className="text-[10px] font-mono text-emerald-700 font-bold uppercase">
                       Chapter {idx + 1}
                     </span>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-[#061129] text-blue-200 border border-blue-800/60">
+                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-white text-slate-700 border border-slate-200">
                       20 Qs
                     </span>
                   </div>
-                  <span className="text-xs font-bold line-clamp-2 mt-1 text-white">
+                  <span className="text-xs font-bold line-clamp-2 mt-1 text-slate-900">
                     {info.title.split(': ')[1]}
                   </span>
-                  <span className="text-[10px] text-blue-300/75 mt-2 block font-sans">
+                  <span className="text-[10px] text-slate-500 mt-2 block font-sans">
                     Strictly Unit {idx + 1}
                   </span>
                 </button>
@@ -165,52 +158,52 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
 
       {/* Active Chapter Details Bar */}
       {currentChapterInfo && (
-        <div className="bg-[#0B1B3B] rounded-xl border border-blue-800/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+        <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
           <div>
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono font-bold uppercase">
+              <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-mono font-bold uppercase">
                 Active Chapter Quiz
               </span>
-              <h2 className="text-sm sm:text-base font-bold text-white font-sans">
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 font-sans">
                 {currentChapterInfo.title}
               </h2>
             </div>
-            <p className="text-xs text-blue-200/75 mt-1">{currentChapterInfo.subtitle}</p>
+            <p className="text-xs text-slate-600 mt-1">{currentChapterInfo.subtitle}</p>
           </div>
 
-          <div className="flex items-center gap-3 font-mono text-xs text-blue-100 shrink-0 tabular-nums">
-            <span className="bg-[#061129] px-3 py-1.5 rounded-lg border border-blue-800/70">
-              Total: <strong className="text-emerald-400">{totalQuestions} Questions</strong>
+          <div className="flex items-center gap-3 font-mono text-xs text-slate-700 shrink-0 tabular-nums">
+            <span className="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+              Total: <strong className="text-emerald-700">{totalQuestions} Questions</strong>
             </span>
-            <span className="bg-[#061129] px-3 py-1.5 rounded-lg border border-blue-800/70">
-              Answered: <strong className={answeredCount === totalQuestions ? 'text-emerald-400' : 'text-amber-400'}>{answeredCount}/{totalQuestions}</strong>
+            <span className="bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+              Answered: <strong className={answeredCount === totalQuestions ? 'text-emerald-700' : 'text-amber-700'}>{answeredCount}/{totalQuestions}</strong>
             </span>
           </div>
         </div>
       )}
 
-      {/* Score Summary Box (when submitted) */}
+      {/* Score Summary Box */}
       {isSubmitted && (
-        <div className="bg-[#0B1B3B] rounded-2xl border-2 border-emerald-400/70 p-6 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 animate-in fade-in zoom-in-95 duration-200">
+        <div className="bg-white rounded-2xl border-2 border-emerald-500 p-6 shadow-md flex flex-col sm:flex-row items-center justify-between gap-6 animate-in fade-in zoom-in-95 duration-200">
           <div className="flex items-center gap-4">
             <div className={`w-16 h-16 rounded-2xl flex items-center justify-center font-mono font-extrabold text-2xl tabular-nums border-2 ${
               scorePercent >= 75
-                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60'
-                : 'bg-amber-500/20 text-amber-300 border-amber-400/60'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+                : 'bg-amber-50 text-amber-800 border-amber-300'
             }`}>
               {scorePercent}%
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-emerald-400" />
-                <h3 className="text-base font-extrabold text-white">
+                <Award className="w-4 h-4 text-emerald-600" />
+                <h3 className="text-base font-extrabold text-slate-900">
                   {currentChapterInfo ? currentChapterInfo.title : 'Assessment'} Results
                 </h3>
               </div>
-              <p className="text-sm font-semibold text-blue-100 mt-0.5 tabular-nums">
-                You scored <strong className="text-emerald-300">{correctCount}</strong> out of <strong>{totalQuestions}</strong> questions correctly!
+              <p className="text-sm font-semibold text-slate-700 mt-0.5 tabular-nums">
+                You scored <strong className="text-emerald-700">{correctCount}</strong> out of <strong>{totalQuestions}</strong> questions correctly!
               </p>
-              <p className="text-xs text-blue-200/75 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 {scorePercent >= 80
                   ? 'Outstanding performance! You have thoroughly mastered this chapter for university midterms and finals.'
                   : 'Review the detailed step-by-step explanations and derivations below to solidify your concepts.'}
@@ -221,7 +214,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={handleReset}
-              className="px-4 py-2 bg-[#061129] hover:bg-blue-900/60 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-blue-800/70"
+              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retry Chapter {currentChapterIndex + 1}</span>
@@ -230,7 +223,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
             {currentChapterIndex < CHAPTER_KEYS.length - 1 && (
               <button
                 onClick={handleNextChapter}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
               >
                 <span>Proceed to Chapter {currentChapterIndex + 2} Quiz (20 Qs)</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -240,10 +233,10 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
         </div>
       )}
 
-      {/* Question Jump Ribbon (1 to 20) */}
-      <div className="bg-[#071430] rounded-xl border border-blue-800/60 p-3.5 shadow-lg">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-blue-300/75 mb-2.5">
-          <span className="font-semibold uppercase tracking-wider text-emerald-400">
+      {/* Question Jump Ribbon */}
+      <div className="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500 mb-2.5">
+          <span className="font-semibold uppercase tracking-wider text-emerald-700">
             Chapter {currentChapterIndex + 1} Question Navigator (20 Questions Exclusively for this Chapter)
           </span>
           <span>Click any question to jump</span>
@@ -254,13 +247,13 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
             const isCorrect = isSubmitted && selectedAnswers[q.id] === q.correctIndex;
             const isWrong = isSubmitted && isAnswered && !isCorrect;
 
-            let badgeColor = 'bg-[#061129] text-blue-200/80 border-blue-800/70 hover:border-sky-400';
+            let badgeColor = 'bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400';
             if (isSubmitted) {
-              if (isCorrect) badgeColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-400/60 font-bold';
-              else if (isWrong) badgeColor = 'bg-rose-500/20 text-rose-300 border-rose-400/60 font-bold';
-              else badgeColor = 'bg-[#061129] text-blue-300/60 border-blue-800/50';
+              if (isCorrect) badgeColor = 'bg-emerald-50 text-emerald-700 border-emerald-400 font-bold';
+              else if (isWrong) badgeColor = 'bg-rose-50 text-rose-700 border-rose-400 font-bold';
+              else badgeColor = 'bg-slate-50 text-slate-400 border-slate-200';
             } else if (isAnswered) {
-              badgeColor = 'bg-blue-600 text-white border-sky-400 font-bold shadow-xs';
+              badgeColor = 'bg-blue-600 text-white border-blue-600 font-bold shadow-2xs';
             }
 
             return (
@@ -293,69 +286,66 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
             <div
               key={q.id}
               id={`question-card-${q.id}`}
-              className={`rounded-2xl border p-5 sm:p-6 transition-all bg-[#0B1B3B] shadow-lg ${
+              className={`rounded-2xl border p-5 sm:p-6 transition-all bg-white shadow-2xs ${
                 isSubmitted
                   ? isCorrect
-                    ? 'border-emerald-400/70'
-                    : 'border-rose-400/70'
+                    ? 'border-emerald-400'
+                    : 'border-rose-400'
                   : isAnswered
-                  ? 'border-sky-400/60'
-                  : 'border-blue-800/60'
+                  ? 'border-blue-400'
+                  : 'border-slate-200'
               }`}
             >
-              {/* Question Header & Badges */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-mono text-xs font-bold border border-emerald-400/30 tabular-nums">
+                  <span className="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-mono text-xs font-bold border border-emerald-200 tabular-nums">
                     Chapter {currentChapterIndex + 1} · Q{index + 1} of {totalQuestions}
                   </span>
-                  <span className="text-xs font-mono text-sky-300 font-medium">
+                  <span className="text-xs font-mono text-blue-700 font-semibold">
                     {q.topic}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2 text-[11px] font-mono">
                   {q.isPyq && (
-                    <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30 flex items-center gap-1 font-semibold">
+                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1 font-semibold">
                       <GraduationCap className="w-3 h-3" />
                       <span>JNTUH PYQ {q.pyqYear}</span>
                     </span>
                   )}
                   <span className={`px-2 py-0.5 rounded border font-semibold ${
                     q.difficulty === 'Easy'
-                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                       : q.difficulty === 'Medium'
-                      ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
-                      : 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30'
+                      ? 'bg-blue-50 text-blue-700 border-blue-200'
+                      : 'bg-indigo-50 text-indigo-700 border-indigo-200'
                   }`}>
                     {q.difficulty}
                   </span>
                 </div>
               </div>
 
-              {/* Question Text */}
-              <h3 className="text-sm sm:text-base font-bold text-white leading-relaxed mb-4 font-sans">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 leading-relaxed mb-4 font-sans">
                 {q.questionText}
               </h3>
 
-              {/* Options */}
               <div className="space-y-2.5">
                 {q.options.map((opt, optIndex) => {
                   const isThisSelected = selectedOption === optIndex;
                   const isThisCorrect = optIndex === q.correctIndex;
 
-                  let optClass = 'bg-[#061129] border-blue-800/70 text-blue-100 hover:bg-blue-900/40 hover:border-sky-400/50';
+                  let optClass = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-blue-50/50 hover:border-blue-300';
 
                   if (isSubmitted) {
                     if (isThisCorrect) {
-                      optClass = 'bg-emerald-500/20 border-emerald-400 text-white ring-1 ring-emerald-400 font-semibold';
+                      optClass = 'bg-emerald-50 border-emerald-500 text-slate-900 ring-1 ring-emerald-500 font-semibold';
                     } else if (isThisSelected && !isThisCorrect) {
-                      optClass = 'bg-rose-500/20 border-rose-400 text-white ring-1 ring-rose-400';
+                      optClass = 'bg-rose-50 border-rose-400 text-slate-900 ring-1 ring-rose-400';
                     } else {
-                      optClass = 'bg-[#061129]/60 border-blue-900/50 text-blue-300/50 opacity-70';
+                      optClass = 'bg-slate-50/60 border-slate-200 text-slate-400 opacity-75';
                     }
                   } else if (isThisSelected) {
-                    optClass = 'bg-blue-600/30 border-sky-400 text-white ring-1 ring-sky-400 shadow-xs font-semibold';
+                    optClass = 'bg-blue-50 border-blue-500 text-slate-900 ring-1 ring-blue-500 shadow-2xs font-semibold';
                   }
 
                   return (
@@ -367,8 +357,8 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
                     >
                       <span className={`w-6 h-6 rounded-lg font-mono font-bold text-xs flex items-center justify-center shrink-0 border ${
                         isThisSelected
-                          ? 'bg-sky-400 text-slate-950 border-sky-300'
-                          : 'bg-[#0B1B3B] text-blue-200 border-blue-800/70'
+                          ? 'bg-blue-600 text-white border-blue-600'
+                          : 'bg-white text-slate-700 border-slate-200'
                       }`}>
                         {String.fromCharCode(65 + optIndex)}
                       </span>
@@ -378,29 +368,28 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
                 })}
               </div>
 
-              {/* Step-by-Step Explanation Banner (Displayed upon Submission) */}
               {isSubmitted && (
-                <div className="mt-4 p-4 bg-[#061129] rounded-xl border border-blue-800/70 text-xs">
+                <div className="mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs">
                   <div className="flex items-center gap-1.5 font-bold mb-1.5">
                     {isCorrect ? (
                       <>
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                        <span className="text-emerald-400 font-mono uppercase tracking-wider">Correct Answer Verified</span>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <span className="text-emerald-700 font-mono uppercase tracking-wider">Correct Answer Verified</span>
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-4 h-4 text-rose-400" />
-                        <span className="text-rose-400 font-mono uppercase tracking-wider">
+                        <XCircle className="w-4 h-4 text-rose-600" />
+                        <span className="text-rose-700 font-mono uppercase tracking-wider">
                           Incorrect · Correct Answer: Option {String.fromCharCode(65 + q.correctIndex)} ({q.options[q.correctIndex]})
                         </span>
                       </>
                     )}
                   </div>
-                  <p className="mt-1 text-blue-100/85 leading-relaxed font-sans">
-                    <strong className="text-white">Explanation: </strong>
+                  <p className="mt-1 text-slate-700 leading-relaxed font-sans">
+                    <strong className="text-slate-900">Explanation: </strong>
                     {q.explanation}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-blue-300/75">
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
                     <span>Syllabus Section Reference: {q.sourceNotesSection}</span>
                     <button
                       type="button"
@@ -412,7 +401,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
                           prefillQuestion: `Explain why option ${String.fromCharCode(65 + q.correctIndex)} (${q.options[q.correctIndex]}) is the correct answer for: "${q.questionText}"`
                         })
                       }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-sans font-bold text-[11px] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold text-[11px] transition-colors cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>Ask AI Tutor to Explain</span>
@@ -426,14 +415,14 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
       </div>
 
       {/* Floating / Sticky Bottom Action Bar */}
-      <div className="sticky bottom-4 z-20 bg-[#071430]/95 backdrop-blur-md rounded-2xl border border-blue-700/70 p-4 shadow-2xl flex items-center justify-between gap-4">
+      <div className="sticky bottom-4 z-20 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 p-4 shadow-lg flex items-center justify-between gap-4">
         <div className="text-xs">
-          <span className="text-blue-100 block font-mono tabular-nums">
+          <span className="text-slate-700 block font-mono tabular-nums font-semibold">
             {answeredCount} of {totalQuestions} questions answered
           </span>
-          <div className="w-36 sm:w-48 bg-[#061129] h-1.5 rounded-full mt-1 overflow-hidden border border-blue-800/60">
+          <div className="w-36 sm:w-48 bg-slate-100 h-1.5 rounded-full mt-1 overflow-hidden border border-slate-200">
             <div
-              className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+              className="bg-emerald-600 h-full rounded-full transition-all duration-300"
               style={{ width: `${totalQuestions > 0 ? (answeredCount / totalQuestions) * 100 : 0}%` }}
             />
           </div>
@@ -455,7 +444,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               disabled={answeredCount === 0}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center gap-1.5"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Submit Chapter {currentChapterIndex + 1} Quiz ({answeredCount}/{totalQuestions})</span>
@@ -464,7 +453,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
             <div className="flex items-center gap-2">
               <button
                 onClick={handleReset}
-                className="px-4 py-2 bg-[#0B1B3B] hover:bg-blue-900/60 text-white border border-blue-800/70 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Retake Quiz</span>
@@ -473,7 +462,7 @@ export const QuizModule: React.FC<QuizModuleProps> = ({ initialUnitId, onOpenNot
               {currentChapterIndex < CHAPTER_KEYS.length - 1 && (
                 <button
                   onClick={handleNextChapter}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Chapter {currentChapterIndex + 2} Quiz</span>
                   <ChevronRight className="w-4 h-4" />

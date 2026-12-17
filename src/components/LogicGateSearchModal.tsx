@@ -2,15 +2,9 @@ import React, { useState } from 'react';
 import {
   X,
   Maximize2,
-  ZoomIn,
-  ZoomOut,
-  ExternalLink,
   Zap,
-  Sparkles,
-  Info,
-  Image as ImageIcon
 } from 'lucide-react';
-import { LogicGateSymbol, SupportedGate } from './LogicGateSymbol';
+import { LogicGateSymbol } from './LogicGateSymbol';
 import { ChartSheetModal } from './ChartSheetModal';
 
 export const GATE_KEYS = ['AND', 'OR', 'NOT', 'BUFFER', 'NAND', 'NOR', 'XOR', 'XNOR'] as const;
@@ -20,7 +14,6 @@ export function isGateSearchQuery(query: string): { isGate: boolean; matchedGate
   const q = query.trim().toLowerCase();
   if (!q) return { isGate: false };
 
-  // Exact or contains logic gate terms
   if (q.includes('xnor')) return { isGate: true, matchedGate: 'XNOR' };
   if (q.includes('xor') || q.includes('ex-or') || q.includes('exor')) return { isGate: true, matchedGate: 'XOR' };
   if (q.includes('nand')) return { isGate: true, matchedGate: 'NAND' };
@@ -141,6 +134,7 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
     XNOR: {
       title: 'XNOR GATE (Equivalence)',
       expression: "Z = (A ⊕ B)̄ = A ⊙ B = AB + ĀB̄  [or Z = AB + A'B']",
+      circuitId: 'gate-xnor',
       description: 'Output is HIGH (1) when both inputs are identical.',
       table: [
         { a: 0, b: 0, out: 1 },
@@ -154,18 +148,18 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
   const current = gateDetails[selectedGate];
 
   return (
-    <div className="bg-[#0B1B3B] border border-sky-400/50 rounded-2xl p-4 sm:p-5 shadow-2xl my-4 animate-in fade-in zoom-in-95 duration-200 text-slate-100">
+    <div className="bg-white border border-blue-200 rounded-2xl p-4 sm:p-5 shadow-md my-4 animate-in fade-in zoom-in-95 duration-200 text-slate-900">
       {/* Top Banner */}
-      <div className="flex items-center justify-between border-b border-blue-800/60 pb-3 mb-3">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-2xs shrink-0">
             <Zap className="w-4 h-4 fill-white" />
           </div>
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-white leading-tight">
+            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
               Symbols &amp; Truth Tables of Common Logic Gates
             </h3>
-            <p className="text-[11px] text-sky-300 font-medium">
+            <p className="text-[11px] text-blue-700 font-medium">
               Logic gate search match: Displaying diagrams, circuit symbols &amp; truth tables
             </p>
           </div>
@@ -174,7 +168,7 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-2.5 py-1 bg-[#061129] hover:bg-[#122958] text-sky-300 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-blue-700/60"
+            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-blue-700 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-slate-200"
             title="View Full High-Resolution Chart Image"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -183,7 +177,7 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="p-1 text-blue-300 hover:text-white rounded-lg hover:bg-[#122958] transition-colors cursor-pointer"
+              className="p-1 text-slate-400 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -199,8 +193,8 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
             onClick={() => setSelectedGate(g)}
             className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer ${
               selectedGate === g
-                ? 'bg-blue-600 text-white shadow-xs'
-                : 'bg-[#061129] text-blue-200 hover:bg-[#122958] border border-blue-800/60'
+                ? 'bg-blue-600 text-white shadow-2xs'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
             }`}
           >
             {g}
@@ -211,18 +205,18 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
       {/* Two Column Layout */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         {/* Left: Diagram & Chart Card */}
-        <div className="md:col-span-7 bg-[#061129] border border-blue-800/60 rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden">
-          <div className="w-full flex items-center justify-between text-[11px] font-mono text-blue-200/80 mb-2">
-            <span className="font-bold text-sky-300 bg-[#0B1B3B] px-2 py-0.5 rounded border border-blue-800/60">
+        <div className="md:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden">
+          <div className="w-full flex items-center justify-between text-[11px] font-mono text-slate-600 mb-2">
+            <span className="font-bold text-blue-700 bg-white px-2 py-0.5 rounded border border-slate-200">
               {current.title}
             </span>
 
-            <div className="flex items-center bg-[#0B1B3B] border border-blue-800/60 rounded-lg p-0.5 text-[10px]">
+            <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 text-[10px]">
               <button
                 type="button"
                 onClick={() => setViewStyle('diagram')}
                 className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
-                  viewStyle === 'diagram' ? 'bg-blue-600 text-white shadow-xs' : 'text-blue-200/75 hover:text-white'
+                  viewStyle === 'diagram' ? 'bg-blue-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Gate Symbol
@@ -231,7 +225,7 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
                 type="button"
                 onClick={() => setViewStyle('chart')}
                 className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
-                  viewStyle === 'chart' ? 'bg-blue-600 text-white shadow-xs' : 'text-blue-200/75 hover:text-white'
+                  viewStyle === 'chart' ? 'bg-blue-600 text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Full Chart
@@ -240,7 +234,7 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
           </div>
 
           {viewStyle === 'diagram' ? (
-            <div className="w-full py-2 bg-[#040B1B] rounded-lg flex flex-col items-center justify-center border border-blue-900/60 shadow-inner px-2">
+            <div className="w-full py-2 bg-white rounded-lg flex flex-col items-center justify-center border border-slate-200 shadow-2xs px-2">
               <LogicGateSymbol
                 gate={selectedGate}
                 inputA={current.table[current.table.length - 1].a}
@@ -249,14 +243,14 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
                 showLabels={true}
                 className="w-full max-w-[280px] h-auto"
               />
-              <span className="text-[10px] text-sky-300 font-mono mt-1">
+              <span className="text-[10px] text-blue-700 font-mono mt-1">
                 IEEE Standard Symbol with Dynamic Pin Signals
               </span>
             </div>
           ) : (
             <div
               onClick={() => setIsModalOpen(true)}
-              className="w-full max-h-56 overflow-hidden rounded-lg bg-[#040B1B] border border-blue-800/60 p-2 flex items-center justify-center cursor-pointer"
+              className="w-full max-h-56 overflow-hidden rounded-lg bg-white border border-slate-200 p-2 flex items-center justify-center cursor-pointer"
               title="Click to enlarge full reference sheet"
             >
               <img
@@ -267,12 +261,12 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
             </div>
           )}
 
-          <div className="w-full flex items-center justify-between text-[10px] text-blue-300/75 mt-2 px-1">
+          <div className="w-full flex items-center justify-between text-[10px] text-slate-500 mt-2 px-1">
             <span>Official Logic Gates Reference Sheet</span>
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="text-sky-300 hover:text-sky-200 font-semibold flex items-center gap-1 cursor-pointer"
+              className="text-blue-700 hover:text-blue-900 font-semibold flex items-center gap-1 cursor-pointer"
             >
               <Maximize2 className="w-3 h-3" /> Enlarge Chart
             </button>
@@ -281,35 +275,34 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
 
         {/* Right: Truth Table and Information */}
         <div className="md:col-span-5 space-y-3">
-          <div className="bg-[#061129] text-white p-3 rounded-xl border border-blue-800/60">
-            <div className="text-[10px] text-sky-400 font-mono uppercase font-bold">Boolean Function</div>
-            <div className="text-lg font-extrabold font-mono text-amber-300 mt-0.5">
+          <div className="bg-slate-50 text-slate-900 p-3 rounded-xl border border-slate-200">
+            <div className="text-[10px] text-blue-700 font-mono uppercase font-bold">Boolean Function</div>
+            <div className="text-lg font-extrabold font-mono text-amber-800 mt-0.5">
               {current.expression}
             </div>
-            <p className="text-xs text-blue-100/80 mt-1 leading-relaxed">
+            <p className="text-xs text-slate-600 mt-1 leading-relaxed">
               {current.description}
             </p>
           </div>
 
-          {/* Truth Table */}
-          <div className="border border-blue-800/60 rounded-xl overflow-hidden shadow-xs">
+          <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
             <table className="w-full text-center text-xs font-mono">
-              <thead className="bg-[#071430] text-sky-300 font-bold border-b border-blue-800/60">
+              <thead className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
                 <tr>
                   <th className="py-1.5 px-3">Input A</th>
                   {current.table[0].b !== undefined && <th className="py-1.5 px-3">Input B</th>}
-                  <th className="py-1.5 px-3 bg-blue-700/60 text-white">Output (Z)</th>
+                  <th className="py-1.5 px-3 bg-blue-600 text-white">Output (Z)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-900/60 bg-[#061129]">
+              <tbody className="divide-y divide-slate-100 bg-white">
                 {current.table.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#0D2149]">
-                    <td className="py-1.5 px-3 font-semibold text-blue-100">{row.a}</td>
+                  <tr key={idx} className="hover:bg-slate-50">
+                    <td className="py-1.5 px-3 font-semibold text-slate-800">{row.a}</td>
                     {row.b !== undefined && (
-                      <td className="py-1.5 px-3 font-semibold text-blue-100">{row.b}</td>
+                      <td className="py-1.5 px-3 font-semibold text-slate-800">{row.b}</td>
                     )}
                     <td className={`py-1.5 px-3 font-extrabold ${
-                      row.out === 1 ? 'text-emerald-300 bg-emerald-500/10' : 'text-blue-300/60'
+                      row.out === 1 ? 'text-emerald-700 bg-emerald-50' : 'text-slate-500'
                     }`}>
                       {row.out}
                     </td>
@@ -319,12 +312,11 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
             </table>
           </div>
 
-          {/* Actions */}
           <div className="flex items-center gap-2 pt-1">
             {current.circuitId && onLaunchSimulator && (
               <button
                 onClick={() => onLaunchSimulator(current.circuitId!)}
-                className="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer"
+                className="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>Simulate {selectedGate} Gate</span>
@@ -332,7 +324,7 @@ export const LogicGateSearchCard: React.FC<LogicGateCardProps> = ({
             )}
             <button
               onClick={() => setIsModalOpen(true)}
-              className="px-3 py-2 bg-[#061129] hover:bg-[#122958] text-blue-100 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-blue-700/60"
+              className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-slate-200"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               <span>Full Image</span>

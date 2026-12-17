@@ -45,7 +45,7 @@ function FormattedAiText({ text }: { text: string }) {
     return parts.map((part, idx) => {
       if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
         return (
-          <strong key={idx} className="font-semibold text-white">
+          <strong key={idx} className="font-semibold text-slate-900">
             {part.slice(2, -2)}
           </strong>
         );
@@ -54,7 +54,7 @@ function FormattedAiText({ text }: { text: string }) {
         return (
           <code
             key={idx}
-            className="px-1.5 py-0.5 bg-[#050E24] text-sky-300 border border-blue-800/60 rounded font-mono text-[11px]"
+            className="px-1.5 py-0.5 bg-slate-100 text-blue-800 border border-slate-200 rounded font-mono text-[11px]"
           >
             {part.slice(1, -1)}
           </code>
@@ -65,14 +65,14 @@ function FormattedAiText({ text }: { text: string }) {
   };
 
   return (
-    <div className="space-y-2 text-[13px] leading-relaxed text-blue-100/90">
+    <div className="space-y-2 text-[13px] leading-relaxed text-slate-700">
       {blocks.map((block, bIdx) => {
         if (block.startsWith('```') && block.endsWith('```')) {
           const inner = block.slice(3, -3).replace(/^[a-zA-Z]+\n/, '');
           return (
             <pre
               key={bIdx}
-              className="p-3 rounded-lg bg-[#040B1B] text-sky-200 font-mono text-[11px] overflow-x-auto leading-snug border border-blue-800/70"
+              className="p-3 rounded-lg bg-slate-100 text-slate-800 font-mono text-[11px] overflow-x-auto leading-snug border border-slate-200"
             >
               <code>{inner}</code>
             </pre>
@@ -88,14 +88,14 @@ function FormattedAiText({ text }: { text: string }) {
 
               if (trimmed.startsWith('### ')) {
                 return (
-                  <h4 key={lIdx} className="text-xs font-bold text-sky-300 pt-1">
+                  <h4 key={lIdx} className="text-xs font-bold text-blue-700 pt-1">
                     {renderInline(trimmed.slice(4))}
                   </h4>
                 );
               }
               if (trimmed.startsWith('## ')) {
                 return (
-                  <h3 key={lIdx} className="text-sm font-bold text-white pt-1.5">
+                  <h3 key={lIdx} className="text-sm font-bold text-slate-900 pt-1.5">
                     {renderInline(trimmed.slice(3))}
                   </h3>
                 );
@@ -103,7 +103,7 @@ function FormattedAiText({ text }: { text: string }) {
               if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
                 return (
                   <div key={lIdx} className="flex items-start gap-2 pl-1">
-                    <span className="text-sky-400 font-bold mt-0.5">•</span>
+                    <span className="text-blue-600 font-bold mt-0.5">•</span>
                     <span className="flex-1">{renderInline(trimmed.slice(2))}</span>
                   </div>
                 );
@@ -177,7 +177,6 @@ export const AiTutorDrawer: React.FC = () => {
     setInput('');
     setIsSending(true);
 
-    // Record into Student Progress Tracking
     const unitGuess: UnitId =
       aiTutorContext.unitTitle?.includes('2')
         ? 'unit-2'
@@ -245,11 +244,9 @@ export const AiTutorDrawer: React.FC = () => {
             serverFallbackRef = errJson.fallbackReference;
           }
         } catch {
-          // non-JSON response (such as static-host HTML 404 page)
+          // non-JSON response
         }
 
-        // If static hosting URL lacks the Express backend (/api/ai-tutor returns HTML 404),
-        // seamlessly answer from the built-in ECE & Digital Electronics Reference.
         if (response.status === 404 && !hasJsonError) {
           showStaticReferenceFallback(
             'Static URL preview active (no backend). Showing built-in ECE Study Reference — open the Development App URL or publish the Node server for Live AI.'
@@ -258,8 +255,6 @@ export const AiTutorDrawer: React.FC = () => {
           return;
         }
 
-        // For transient upstream Gemini 503/429 high-demand spikes, display the honest upstream status notice
-        // alongside the verified ECE Study Reference answer + Retry Live AI button so the student is never blocked.
         if (response.status === 503 || response.status === 429) {
           setMessages((prev) =>
             prev.map((m) =>
@@ -351,7 +346,6 @@ export const AiTutorDrawer: React.FC = () => {
         }
 
         if (!accumulated.trim()) {
-          // Automatic non-streaming fallback if stream closed empty before first token
           const fallbackRes = await fetch('/api/ai-tutor', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -395,7 +389,6 @@ export const AiTutorDrawer: React.FC = () => {
         );
       }
     } catch (error: unknown) {
-      // Retry once non-streaming in case SSE streaming was interrupted by a proxy
       try {
         const retryRes = await fetch('/api/ai-tutor', {
           method: 'POST',
@@ -488,7 +481,7 @@ export const AiTutorDrawer: React.FC = () => {
         if (data.content) contentText = data.content;
       }
     } catch {
-      // fall through to local client course reference
+      // fall through
     }
 
     if (!contentText) {
@@ -522,12 +515,12 @@ export const AiTutorDrawer: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-[#020714]/70 backdrop-blur-xs">
-      <div className="w-full max-w-xl bg-[#071430] h-full flex flex-col border-l border-blue-800/70 shadow-2xl text-slate-100">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/35 backdrop-blur-xs">
+      <div className="w-full max-w-xl bg-white h-full flex flex-col border-l border-slate-200 shadow-2xl text-slate-900">
         {/* Drawer Header */}
-        <div className="px-5 py-4 border-b border-blue-800/60 bg-[#050E24] text-white flex items-center justify-between gap-4">
+        <div className="px-5 py-4 border-b border-slate-200 bg-white text-slate-900 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full overflow-hidden bg-blue-600 border border-sky-400/60 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-blue-600 border-2 border-blue-500 flex items-center justify-center shrink-0">
               {!avatarFailed ? (
                 <img
                   src={bitmojiAvatar}
@@ -540,15 +533,15 @@ export const AiTutorDrawer: React.FC = () => {
               )}
             </div>
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-white truncate">
+              <h2 className="text-sm font-bold text-slate-900 truncate">
                 AI Study Helper &amp; Tutor
               </h2>
-              <div className="flex items-center gap-1.5 text-[11px] text-blue-200/80 truncate">
+              <div className="flex items-center gap-1.5 text-[11px] text-slate-500 truncate">
                 <span>24/7 Concept &amp; Exam Doubt Solver</span>
                 {aiTutorContext.unitTitle && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="text-sky-300 truncate">{aiTutorContext.unitTitle}</span>
+                    <span className="text-blue-700 font-semibold truncate">{aiTutorContext.unitTitle}</span>
                   </>
                 )}
               </div>
@@ -567,7 +560,7 @@ export const AiTutorDrawer: React.FC = () => {
                   },
                 ])
               }
-              className="p-2 text-blue-300 hover:text-white hover:bg-[#0D2149] rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
               title="Reset Conversation"
             >
               <RotateCcw className="w-4 h-4" />
@@ -575,7 +568,7 @@ export const AiTutorDrawer: React.FC = () => {
             <button
               type="button"
               onClick={closeAiTutor}
-              className="p-2 text-blue-300 hover:text-white hover:bg-[#0D2149] rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
               title="Close AI Tutor"
             >
               <X className="w-4 h-4" />
@@ -585,8 +578,8 @@ export const AiTutorDrawer: React.FC = () => {
 
         {/* Context Bar */}
         {(aiTutorContext.circuitName || aiTutorContext.topic) && (
-          <div className="px-5 py-2 bg-[#061129] border-b border-blue-800/60 flex items-center gap-2 text-xs text-sky-300">
-            <Cpu className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+          <div className="px-5 py-2 bg-blue-50 border-b border-blue-200 flex items-center gap-2 text-xs text-blue-800 font-medium">
+            <Cpu className="w-3.5 h-3.5 text-blue-600 shrink-0" />
             <span className="truncate">
               Context: {aiTutorContext.circuitName || aiTutorContext.topic}
             </span>
@@ -594,7 +587,7 @@ export const AiTutorDrawer: React.FC = () => {
         )}
 
         {/* Messages Thread */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#040B1B]">
+        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-slate-50">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -605,10 +598,10 @@ export const AiTutorDrawer: React.FC = () => {
               <div
                 className={`max-w-[90%] rounded-xl px-4 py-3 text-sm ${
                   msg.role === 'user'
-                    ? 'bg-blue-600 text-white shadow-md'
+                    ? 'bg-blue-600 text-white shadow-xs'
                     : msg.error
-                    ? 'bg-rose-950/60 border border-rose-500/40 text-rose-200'
-                    : 'bg-[#0B1B3B] border border-blue-800/60 text-blue-100'
+                    ? 'bg-rose-50 border border-rose-200 text-rose-900'
+                    : 'bg-white border border-slate-200 text-slate-800 shadow-2xs'
                 }`}
               >
                 {msg.role === 'user' ? (
@@ -616,7 +609,7 @@ export const AiTutorDrawer: React.FC = () => {
                 ) : msg.error ? (
                   <div className="space-y-2.5 text-xs">
                     <div className="flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <span>{msg.text}</span>
                     </div>
                     {msg.failedQuestion && (
@@ -625,7 +618,7 @@ export const AiTutorDrawer: React.FC = () => {
                           type="button"
                           disabled={isSending}
                           onClick={() => void sendQuestion(msg.failedQuestion!)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold text-[11px] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold text-[11px] transition-colors cursor-pointer"
                         >
                           <RotateCcw className="w-3 h-3" />
                           <span>Retry AI</span>
@@ -633,9 +626,9 @@ export const AiTutorDrawer: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => void loadCourseReference(msg.id, msg.failedQuestion!)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#061129] hover:bg-[#112856] border border-blue-700/70 text-sky-200 font-semibold text-[11px] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold text-[11px] transition-colors cursor-pointer"
                         >
-                          <BookOpen className="w-3 h-3 text-sky-400" />
+                          <BookOpen className="w-3 h-3 text-blue-600" />
                           <span>View Course Study Notes</span>
                         </button>
                       </div>
@@ -644,22 +637,22 @@ export const AiTutorDrawer: React.FC = () => {
                 ) : msg.text ? (
                   <div className="space-y-2.5">
                     {msg.noticeText && (
-                      <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200 flex items-start gap-2 leading-snug">
-                        <AlertCircle className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                      <div className="px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 flex items-start gap-2 leading-snug">
+                        <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                         <span>{msg.noticeText}</span>
                       </div>
                     )}
                     <FormattedAiText text={msg.text} />
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2 text-xs text-sky-300">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400" />
+                  <div className="flex items-center gap-2 text-xs text-blue-700">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600" />
                     <span>Solving your question...</span>
                   </div>
                 )}
 
                 {msg.role === 'model' && msg.text && !msg.isStreaming && !msg.error && (
-                  <div className="mt-2 pt-2 border-t border-blue-800/50 flex items-center justify-between gap-2 text-[11px] text-blue-300/70">
+                  <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-500">
                     <span>
                       {msg.isCourseReference
                         ? 'ECE & Digital Electronics Study Reference'
@@ -671,7 +664,7 @@ export const AiTutorDrawer: React.FC = () => {
                           type="button"
                           disabled={isSending}
                           onClick={() => void sendQuestion(msg.failedQuestion!)}
-                          className="inline-flex items-center gap-1 text-sky-300 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-blue-700 hover:text-blue-900 transition-colors cursor-pointer font-semibold"
                           title="Retry on Live AI Server"
                         >
                           <RotateCcw className="w-3 h-3" />
@@ -681,12 +674,12 @@ export const AiTutorDrawer: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleCopy(msg.id, msg.text)}
-                        className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 hover:text-slate-900 transition-colors cursor-pointer"
                       >
                         {copiedId === msg.id ? (
                           <>
-                            <Check className="w-3 h-3 text-emerald-400" />
-                            <span className="text-emerald-400">Copied</span>
+                            <Check className="w-3 h-3 text-emerald-600" />
+                            <span className="text-emerald-700">Copied</span>
                           </>
                         ) : (
                           <>
@@ -705,7 +698,7 @@ export const AiTutorDrawer: React.FC = () => {
           {/* Quick Starter Prompts */}
           {messages.length <= 1 && (
             <div className="pt-2 space-y-2">
-              <span className="text-xs font-semibold text-blue-300/80 block">
+              <span className="text-xs font-semibold text-slate-600 block">
                 Popular student questions:
               </span>
               <div className="space-y-1.5">
@@ -714,9 +707,9 @@ export const AiTutorDrawer: React.FC = () => {
                     key={prompt}
                     type="button"
                     onClick={() => void sendQuestion(prompt)}
-                    className="w-full text-left px-3.5 py-2.5 rounded-lg bg-[#0B1B3B] hover:bg-[#122958] border border-blue-800/60 hover:border-sky-400/60 text-xs text-blue-100 font-medium transition-colors flex items-center gap-2 cursor-pointer"
+                    className="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs text-slate-800 font-medium transition-colors flex items-center gap-2 cursor-pointer"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <MessageSquare className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                     <span>{prompt}</span>
                   </button>
                 ))}
@@ -730,7 +723,7 @@ export const AiTutorDrawer: React.FC = () => {
         {/* Input Composer */}
         <form
           onSubmit={handleSubmit}
-          className="p-4 border-t border-blue-800/60 bg-[#071430] space-y-2"
+          className="p-4 border-t border-slate-200 bg-white space-y-2"
         >
           <div className="flex items-end gap-2">
             <textarea
@@ -744,13 +737,13 @@ export const AiTutorDrawer: React.FC = () => {
                 }
               }}
               placeholder="Ask ANY ECE or Digital Electronics question (circuits, signals, VLSI, 8086, coding, exams)..."
-              className="flex-1 resize-none px-3.5 py-2.5 text-sm bg-[#050E24] border border-blue-800/70 rounded-xl text-white placeholder-blue-300/45 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-400"
+              className="flex-1 resize-none px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white"
               disabled={isSending}
             />
             <button
               type="submit"
               disabled={isSending || !input.trim()}
-              className="px-4 py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
+              className="px-4 py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold rounded-xl transition-colors flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap"
             >
               {isSending ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -760,7 +753,7 @@ export const AiTutorDrawer: React.FC = () => {
               <span>Ask AI</span>
             </button>
           </div>
-          <div className="flex items-center justify-between text-[11px] text-blue-300/70 px-1">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
             <span>Press Enter to send · Shift+Enter for new line</span>
             <span className="inline-flex items-center gap-1">
               <BookOpen className="w-3 h-3" />

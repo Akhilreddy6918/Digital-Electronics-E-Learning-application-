@@ -12,16 +12,12 @@ import {
   Printer,
   Sparkles,
   Layers,
-  ArrowRight,
   Maximize2,
   Minimize2,
   CheckCircle2,
   X,
   Clock,
-  HelpCircle,
-  Zap,
   SplitSquareVertical,
-  RotateCw,
   FileText
 } from 'lucide-react';
 import {
@@ -164,17 +160,12 @@ interface HandWrittenNotesViewerProps {
 
 export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
   initialUnitId = 'unit-1',
-  onNavigateToSimulator
 }) => {
   const { recordNotePageView, openAiTutor } = useLearning();
   const [selectedUnitId, setSelectedUnitId] = useState<string>(initialUnitId);
   const [currentPageIndex, setCurrentPageIndex] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [isVideoOpen, setIsVideoOpen] = useState<boolean>(false);
-  const [activeTimestampSeconds, setActiveTimestampSeconds] = useState<number | null>(null);
-  // Default to 'originalPdf' mode so the original handwritten notes are immediately displayed
   const [viewMode, setViewMode] = useState<'originalPdf' | 'notebook' | 'sideBySide'>('originalPdf');
-  const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
   const notebookRef = useRef<HTMLDivElement | null>(null);
@@ -239,54 +230,45 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
     }
   }, [selectedUnitId, activePage?.pageNumber, recordNotePageView]);
 
-  // Parse mm:ss to seconds
-  const parseSeconds = (tStr: string) => {
-    const parts = tStr.split(':');
-    if (parts.length === 2) {
-      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-    }
-    return 0;
-  };
-
   const handlePrint = () => {
     window.print();
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 font-sans">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 font-sans text-slate-900">
       {/* Top Banner */}
-      <div className="bg-[#071430] rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-blue-800/60 relative overflow-hidden">
+      <div className="bg-white rounded-3xl p-6 sm:p-8 text-slate-900 shadow-xs border border-slate-200 relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/35 text-xs font-bold font-mono">
-                <PenTool className="w-3.5 h-3.5 text-amber-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold font-mono">
+                <PenTool className="w-3.5 h-3.5 text-amber-700" />
                 <span>HANDWRITTEN NOTEBOOK</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-400/35 text-xs font-bold">
-                <Video className="w-3.5 h-3.5 text-rose-400" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+                <Video className="w-3.5 h-3.5 text-rose-600" />
                 <span>Based on 228 YouTube Video Lectures</span>
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white flex items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 flex items-center gap-3">
               <span>HandWritten Notes</span>
               <span
-                className="text-amber-300 text-2xl sm:text-3xl font-normal hidden sm:inline"
+                className="text-amber-700 text-2xl sm:text-3xl font-normal hidden sm:inline"
                 style={{ fontFamily: "'Caveat', cursive" }}
               >
                 (Student Classroom Notebook)
               </span>
             </h1>
 
-            <p className="text-blue-100/80 text-sm sm:text-base max-w-3xl leading-relaxed">
+            <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
               Authentic handwritten classroom notes covering all 5 syllabus units, structured directly from the
               video lectures with step-by-step derivations, hand-drawn logic diagrams, K-Map groupings, and solved exam problems.
             </p>
           </div>
 
           {/* Quick Action Controls */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               onClick={() =>
                 openAiTutor({
@@ -296,7 +278,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   prefillQuestion: `Explain "${activePage.title}" from ${originalPdfMeta.name} (${originalPdfMeta.title}) clearly with definitions and a solved example.`
                 })
               }
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xs transition-all cursor-pointer"
               title="Ask AI Tutor about this unit or handwritten page"
             >
               <Sparkles className="w-4 h-4" />
@@ -305,7 +287,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
 
             <button
               onClick={() => setViewMode(viewMode === 'sideBySide' ? 'notebook' : 'sideBySide')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm shadow-lg transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-xs transition-all cursor-pointer"
               title="Watch the linked YouTube video lecture for this note"
             >
               <Play className="w-4 h-4 fill-white" />
@@ -314,17 +296,17 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
 
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0B1B3B] hover:bg-blue-900/60 text-blue-100 border border-blue-800/70 font-semibold text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-semibold text-sm transition-colors cursor-pointer"
               title="Print or Save this Handwritten Page as PDF"
             >
-              <Printer className="w-4 h-4 text-sky-300" />
+              <Printer className="w-4 h-4 text-blue-700" />
               <span className="hidden sm:inline">Print / Save Page</span>
             </button>
 
             <a
               href={originalPdfMeta.pdfPath}
               download={`${originalPdfMeta.name}-Handwritten-Notes.pdf`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-xs transition-all cursor-pointer"
               title={`Download ${originalPdfMeta.name} Handwritten Notes PDF`}
             >
               <Download className="w-4 h-4 text-slate-950" />
@@ -334,10 +316,10 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
             <a
               href="/HandWritten-Notes.pdf"
               download="HandWritten_Notes_Complete_Units_1_to_5.pdf"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0B1B3B] hover:bg-blue-900/60 text-blue-100 border border-blue-800/70 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
               title="Download Complete 5-Unit Handwritten Notes PDF"
             >
-              <Download className="w-4 h-4 text-amber-400" />
+              <Download className="w-4 h-4 text-amber-700" />
               <span className="hidden sm:inline">Download All Units PDF</span>
               <span className="sm:hidden">All Units</span>
             </a>
@@ -348,12 +330,12 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
       {/* 5 Units Navigation Tabs */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-sky-400" />
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-2">
+            <Layers className="w-4 h-4 text-blue-600" />
             <span>Select Course Unit (Unit Wise Notes):</span>
           </span>
-          <span className="text-xs text-blue-200/80 font-medium tabular-nums">
-            Active: <strong className="text-white">{originalPdfMeta.name}</strong> ({originalPdfMeta.pageCount} Pages)
+          <span className="text-xs text-slate-600 font-medium tabular-nums">
+            Active: <strong className="text-slate-900">{originalPdfMeta.name}</strong> ({originalPdfMeta.pageCount} Pages)
           </span>
         </div>
 
@@ -365,8 +347,8 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 key={unit.id}
                 className={`p-3.5 rounded-2xl border transition-all relative overflow-hidden flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-blue-600/25 border-amber-400 shadow-lg ring-1 ring-amber-400/50'
-                    : 'bg-[#0B1B3B] hover:border-sky-400/50 border-blue-800/60 text-blue-100'
+                    ? 'bg-blue-50 border-blue-500 shadow-sm ring-1 ring-blue-500/40'
+                    : 'bg-white hover:border-blue-300 border-slate-200 text-slate-800'
                 }`}
               >
                 <button
@@ -378,19 +360,19 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   className="w-full text-left cursor-pointer"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className={`text-xs font-extrabold uppercase tracking-wider ${isSelected ? 'text-amber-300' : 'text-sky-300'}`}>
+                    <span className={`text-xs font-extrabold uppercase tracking-wider ${isSelected ? 'text-blue-700' : 'text-amber-700'}`}>
                       {unit.name}
                     </span>
-                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#061129] text-blue-200 border border-blue-800/70 tabular-nums">
+                    <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 tabular-nums">
                       {unit.pageCount} pgs
                     </span>
                   </div>
-                  <div className="font-extrabold text-xs text-white transition-colors line-clamp-2 min-h-[32px]">
+                  <div className="font-extrabold text-xs text-slate-900 transition-colors line-clamp-2 min-h-[32px]">
                     {unit.title}
                   </div>
                 </button>
 
-                <div className="pt-2.5 mt-2 border-t border-blue-800/50 flex items-center justify-between gap-1.5">
+                <div className="pt-2.5 mt-2 border-t border-slate-200 flex items-center justify-between gap-1.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -398,7 +380,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                       setSearchQuery('');
                     }}
                     className={`text-[11px] font-bold cursor-pointer ${
-                      isSelected ? 'text-amber-300' : 'text-blue-200 hover:text-amber-300'
+                      isSelected ? 'text-blue-700' : 'text-slate-600 hover:text-blue-700'
                     }`}
                   >
                     {isSelected ? '✓ Viewing' : 'View Notes'}
@@ -407,10 +389,10 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   <a
                     href={unit.pdfPath}
                     download={`${unit.name}-Handwritten-Notes.pdf`}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#061129] hover:bg-amber-400 text-blue-100 hover:text-slate-950 border border-blue-800/70 text-[10px] font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-400 text-slate-800 hover:text-slate-950 border border-slate-200 text-[10px] font-bold transition-colors cursor-pointer"
                     title={`Download ${unit.name} PDF`}
                   >
-                    <Download className="w-3 h-3 text-amber-400" />
+                    <Download className="w-3 h-3 text-amber-700" />
                     <span>Download</span>
                   </a>
                 </div>
@@ -421,9 +403,9 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
       </div>
 
       {/* Search Bar & Viewer Mode Selector Toolbar */}
-      <div className="bg-[#0B1B3B] p-3 rounded-2xl border border-blue-800/60 shadow-lg flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[260px]">
-          <Search className="w-4 h-4 text-sky-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search handwritten topics (e.g. 2's complement, K-Map, JK Flip Flop, Full Adder)..."
@@ -432,12 +414,12 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
               setSearchQuery(e.target.value);
               setCurrentPageIndex(0);
             }}
-            className="w-full pl-9 pr-8 py-2 text-xs bg-[#061129] border border-blue-800/70 rounded-xl focus:outline-hidden focus:border-sky-400 transition-all text-white placeholder-blue-300/45"
+            className="w-full pl-9 pr-8 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl focus:outline-hidden focus:border-blue-500 focus:bg-white transition-all text-slate-900 placeholder-slate-400"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-blue-300 hover:text-white cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -445,13 +427,13 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
         </div>
 
         {/* View Mode Switcher */}
-        <div className="flex flex-wrap items-center gap-1 bg-[#061129] p-1 rounded-xl border border-blue-800/70 text-xs font-bold text-blue-200/80">
+        <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">
           <button
             onClick={() => setViewMode('originalPdf')}
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
               viewMode === 'originalPdf'
                 ? 'bg-blue-600 text-white shadow-xs font-black'
-                : 'hover:text-white'
+                : 'hover:text-slate-900'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -463,10 +445,10 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
               viewMode === 'notebook'
                 ? 'bg-blue-600 text-white shadow-xs'
-                : 'hover:text-white'
+                : 'hover:text-slate-900'
             }`}
           >
-            <PenTool className="w-3.5 h-3.5 text-amber-300" />
+            <PenTool className="w-3.5 h-3.5" />
             <span>Interactive View</span>
           </button>
 
@@ -474,8 +456,8 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
             onClick={() => setViewMode('sideBySide')}
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1.5 ${
               viewMode === 'sideBySide'
-                ? 'bg-red-600 text-white shadow-xs'
-                : 'hover:text-white'
+                ? 'bg-rose-600 text-white shadow-xs'
+                : 'hover:text-slate-900'
             }`}
           >
             <SplitSquareVertical className="w-3.5 h-3.5" />
@@ -484,19 +466,19 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
         </div>
 
         {/* Page Switcher Buttons */}
-        <div className="flex items-center gap-1.5 bg-[#061129] px-2 py-1 rounded-xl border border-blue-800/70">
+        <div className="flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-xl border border-slate-200">
           <button
             onClick={() => {
               if (safeIndex > 0) setCurrentPageIndex(safeIndex - 1);
             }}
             disabled={safeIndex <= 0}
-            className="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-blue-900/60 disabled:opacity-30 cursor-pointer transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white disabled:opacity-30 cursor-pointer transition-colors"
             title="Previous Page (Left Arrow)"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <span className="text-xs font-mono font-bold text-white px-2 tabular-nums">
+          <span className="text-xs font-mono font-bold text-slate-900 px-2 tabular-nums">
             Page {safeIndex + 1} / {matchingPages.length}
           </span>
 
@@ -505,7 +487,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
               if (safeIndex < matchingPages.length - 1) setCurrentPageIndex(safeIndex + 1);
             }}
             disabled={safeIndex >= matchingPages.length - 1}
-            className="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-blue-900/60 disabled:opacity-30 cursor-pointer transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white disabled:opacity-30 cursor-pointer transition-colors"
             title="Next Page (Right Arrow)"
           >
             <ChevronRight className="w-4 h-4" />
@@ -515,29 +497,28 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
 
       {/* Main Content Area */}
       {viewMode === 'originalPdf' ? (
-        /* Original PDF Document Mode (Embedded viewer directly rendering the authentic handwritten Unit PDF file) */
         <div
           ref={viewerContainerRef}
-          className={`bg-[#0B1B3B] rounded-3xl border border-blue-800/60 shadow-2xl overflow-hidden p-4 sm:p-6 space-y-5 transition-all ${
-            isFullscreen ? 'fixed inset-0 z-50 rounded-none p-4 bg-[#040B1B] border-none' : ''
+          className={`bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden p-4 sm:p-6 space-y-5 transition-all ${
+            isFullscreen ? 'fixed inset-0 z-50 rounded-none p-4 bg-slate-50 border-none' : ''
           }`}
         >
           {/* Header & Controls Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-blue-800/60 pb-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold font-mono">
+                <span className="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold font-mono">
                   AUTHENTIC HANDWRITTEN PDF
                 </span>
-                <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold tabular-nums">
+                <span className="px-2 py-0.5 rounded bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold tabular-nums">
                   {originalPdfMeta.pageCount} Handwritten Pages
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-                <FileText className="w-6 h-6 text-sky-400 shrink-0" />
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2">
+                <FileText className="w-6 h-6 text-blue-600 shrink-0" />
                 <span>{originalPdfMeta.title}</span>
               </h2>
-              <p className="text-xs text-blue-100/80 mt-1 max-w-2xl leading-relaxed">
+              <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
                 {originalPdfMeta.topicsSummary}
               </p>
             </div>
@@ -555,7 +536,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                     setIsFullscreen(false);
                   }
                 }}
-                className="px-3 py-2 rounded-xl bg-[#061129] hover:bg-blue-900/60 border border-blue-800/70 text-blue-100 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                 title={isFullscreen ? 'Exit Fullscreen' : 'View Fullscreen'}
               >
                 {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -565,7 +546,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
               <a
                 href={originalPdfMeta.pdfPath}
                 download={`${originalPdfMeta.name}-Handwritten-Notes.pdf`}
-                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black inline-flex items-center gap-2 transition-all shadow-md cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black inline-flex items-center gap-2 transition-all shadow-xs cursor-pointer"
                 title={`Download ${originalPdfMeta.name} PDF`}
               >
                 <Download className="w-4 h-4 text-slate-950" />
@@ -575,10 +556,10 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
               <a
                 href="/HandWritten-Notes.pdf"
                 download="HandWritten_Notes_All_Units_1_to_5.pdf"
-                className="px-3.5 py-2 rounded-xl bg-[#061129] text-blue-100 border border-blue-800/70 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-blue-900/60 transition-colors shadow-xs cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-slate-200 transition-colors cursor-pointer"
                 title="Download All 5 Units Combined PDF"
               >
-                <Download className="w-3.5 h-3.5 text-amber-400" />
+                <Download className="w-3.5 h-3.5 text-amber-700" />
                 <span className="hidden sm:inline">Download All Units</span>
                 <span className="sm:hidden">All Units</span>
               </a>
@@ -587,23 +568,23 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
 
           {/* Quick Unit Switcher Strip */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-            <span className="text-xs font-bold uppercase tracking-wider text-sky-300 shrink-0">
+            <span className="text-xs font-bold uppercase tracking-wider text-blue-700 shrink-0">
               Unit Wise Notes:
             </span>
             {ORIGINAL_UNIT_NOTES.map(u => {
               const active = u.id === selectedUnitId;
               return (
-                <div key={u.id} className="inline-flex items-center rounded-xl overflow-hidden shrink-0 border border-blue-800/70">
+                <div key={u.id} className="inline-flex items-center rounded-xl overflow-hidden shrink-0 border border-slate-200">
                   <button
                     onClick={() => setSelectedUnitId(u.id)}
                     className={`px-3 py-1.5 text-xs font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                       active
                         ? 'bg-amber-400 text-slate-950 shadow-xs'
-                        : 'bg-[#061129] hover:bg-blue-900/60 text-blue-100'
+                        : 'bg-slate-50 hover:bg-slate-100 text-slate-800'
                     }`}
                   >
                     <span>{u.name}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold tabular-nums ${active ? 'bg-slate-950/15 text-slate-950' : 'bg-[#0B1B3B] text-blue-200'}`}>
+                    <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold tabular-nums ${active ? 'bg-slate-950/15 text-slate-950' : 'bg-white text-slate-600 border border-slate-200'}`}>
                       {u.pageCount}p
                     </span>
                   </button>
@@ -613,7 +594,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                     className={`px-2 py-1.5 border-l transition-colors cursor-pointer ${
                       active
                         ? 'bg-amber-300 text-slate-950 border-amber-500/40 hover:bg-amber-200'
-                        : 'bg-[#061129] text-blue-200 border-blue-800/70 hover:text-white hover:bg-blue-900/60'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-slate-100'
                     }`}
                     title={`Download ${u.name} PDF`}
                   >
@@ -625,18 +606,18 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
           </div>
 
           {/* Key Topics Covered in this Handwritten PDF */}
-          <div className="bg-[#061129] border border-blue-800/70 rounded-2xl p-4">
-            <div className="text-xs font-bold text-white mb-2.5 flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-sky-400" />
-              <span>Key Topics & Solved Derivations in {originalPdfMeta.name} Handwritten Notes:</span>
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div className="text-xs font-bold text-slate-900 mb-2.5 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-blue-600" />
+              <span>Key Topics &amp; Solved Derivations in {originalPdfMeta.name} Handwritten Notes:</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {originalPdfMeta.keyTopics.map((topic, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2 text-xs text-blue-100/90 bg-[#0B1B3B] p-2.5 rounded-xl border border-blue-800/60"
+                  className="flex items-start gap-2 text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                   <span className="line-clamp-2">{topic}</span>
                 </div>
               ))}
@@ -644,7 +625,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
           </div>
 
           {/* PDF Object & IFrame Container */}
-          <div className="relative w-full rounded-2xl border border-blue-800/70 shadow-inner bg-[#040B1B] overflow-hidden min-h-[750px] lg:min-h-[880px]">
+          <div className="relative w-full rounded-2xl border border-slate-200 shadow-inner bg-slate-100 overflow-hidden min-h-[750px] lg:min-h-[880px]">
             <object
               data={`${originalPdfMeta.pdfPath}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`}
               type="application/pdf"
@@ -655,7 +636,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 title={originalPdfMeta.title}
                 className="w-full h-[750px] lg:h-[880px] rounded-2xl border-none"
               >
-                <div className="p-8 text-center text-white space-y-4">
+                <div className="p-8 text-center text-slate-900 space-y-4">
                   <p className="text-sm font-semibold">
                     Your browser does not support inline PDF viewing.
                   </p>
@@ -678,17 +659,17 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
           {/* Left Column: YouTube Video Player */}
           {viewMode === 'sideBySide' && (
             <div className="lg:col-span-5 space-y-4">
-              <div className="sticky top-20 lg:top-[116px] bg-[#0B1B3B] rounded-3xl p-5 border border-blue-800/70 text-white shadow-xl space-y-4">
-                <div className="flex items-center justify-between border-b border-blue-800/60 pb-3">
+              <div className="sticky top-20 lg:top-[116px] bg-white rounded-3xl p-5 border border-slate-200 text-slate-900 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-red-600 flex items-center justify-center text-white">
+                    <div className="w-7 h-7 rounded-lg bg-rose-600 flex items-center justify-center text-white">
                       <Play className="w-3.5 h-3.5 fill-white" />
                     </div>
                     <div>
-                      <span className="text-xs font-extrabold text-white block">
+                      <span className="text-xs font-extrabold text-slate-900 block">
                         Video #{lectureMeta.videoSeq} Lecture
                       </span>
-                      <span className="text-[10px] text-blue-200/75 block line-clamp-1">
+                      <span className="text-[10px] text-slate-500 block line-clamp-1">
                         {lectureMeta.videoTitle}
                       </span>
                     </div>
@@ -697,7 +678,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                     href={lectureMeta.youtubeUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs text-rose-400 hover:text-rose-300 font-bold flex items-center gap-1"
+                    className="text-xs text-rose-600 hover:text-rose-700 font-bold flex items-center gap-1"
                   >
                     <span>YouTube</span>
                     <ExternalLink className="w-3 h-3" />
@@ -705,7 +686,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 </div>
 
                 {/* Embedded Video */}
-                <div className="relative aspect-video rounded-2xl overflow-hidden bg-black shadow-lg">
+                <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 shadow-sm">
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${lectureMeta.youtubeId}?autoplay=1&enablejsapi=1`}
                     title={lectureMeta.videoTitle}
@@ -717,20 +698,20 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
 
                 {/* Video Key Timestamps */}
                 <div className="space-y-2 pt-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-rose-400" />
-                    <span>Lecture Timestamps & Key Moments:</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-rose-600" />
+                    <span>Lecture Timestamps &amp; Key Moments:</span>
                   </span>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     {lectureMeta.lectureTimestamps.map((ts, idx) => (
                       <div
                         key={idx}
-                        className="p-2 rounded-xl bg-[#061129] border border-blue-800/70 hover:border-rose-400/50 transition-colors flex items-center gap-2"
+                        className="p-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300 transition-colors flex items-center gap-2"
                       >
-                        <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px] tabular-nums">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-mono font-bold text-[10px] tabular-nums">
                           {ts.time}
                         </span>
-                        <span className="text-blue-100 text-[11px] line-clamp-1 font-medium">
+                        <span className="text-slate-700 text-[11px] line-clamp-1 font-medium">
                           {ts.label}
                         </span>
                       </div>
@@ -739,59 +720,59 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 </div>
 
                 {/* Teacher's Note Alert */}
-                <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-xs text-amber-200 leading-relaxed">
-                  <strong className="text-amber-300 font-bold block mb-0.5">Exam Note from Lecturer:</strong>
+                <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                  <strong className="text-amber-800 font-bold block mb-0.5">Exam Note from Lecturer:</strong>
                   {lectureMeta.marginTip}
                 </div>
               </div>
             </div>
           )}
 
-          {/* Right Column: Ruled Dark-Blue Student Notebook Sheet */}
+          {/* Right Column: Authentic Bright Ruled Student Notebook Paper */}
           <div className={`${viewMode === 'sideBySide' ? 'lg:col-span-7' : 'w-full'} space-y-4`}>
             <div
               ref={notebookRef}
-              className="relative bg-[#091836] rounded-3xl shadow-2xl border border-blue-800/70 overflow-hidden text-slate-100 transition-all print:shadow-none print:border-none print:bg-white print:text-slate-900"
+              className="relative bg-[#fffdf7] rounded-3xl shadow-sm border border-slate-200 overflow-hidden text-slate-800 transition-all print:shadow-none print:border-none print:bg-white print:text-slate-900"
               style={{
                 backgroundImage: 'repeating-linear-gradient(transparent, transparent 29px, rgba(59, 130, 246, 0.14) 30px)'
               }}
             >
               {/* Spiral Binder Ring Graphic Simulation on Far Left */}
-              <div className="absolute left-0 top-0 bottom-0 w-8 flex flex-col justify-around py-6 pointer-events-none z-20 border-r border-blue-800/70 bg-[#071430]/70">
+              <div className="absolute left-0 top-0 bottom-0 w-8 flex flex-col justify-around py-6 pointer-events-none z-20 border-r border-slate-200 bg-slate-100/90">
                 {Array.from({ length: 22 }).map((_, i) => (
                   <div key={i} className="flex items-center justify-center">
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#040B1B] border border-blue-700/70 shadow-inner flex items-center justify-center">
-                      <div className="w-1.5 h-1.5 rounded-full bg-sky-400/40" />
+                    <div className="w-3.5 h-3.5 rounded-full bg-white border border-slate-300 shadow-inner flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Notebook Vertical Margin Line */}
-              <div className="absolute left-14 sm:left-18 top-0 bottom-0 w-0.5 bg-sky-400/35 pointer-events-none z-10" />
+              <div className="absolute left-14 sm:left-18 top-0 bottom-0 w-0.5 bg-rose-300/80 pointer-events-none z-10" />
 
               {/* Notebook Content Container */}
               <div className="pl-16 sm:pl-22 pr-6 sm:pr-10 pt-6 pb-12 space-y-6">
                 {/* Header Information */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-800/70 pb-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 text-xs">
                   <div className="flex items-center gap-3">
                     <span
-                      className="text-amber-300 font-bold text-base sm:text-lg"
+                      className="text-amber-800 font-bold text-base sm:text-lg"
                       style={{ fontFamily: "'Caveat', cursive" }}
                     >
                       {activePage.unitName}: {activePage.unitTitle}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
                     <span
-                      className="text-sky-300 font-bold text-sm"
+                      className="text-blue-700 font-bold text-sm"
                       style={{ fontFamily: "'Patrick Hand', cursive" }}
                     >
                       Lecture Note #{lectureMeta.videoSeq}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-blue-200/80 font-mono text-[11px]">
-                    <span className="bg-amber-400/15 text-amber-300 px-2 py-0.5 rounded border border-amber-400/40 font-bold tabular-nums">
+                  <div className="flex items-center gap-3 text-slate-600 font-mono text-[11px]">
+                    <span className="bg-amber-50 text-amber-800 px-2 py-0.5 rounded border border-amber-200 font-bold tabular-nums">
                       Page {activePage.pageNumber}
                     </span>
                   </div>
@@ -800,16 +781,16 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 {/* Notebook Page Title */}
                 <div className="space-y-2">
                   <h2
-                    className="text-2xl sm:text-4xl font-bold text-sky-300 leading-snug"
+                    className="text-2xl sm:text-4xl font-bold text-blue-800 leading-snug"
                     style={{ fontFamily: "'Kalam', cursive" }}
                   >
                     {activePage.title}
                   </h2>
 
                   {/* Summary Callout */}
-                  <div className="p-3 bg-amber-400/10 border border-amber-400/35 rounded-xl shadow-xs">
+                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl shadow-2xs">
                     <p
-                      className="text-amber-200 text-base sm:text-lg leading-relaxed font-semibold"
+                      className="text-amber-900 text-base sm:text-lg leading-relaxed font-semibold"
                       style={{ fontFamily: "'Caveat', cursive" }}
                     >
                       Concept: {activePage.summary}
@@ -818,16 +799,16 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 </div>
 
                 {/* Video Reference Link inside notes */}
-                <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-[#0B1B3B] border border-blue-800/70 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xs">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 border border-rose-400/30">
+                    <div className="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 border border-rose-200">
                       <Video className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="text-[11px] uppercase tracking-wider font-extrabold text-rose-300 block">
+                      <span className="text-[11px] uppercase tracking-wider font-extrabold text-rose-700 block">
                         Linked YouTube Video Lecture #{lectureMeta.videoSeq}
                       </span>
-                      <span className="text-xs font-bold text-white line-clamp-1">
+                      <span className="text-xs font-bold text-slate-900 line-clamp-1">
                         {lectureMeta.videoTitle}
                       </span>
                     </div>
@@ -836,7 +817,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setViewMode(viewMode === 'sideBySide' ? 'notebook' : 'sideBySide')}
-                      className="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
+                      className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors cursor-pointer flex items-center gap-1.5 shadow-xs"
                     >
                       <Play className="w-3 h-3 fill-white" />
                       <span>{viewMode === 'sideBySide' ? 'Watching Now' : 'Watch Lecture'}</span>
@@ -845,7 +826,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                       href={lectureMeta.youtubeUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-1.5 rounded-xl text-blue-200 hover:text-white hover:bg-blue-900/60 transition-colors cursor-pointer"
+                      className="p-1.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
                       title="Open on YouTube directly"
                     >
                       <ExternalLink className="w-4 h-4" />
@@ -858,10 +839,10 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   {activePage.sections.map((sec, secIdx) => (
                     <div key={secIdx} className="space-y-3">
                       <h3
-                        className="text-xl sm:text-2xl font-bold text-amber-300 flex items-center gap-2"
+                        className="text-xl sm:text-2xl font-bold text-blue-800 flex items-center gap-2"
                         style={{ fontFamily: "'Kalam', cursive" }}
                       >
-                        <span className="text-amber-400">▶</span>
+                        <span className="text-amber-600">▶</span>
                         <span>{sec.heading} : -</span>
                       </h3>
 
@@ -870,13 +851,13 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                           {sec.points.map((pt, ptIdx) => (
                             <div key={ptIdx} className="flex items-start gap-2.5">
                               <span
-                                className="text-sky-400 text-lg leading-none select-none font-bold"
+                                className="text-blue-600 text-lg leading-none select-none font-bold"
                                 style={{ fontFamily: "'Caveat', cursive" }}
                               >
                                 •
                               </span>
                               <p
-                                className="text-blue-50 text-xl sm:text-2xl leading-relaxed font-medium"
+                                className="text-slate-800 text-xl sm:text-2xl leading-relaxed font-medium"
                                 style={{ fontFamily: "'Caveat', cursive" }}
                               >
                                 {pt}
@@ -887,9 +868,9 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                       )}
 
                       {sec.equations && sec.equations.length > 0 && (
-                        <div className="my-3 p-4 bg-[#0B1B3B] border border-dashed border-sky-400/50 rounded-2xl space-y-2 shadow-xs">
+                        <div className="my-3 p-4 bg-white border border-dashed border-blue-300 rounded-2xl space-y-2 shadow-2xs">
                           <span
-                            className="text-xs font-bold uppercase tracking-wider text-sky-300 block"
+                            className="text-xs font-bold uppercase tracking-wider text-blue-700 block"
                             style={{ fontFamily: "'Patrick Hand', cursive" }}
                           >
                             ⚡ Important Mathematical Formula / Boolean Equation:
@@ -897,7 +878,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                           {sec.equations.map((eq, eqIdx) => (
                             <div
                               key={eqIdx}
-                              className="font-mono text-sm sm:text-base font-extrabold text-amber-300 bg-[#061129] px-3 py-1.5 rounded-lg border border-blue-800/70 inline-block mr-2 mb-1 shadow-2xs"
+                              className="font-mono text-sm sm:text-base font-extrabold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200 inline-block mr-2 mb-1"
                             >
                               {eq}
                             </div>
@@ -905,22 +886,22 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                         </div>
                       )}
 
-                      {/* Truth Tables or Data Tables with Hand-drawn styling */}
+                      {/* Truth Tables or Data Tables */}
                       {sec.table && (
-                        <div className="my-4 overflow-x-auto bg-[#0B1B3B] p-4 rounded-2xl border border-blue-800/70 shadow-xs">
+                        <div className="my-4 overflow-x-auto bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
                           <span
-                            className="text-xs font-bold uppercase tracking-wider text-amber-300 block mb-2"
+                            className="text-xs font-bold uppercase tracking-wider text-amber-800 block mb-2"
                             style={{ fontFamily: "'Patrick Hand', cursive" }}
                           >
                             📋 Characteristic / Truth Table:
                           </span>
                           <table className="w-full text-left border-collapse">
                             <thead>
-                              <tr className="bg-[#071430] border-b border-blue-700/70">
+                              <tr className="bg-slate-50 border-b border-slate-200">
                                 {sec.table.headers.map((h, hIdx) => (
                                   <th
                                     key={hIdx}
-                                    className="p-2 sm:p-3 text-xs sm:text-sm font-bold text-sky-300 font-mono"
+                                    className="p-2 sm:p-3 text-xs sm:text-sm font-bold text-blue-700 font-mono"
                                   >
                                     {h}
                                   </th>
@@ -931,12 +912,12 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                               {sec.table.rows.map((row, rIdx) => (
                                 <tr
                                   key={rIdx}
-                                  className="border-b border-blue-900/50 hover:bg-blue-900/35 transition-colors"
+                                  className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
                                 >
                                   {row.map((cell, cIdx) => (
                                     <td
                                       key={cIdx}
-                                      className="p-2 sm:p-3 font-mono text-xs sm:text-sm text-blue-100 font-semibold tabular-nums"
+                                      className="p-2 sm:p-3 font-mono text-xs sm:text-sm text-slate-800 font-semibold tabular-nums"
                                     >
                                       {cell}
                                     </td>
@@ -949,7 +930,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                       )}
 
                       {sec.example && (
-                        <div className="my-4 p-5 rounded-2xl bg-[#0B1B3B] border border-amber-400/40 shadow-xs space-y-3">
+                        <div className="my-4 p-5 rounded-2xl bg-white border border-amber-200 shadow-2xs space-y-3">
                           <div className="flex items-center gap-2">
                             <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold text-xs">
                               SOLVED LECTURE PROBLEM
@@ -957,15 +938,15 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                           </div>
 
                           <div
-                            className="text-amber-300 font-bold text-lg sm:text-xl"
+                            className="text-amber-900 font-bold text-lg sm:text-xl"
                             style={{ fontFamily: "'Kalam', cursive" }}
                           >
                             Q) {sec.example.problem}
                           </div>
 
-                          <div className="space-y-1.5 pl-3 border-l-2 border-amber-400/60">
+                          <div className="space-y-1.5 pl-3 border-l-2 border-amber-400">
                             <span
-                              className="text-xs font-bold uppercase text-sky-300 block"
+                              className="text-xs font-bold uppercase text-blue-700 block"
                               style={{ fontFamily: "'Patrick Hand', cursive" }}
                             >
                               Step-by-Step Solution:
@@ -973,7 +954,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                             {sec.example.solution.map((step, sIdx) => (
                               <p
                                 key={sIdx}
-                                className="text-blue-50 text-lg sm:text-xl font-medium"
+                                className="text-slate-800 text-lg sm:text-xl font-medium"
                                 style={{ fontFamily: "'Caveat', cursive" }}
                               >
                                 {step}
@@ -987,31 +968,31 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                 </div>
 
                 {/* Teacher's Marginal Tips & Exam Alerts Box */}
-                <div className="pt-6 border-t border-dashed border-blue-800/70 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-400/35">
+                <div className="pt-6 border-t border-dashed border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200">
                     <span
-                      className="text-xs font-bold text-rose-300 uppercase tracking-wider block mb-1"
+                      className="text-xs font-bold text-rose-700 uppercase tracking-wider block mb-1"
                       style={{ fontFamily: "'Patrick Hand', cursive" }}
                     >
                       ★ Examination Alert:
                     </span>
                     <p
-                      className="text-rose-100 text-lg font-bold leading-snug"
+                      className="text-rose-900 text-lg font-bold leading-snug"
                       style={{ fontFamily: "'Caveat', cursive" }}
                     >
                       {lectureMeta.examAlert}
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/35">
+                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
                     <span
-                      className="text-xs font-bold text-emerald-300 uppercase tracking-wider block mb-1"
+                      className="text-xs font-bold text-emerald-700 uppercase tracking-wider block mb-1"
                       style={{ fontFamily: "'Patrick Hand', cursive" }}
                     >
-                      💡 Teacher's Shortcut & Advice:
+                      💡 Teacher's Shortcut &amp; Advice:
                     </span>
                     <p
-                      className="text-emerald-100 text-lg font-bold leading-snug"
+                      className="text-emerald-900 text-lg font-bold leading-snug"
                       style={{ fontFamily: "'Caveat', cursive" }}
                     >
                       {lectureMeta.marginTip}
@@ -1021,9 +1002,9 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
 
                 {/* Key Takeaways Checklist */}
                 {activePage.keyTakeaways && activePage.keyTakeaways.length > 0 && (
-                  <div className="p-4 rounded-2xl bg-[#0B1B3B] border border-blue-800/70 shadow-xs space-y-2">
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
                     <span
-                      className="text-xs font-bold uppercase tracking-wider text-sky-300 block"
+                      className="text-xs font-bold uppercase tracking-wider text-blue-700 block"
                       style={{ fontFamily: "'Patrick Hand', cursive" }}
                     >
                       ✓ Key Notes Takeaways:
@@ -1031,9 +1012,9 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {activePage.keyTakeaways.map((takeaway, tIdx) => (
                         <div key={tIdx} className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                           <span
-                            className="text-blue-100 text-lg font-bold"
+                            className="text-slate-800 text-lg font-bold"
                             style={{ fontFamily: "'Caveat', cursive" }}
                           >
                             {takeaway}
@@ -1047,7 +1028,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
             </div>
 
             {/* Bottom Page Navigation Controls */}
-            <div className="flex items-center justify-between p-4 bg-[#0B1B3B] rounded-2xl border border-blue-800/60 shadow-lg">
+            <div className="flex items-center justify-between p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
               <button
                 onClick={() => {
                   if (safeIndex > 0) {
@@ -1056,17 +1037,17 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   }
                 }}
                 disabled={safeIndex <= 0}
-                className="px-4 py-2 rounded-xl bg-[#061129] hover:bg-blue-900/60 text-blue-100 border border-blue-800/70 font-bold text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Previous Note</span>
               </button>
 
               <div className="text-center">
-                <span className="text-xs font-bold text-white block">
+                <span className="text-xs font-bold text-slate-900 block">
                   {activePage.title}
                 </span>
-                <span className="text-[11px] text-blue-300/75 font-mono tabular-nums">
+                <span className="text-[11px] text-slate-500 font-mono tabular-nums">
                   Page {safeIndex + 1} of {matchingPages.length} · {activePage.unitName}
                 </span>
               </div>
@@ -1079,7 +1060,7 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
                   }
                 }}
                 disabled={safeIndex >= matchingPages.length - 1}
-                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors disabled:opacity-30 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5"
               >
                 <span>Next Note</span>
                 <ChevronRight className="w-4 h-4" />
@@ -1090,13 +1071,13 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
       )}
 
       {/* Quick Jump Page Strip */}
-      <div className="bg-[#0B1B3B] p-4 rounded-2xl border border-blue-800/60 shadow-lg space-y-2">
+      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+            <BookOpen className="w-3.5 h-3.5 text-amber-600" />
             <span>Quick Jumper: {currentUnitInfo.name} Pages ({matchingPages.length} Total)</span>
           </span>
-          <span className="text-[11px] text-blue-300/75 font-mono">
+          <span className="text-[11px] text-slate-500 font-mono">
             Click any page number to open note
           </span>
         </div>
@@ -1111,8 +1092,8 @@ export const HandWrittenNotesViewer: React.FC<HandWrittenNotesViewerProps> = ({
               }}
               className={`min-w-8 h-8 px-2 rounded-lg font-mono text-xs font-bold tabular-nums shrink-0 transition-all cursor-pointer flex items-center justify-center border ${
                 idx === safeIndex
-                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md'
-                  : 'bg-[#061129] hover:bg-blue-900/60 text-blue-100 border-blue-800/70'
+                  ? 'bg-amber-400 text-slate-950 border-amber-400 shadow-xs'
+                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
               }`}
               title={page.title}
             >

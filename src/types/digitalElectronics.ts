@@ -50,6 +50,7 @@ export interface CircuitDefinition {
   booleanDetails?: BooleanTransferFunction;
   inputs: { name: string; label: string; defaultVal: 0 | 1 }[];
   outputs: { name: string; label: string }[];
+  truthTableInputs?: string[];
   truthTable: {
     inputs: number[];
     outputs: number[];
