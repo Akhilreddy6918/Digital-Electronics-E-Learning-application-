@@ -241,9 +241,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             title={`Open Student Profile (${profile.displayName})`}
             aria-label="Open Student Profile"
           >
-            {user?.photoURL && !navPhotoFailed ? (
+            {((user?.photoURL || profile.photoUrl) && !navPhotoFailed) ? (
               <img
-                src={user.photoURL}
+                src={user?.photoURL || profile.photoUrl}
                 alt={profile.displayName}
                 referrerPolicy="no-referrer"
                 onError={() => setNavPhotoFailed(true)}

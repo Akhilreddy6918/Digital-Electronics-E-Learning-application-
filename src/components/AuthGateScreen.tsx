@@ -334,47 +334,53 @@ export const AuthGateScreen: React.FC = () => {
                 </div>
 
                 {!localError && authErrorKind === 'unauthorized-domain' && (
-                  <div className="pl-6 flex flex-wrap items-center gap-2 pt-0.5">
-                    {currentHost && (
-                      <button
-                        type="button"
-                        onClick={handleCopyDomain}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-mono text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
-                      >
-                        {domainCopied ? (
-                          <>
-                            <Check className="w-3 h-3 text-emerald-600" />
-                            <span>Copied {currentHost}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3 h-3 text-blue-600" />
-                            <span>Copy Domain: {currentHost}</span>
-                          </>
-                        )}
-                      </button>
-                    )}
+                  <div className="pl-6 space-y-2 pt-0.5">
+                    <p className="text-[11px] text-rose-700 dark:text-rose-300 leading-relaxed">
+                      External domains must be allowlisted in Firebase Console or paired with{' '}
+                      <code className="font-mono font-semibold">VITE_GOOGLE_CLIENT_ID</code> on Vercel.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {currentHost && (
+                        <button
+                          type="button"
+                          onClick={handleCopyDomain}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-mono text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer"
+                        >
+                          {domainCopied ? (
+                            <>
+                              <Check className="w-3 h-3 text-emerald-600" />
+                              <span>Copied {currentHost}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3 text-blue-600" />
+                              <span>Copy Domain: {currentHost}</span>
+                            </>
+                          )}
+                        </button>
+                      )}
 
-                    <a
-                      href={firebaseConsoleAuthUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 text-blue-700 dark:text-blue-400 text-[11px] font-bold hover:bg-blue-50 dark:hover:bg-slate-700"
-                    >
-                      <span>Firebase Authorized Domains</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-
-                    {tab === 'login' && (
-                      <button
-                        type="button"
-                        onClick={() => switchTab('register')}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer"
+                      <a
+                        href={firebaseConsoleAuthUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-blue-200 dark:border-slate-700 text-blue-700 dark:text-blue-400 text-[11px] font-bold hover:bg-blue-50 dark:hover:bg-slate-700"
                       >
-                        <span>Create Account with Email Instead</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    )}
+                        <span>Firebase Authorized Domains</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+
+                      {tab === 'login' && (
+                        <button
+                          type="button"
+                          onClick={() => switchTab('register')}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-bold cursor-pointer"
+                        >
+                          <span>Create Account with Email Instead</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
 

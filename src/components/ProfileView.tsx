@@ -205,9 +205,9 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onNavigateView }) => {
       <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-            {user?.photoURL && !photoFailed ? (
+            {(user?.photoURL || profile.photoUrl) && !photoFailed ? (
               <img
-                src={user.photoURL}
+                src={user?.photoURL || profile.photoUrl}
                 alt={profile.displayName}
                 referrerPolicy="no-referrer"
                 onError={() => setPhotoFailed(true)}
@@ -544,7 +544,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onNavigateView }) => {
               />
             </div>
 
-            {(!user?.photoURL || photoFailed) && (
+            {(!(user?.photoURL || profile.photoUrl) || photoFailed) && (
               <div className="sm:col-span-2 pt-1">
                 <span className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                   Avatar Color

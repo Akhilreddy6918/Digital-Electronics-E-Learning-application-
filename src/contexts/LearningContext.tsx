@@ -7,7 +7,6 @@ import {
   getRedirectResult,
   signOut,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
 import {
   doc,
   collection,
@@ -28,12 +27,18 @@ import {
   auth,
   db,
   googleProvider,
+  effectiveFirebaseConfig,
   OperationType,
   handleFirestoreError,
 } from '../lib/firebase';
 import {
+  getConfiguredGoogleClientId,
+  signInWithGoogleIdentityServices,
+} from '../lib/googleIdentity';
+import {
   localRegisterAccount,
   localLoginWithCredentials,
+  localSignInWithGoogleProfile,
   localUpdateProfile,
   localRecordLearningEvent,
   localManageAlert,
@@ -47,6 +52,7 @@ export interface StudentProfileData {
   displayName: string;
   identifier?: string;
   identifierType?: 'email' | 'mobile';
+  photoUrl?: string;
   role: 'student' | 'admin';
   branch: string;
   targetExam: string;
@@ -282,7 +288,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [serverToken, setServerToken] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
   const [authErrorKind, setAuthErrorKind] = useState<'none' | 'unauthorized-domain' | 'not-found' | 'generic'>('none');
-  const firebaseConsoleAuthUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`;
+  const firebaseConsoleAuthUrl = `https://console.firebase.google.com/project/${effectiveFirebaseConfig.projectId}/authentication/settings`;
 
   const [profile, setProfile] = useState<StudentProfileData>(DEFAULT_PROFILE);
   const [unitProgress, setUnitProgress] = useState<Record<CoreUnitId, UnitProgressData>>(
@@ -380,102 +386,128 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       initialAlertsLoadedRef.current = false;
       seenAlertIdsRef.current = new Set();
 
-      if (firebaseUser) {
-        setServerToken(null);
-        const uid = firebaseUser.uid;
-        const userDocPath = `users/${uid}`;
-        try {
-          const userRef = doc(db, 'users', uid);
-          const snap = await getDoc(userRef);
-          const isRootAdmin =
-            firebaseUser.email === 'drakshayanitanneru4@gmail.com' &&
-            firebaseUser.emailVerified;
+      try {
+        if (firebaseUser) {
+          setServerToken(null);
+          const uid = firebaseUser.uid;
+          const userDocPath = `users/${uid}`;
+          try {
+            const userRef = doc(db, 'users', uid);
+            const snap = await getDoc(userRef);
+            const isRootAdmin =
+              firebaseUser.email === 'drakshayanitanneru4@gmail.com' &&
+              firebaseUser.emailVerified;
 
-          if (!snap.exists()) {
-            const initialProfile: StudentProfileData = {
-              uid,
-              displayName: (firebaseUser.displayName || 'Engineering Student').slice(0, 100),
-              role: isRootAdmin ? 'admin' : 'student',
-              branch: 'B.Tech ECE / CSE',
-              targetExam: 'JNTUH R22 Digital Electronics',
-              xpPoints: 0,
-              streakDays: 1,
-              lastActiveDate: todayIsoDate(),
-              browserAlertsEnabled: false,
-            };
-
-            await setDoc(userRef, {
-              ...initialProfile,
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            });
-
-            if (firebaseUser.email) {
-              await setDoc(doc(db, 'users', uid, 'private', 'info'), {
+            if (!snap.exists()) {
+              const firestoreProfile = {
                 uid,
-                email: firebaseUser.email.slice(0, 254),
+                displayName: (firebaseUser.displayName || 'Engineering Student').slice(0, 100),
+                role: isRootAdmin ? ('admin' as const) : ('student' as const),
+                branch: 'B.Tech ECE / CSE',
+                targetExam: 'JNTUH R22 Digital Electronics',
+                xpPoints: 0,
+                streakDays: 1,
+                lastActiveDate: todayIsoDate(),
+                browserAlertsEnabled: false,
+              };
+
+              await setDoc(userRef, {
+                ...firestoreProfile,
+                createdAt: serverTimestamp(),
                 updatedAt: serverTimestamp(),
+              });
+
+              if (firebaseUser.email) {
+                await setDoc(doc(db, 'users', uid, 'private', 'info'), {
+                  uid,
+                  email: firebaseUser.email.slice(0, 254),
+                  updatedAt: serverTimestamp(),
+                });
+              }
+
+              const welcomeId = makeDocId('welcome');
+              await setDoc(doc(db, 'users', uid, 'alerts', welcomeId), {
+                userId: uid,
+                title: 'Cloud Tracking & Alerts Activated',
+                message:
+                  'Your progress across Units 1–5, AI Q&A, and quiz analytics are now synced to your account.',
+                severity: 'success',
+                category: 'system',
+                isRead: false,
+                actionView: 'progress',
+                createdAt: serverTimestamp(),
+              });
+
+              setProfile({
+                ...firestoreProfile,
+                identifier: firebaseUser.email || undefined,
+                identifierType: firebaseUser.email ? 'email' : undefined,
+                photoUrl: firebaseUser.photoURL || undefined,
+              });
+            } else {
+              const data = snap.data();
+              setProfile({
+                uid,
+                displayName: String(data.displayName || 'Engineering Student'),
+                identifier: firebaseUser.email || undefined,
+                identifierType: firebaseUser.email ? 'email' : undefined,
+                photoUrl: firebaseUser.photoURL || undefined,
+                role: data.role === 'admin' ? 'admin' : 'student',
+                branch: String(data.branch || 'B.Tech ECE / CSE'),
+                targetExam: String(data.targetExam || 'JNTUH R22 Digital Electronics'),
+                xpPoints: Number(data.xpPoints || 0),
+                streakDays: Number(data.streakDays || 1),
+                lastActiveDate: String(data.lastActiveDate || todayIsoDate()),
+                browserAlertsEnabled: Boolean(data.browserAlertsEnabled),
               });
             }
 
-            const welcomeId = makeDocId('welcome');
-            await setDoc(doc(db, 'users', uid, 'alerts', welcomeId), {
-              userId: uid,
-              title: 'Cloud Tracking & Alerts Activated',
-              message:
-                'Your progress across Units 1–5, AI Q&A, and quiz analytics are now synced to your account.',
-              severity: 'success',
-              category: 'system',
-              isRead: false,
-              actionView: 'progress',
-              createdAt: serverTimestamp(),
+            const progSnap = await getDocs(
+              query(collection(db, 'users', uid, 'progress'), limit(10))
+            );
+            const nextMap = createDefaultProgressMap();
+            progSnap.forEach((d) => {
+              const p = d.data();
+              const uId = d.id as CoreUnitId;
+              if (CORE_UNITS.includes(uId)) {
+                nextMap[uId] = {
+                  unitId: uId,
+                  notesPagesViewed: Array.isArray(p.notesPagesViewed) ? p.notesPagesViewed : [],
+                  videosCompleted: Array.isArray(p.videosCompleted) ? p.videosCompleted : [],
+                  circuitsTested: Array.isArray(p.circuitsTested) ? p.circuitsTested : [],
+                  pyqsReviewed: Array.isArray(p.pyqsReviewed) ? p.pyqsReviewed : [],
+                  quizBestScore: Number(p.quizBestScore || 0),
+                  quizAttempts: Number(p.quizAttempts || 0),
+                  masteryPercent: Number(p.masteryPercent || 0),
+                };
+              }
             });
-
-            setProfile(initialProfile);
-          } else {
-            const data = snap.data();
-            setProfile({
-              uid,
-              displayName: String(data.displayName || 'Engineering Student'),
-              identifier: firebaseUser.email || undefined,
-              identifierType: firebaseUser.email ? 'email' : undefined,
-              role: data.role === 'admin' ? 'admin' : 'student',
-              branch: String(data.branch || 'B.Tech ECE / CSE'),
-              targetExam: String(data.targetExam || 'JNTUH R22 Digital Electronics'),
-              xpPoints: Number(data.xpPoints || 0),
-              streakDays: Number(data.streakDays || 1),
-              lastActiveDate: String(data.lastActiveDate || todayIsoDate()),
-              browserAlertsEnabled: Boolean(data.browserAlertsEnabled),
-            });
-          }
-
-          const progSnap = await getDocs(
-            query(collection(db, 'users', uid, 'progress'), limit(10))
-          );
-          const nextMap = createDefaultProgressMap();
-          progSnap.forEach((d) => {
-            const p = d.data();
-            const uId = d.id as CoreUnitId;
-            if (CORE_UNITS.includes(uId)) {
-              nextMap[uId] = {
-                unitId: uId,
-                notesPagesViewed: Array.isArray(p.notesPagesViewed) ? p.notesPagesViewed : [],
-                videosCompleted: Array.isArray(p.videosCompleted) ? p.videosCompleted : [],
-                circuitsTested: Array.isArray(p.circuitsTested) ? p.circuitsTested : [],
-                pyqsReviewed: Array.isArray(p.pyqsReviewed) ? p.pyqsReviewed : [],
-                quizBestScore: Number(p.quizBestScore || 0),
-                quizAttempts: Number(p.quizAttempts || 0),
-                masteryPercent: Number(p.masteryPercent || 0),
-              };
+            setUnitProgress(nextMap);
+          } catch (error) {
+            try {
+              handleFirestoreError(error, OperationType.GET, userDocPath);
+            } catch {
+              // Fall back cleanly to Google auth profile if Firestore rules/network reject read
+              setProfile({
+                uid,
+                displayName: (firebaseUser.displayName || 'Engineering Student').slice(0, 100),
+                identifier: firebaseUser.email || undefined,
+                identifierType: firebaseUser.email ? 'email' : undefined,
+                photoUrl: firebaseUser.photoURL || undefined,
+                role: firebaseUser.email === 'drakshayanitanneru4@gmail.com' ? 'admin' : 'student',
+                branch: 'B.Tech ECE / CSE',
+                targetExam: 'JNTUH R22 Digital Electronics',
+                xpPoints: 0,
+                streakDays: 1,
+                lastActiveDate: todayIsoDate(),
+                browserAlertsEnabled: false,
+              });
             }
-          });
-          setUnitProgress(nextMap);
-        } catch (error) {
-          handleFirestoreError(error, OperationType.GET, userDocPath);
+          }
         }
+      } finally {
+        setAuthReady(true);
       }
-
-      setAuthReady(true);
     });
 
     // Also resolve any pending Google OAuth redirect result if popup fell back to redirect
@@ -551,7 +583,6 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const annQuery = query(
       collection(db, announcementsPath),
       where('active', '==', true),
-      orderBy('createdAt', 'desc'),
       limit(25)
     );
     const unsubAnn = onSnapshot(
@@ -571,10 +602,11 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
             createdAtMs: toMillis(d.createdAt),
           });
         });
+        list.sort((a, b) => b.createdAtMs - a.createdAtMs);
         setAnnouncements(list);
       },
       (error) => {
-        handleFirestoreError(error, OperationType.LIST, announcementsPath);
+        console.warn('Announcements listener notice:', error);
       }
     );
 
@@ -779,16 +811,64 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [applyServerAccountSnapshot, pushToast]
   );
 
+  const completeGoogleIdentityLogin = useCallback(
+    async (clientId: string) => {
+      const gProfile = await signInWithGoogleIdentityServices(clientId);
+      const localRes = localSignInWithGoogleProfile(gProfile);
+      setServerToken(localRes.token);
+      applyServerAccountSnapshot(localRes);
+      pushToast(
+        {
+          title: 'Signed In with Google',
+          message: `Welcome, ${localRes.profile.displayName}! Your study progress is saved.`,
+          severity: 'success',
+          actionView: 'progress',
+        },
+        false
+      );
+    },
+    [applyServerAccountSnapshot, pushToast]
+  );
+
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
     setAuthErrorKind('none');
     setAuthBusy(true);
+    const configuredGoogleClientId = getConfiguredGoogleClientId();
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error: unknown) {
       const errCode = (error as { code?: string })?.code || '';
       const rawMsg = error instanceof Error ? error.message : 'Google sign-in failed.';
       const host = typeof window !== 'undefined' ? window.location.hostname : '';
+
+      if (errCode === 'auth/unauthorized-domain' || rawMsg.includes('unauthorized-domain')) {
+        if (configuredGoogleClientId) {
+          try {
+            await completeGoogleIdentityLogin(configuredGoogleClientId);
+            return;
+          } catch (gisErr: unknown) {
+            const gisMsg =
+              gisErr instanceof Error ? gisErr.message : 'Google Sign-In could not be completed.';
+            setAuthErrorKind('generic');
+            setAuthError(gisMsg);
+            return;
+          }
+        }
+
+        setAuthErrorKind('unauthorized-domain');
+        const msg = `Google Sign-In on "${host}" is blocked by Firebase until "${host}" is added to Authorized Domains (in Firebase Console) or VITE_GOOGLE_CLIENT_ID is configured on Vercel. You can also sign in immediately with Email / Mobile above.`;
+        setAuthError(msg);
+        pushToast(
+          {
+            title: 'Google Sign-In Domain Authorization Needed',
+            message: `Authorize "${host}" in Firebase Console or configure VITE_GOOGLE_CLIENT_ID.`,
+            severity: 'warning',
+          },
+          false
+        );
+        return;
+      }
 
       if (errCode === 'auth/popup-blocked') {
         try {
@@ -797,9 +877,21 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         } catch (redirectErr: unknown) {
           const redCode = (redirectErr as { code?: string })?.code || '';
           if (redCode === 'auth/unauthorized-domain') {
+            if (configuredGoogleClientId) {
+              try {
+                await completeGoogleIdentityLogin(configuredGoogleClientId);
+                return;
+              } catch (gisErr: unknown) {
+                setAuthErrorKind('generic');
+                setAuthError(
+                  gisErr instanceof Error ? gisErr.message : 'Google Sign-In failed.'
+                );
+                return;
+              }
+            }
             setAuthErrorKind('unauthorized-domain');
             setAuthError(
-              `Google Sign-In is blocked because "${host}" is not yet in Firebase Authorized Domains. Add "${host}" in Firebase Console or sign in with Email / Mobile above.`
+              `Google Sign-In on "${host}" is blocked by Firebase until "${host}" is added to Authorized Domains (or VITE_GOOGLE_CLIENT_ID is configured).`
             );
           } else {
             setAuthErrorKind('generic');
@@ -812,21 +904,6 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (errCode === 'auth/popup-closed-by-user' || errCode === 'auth/cancelled-popup-request') {
         setAuthErrorKind('generic');
         setAuthError('Google sign-in window was closed before completing. Click Continue with Google Account to try again.');
-        return;
-      }
-
-      if (errCode === 'auth/unauthorized-domain' || rawMsg.includes('unauthorized-domain')) {
-        setAuthErrorKind('unauthorized-domain');
-        const msg = `Google Sign-In is not authorized for "${host}". Add "${host}" in Firebase Console -> Authentication -> Settings -> Authorized domains, or sign in with Email / Mobile above.`;
-        setAuthError(msg);
-        pushToast(
-          {
-            title: 'Google Sign-In Domain Authorization Needed',
-            message: `Add "${host}" to Firebase Authorized Domains or use Email / Mobile sign-in.`,
-            severity: 'warning',
-          },
-          false
-        );
         return;
       }
 
@@ -843,7 +920,7 @@ export const LearningProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     } finally {
       setAuthBusy(false);
     }
-  }, [pushToast]);
+  }, [completeGoogleIdentityLogin, pushToast]);
 
   const signOutUser = useCallback(async () => {
     setServerToken(null);

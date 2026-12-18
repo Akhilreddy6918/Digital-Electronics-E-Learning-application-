@@ -313,6 +313,90 @@ export async function localLoginWithCredentials(params: {
   };
 }
 
+export function localSignInWithGoogleProfile(googleProfile: {
+  sub: string;
+  email: string;
+  name: string;
+  picture?: string;
+}): {
+  token: string;
+  profile: StudentProfileData;
+  unitProgress: Record<CoreUnitId, UnitProgressData>;
+  activityLogs: ActivityLogItem[];
+  personalAlerts: StudentAlertItem[];
+} {
+  const normalizedEmail = googleProfile.email.trim().toLowerCase();
+  const store = loadLocalStore();
+  let accountId = store.identifierIndex[normalizedEmail];
+  let record = accountId ? store.accounts[accountId] : undefined;
+  const today = todayIsoDate();
+
+  if (!record) {
+    accountId = `google_${googleProfile.sub.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32)}`;
+    const cleanName = googleProfile.name.trim().slice(0, 100) || 'Engineering Student';
+    record = {
+      id: accountId,
+      identifier: normalizedEmail,
+      identifierType: 'email',
+      saltHex: 'google_oauth',
+      hashHex: googleProfile.sub,
+      profile: {
+        uid: accountId,
+        displayName: cleanName,
+        identifier: normalizedEmail,
+        identifierType: 'email',
+        photoUrl: googleProfile.picture,
+        role: normalizedEmail === 'drakshayanitanneru4@gmail.com' ? 'admin' : 'student',
+        branch: 'B.Tech ECE / CSE',
+        targetExam: 'JNTUH R22 Digital Electronics',
+        xpPoints: 0,
+        streakDays: 1,
+        lastActiveDate: today,
+        browserAlertsEnabled: false,
+      },
+      unitProgress: createDefaultProgressMap(),
+      activityLogs: [],
+      personalAlerts: [
+        {
+          id: `alt_${Date.now()}`,
+          title: `Google Sign-In Active (${cleanName})`,
+          message:
+            'Your student workspace is linked to your Google account and learning progress is saved automatically.',
+          severity: 'success',
+          category: 'system',
+          isRead: false,
+          actionView: 'progress',
+          createdAtMs: Date.now(),
+        },
+      ],
+    };
+    store.accounts[accountId] = record;
+    store.identifierIndex[normalizedEmail] = accountId;
+    saveLocalStore(store);
+  } else {
+    if (googleProfile.picture) {
+      record.profile.photoUrl = googleProfile.picture;
+    }
+    if (record.profile.lastActiveDate !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      record.profile.streakDays =
+        record.profile.lastActiveDate === yesterday
+          ? Math.min(3650, record.profile.streakDays + 1)
+          : 1;
+      record.profile.lastActiveDate = today;
+    }
+    saveLocalStore(store);
+  }
+
+  return {
+    token: `local:${accountId}`,
+    profile: record.profile,
+    unitProgress: record.unitProgress,
+    activityLogs: record.activityLogs,
+    personalAlerts: record.personalAlerts,
+  };
+}
+
 export function localUpdateProfile(
   accountId: string,
   updates: {
